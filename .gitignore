@@ -1,0 +1,4 @@
+/dist/
+/hypervisor-exporter
+*.test
+*.out

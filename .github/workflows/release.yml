@@ -1,0 +1,154 @@
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  # All CI jobs must pass before the release.
+  ci:
+    uses: ./.github/workflows/ci.yml
+
+  release:
+    needs: ci
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      # Create the GitHub release and upload the files.
+      contents: write
+      # Push the image and its attestation to ghcr.io.
+      packages: write
+      # Sign the build provenance attestations (Sigstore OIDC token).
+      id-token: write
+      # Store the attestations in the repository.
+      attestations: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version: 1.27.x
+          # Do not use a cache in the release build.
+          cache: false
+
+      - name: Set the release values
+        id: vars
+        run: |
+          tag="$GITHUB_REF_NAME"
+          if ! [[ "$tag" =~ ^v[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?$ ]]; then
+            echo "::error::Tag $tag is not a SemVer tag (vMAJOR.MINOR.PATCH or vMAJOR.MINOR.PATCH-PRERELEASE)"
+            exit 1
+          fi
+          version="${tag#v}"
+          prerelease=false
+          if [[ "$version" == *-* ]]; then
+            prerelease=true
+          fi
+          image="ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/hypervisor-exporter"
+          tags="$image:$version"
+          if [[ "$prerelease" == false ]]; then
+            tags="$tags,$image:latest"
+          fi
+          {
+            echo "version=$version"
+            echo "revision=$(git rev-parse HEAD)"
+            # The commit time in UTC. The same commit gives the same value.
+            echo "date=$(TZ=UTC git log -1 --format=%cd --date=format-local:%Y-%m-%dT%H:%M:%SZ)"
+            echo "prerelease=$prerelease"
+            echo "image=$image"
+            echo "tags=$tags"
+          } >> "$GITHUB_OUTPUT"
+
+      - name: Build the binary and the archive
+        env:
+          VERSION: ${{ steps.vars.outputs.version }}
+          REVISION: ${{ steps.vars.outputs.revision }}
+          DATE: ${{ steps.vars.outputs.date }}
+          CGO_ENABLED: "0"
+          GOOS: linux
+          GOARCH: amd64
+        run: |
+          pkg=github.com/torob/hypervisor-exporter/internal/buildinfo
+          name="hypervisor-exporter-${VERSION}-linux-amd64"
+          stage="$RUNNER_TEMP/$name"
+          mkdir -p "$stage" dist
+          go build -trimpath \
+            -ldflags "-s -w -X $pkg.Version=$VERSION -X $pkg.Revision=$REVISION -X $pkg.Date=$DATE" \
+            -o "$stage/hypervisor-exporter" ./cmd/hypervisor-exporter
+          "$stage/hypervisor-exporter" version
+          cp LICENSE README.md "$stage/"
+          cp "$stage/hypervisor-exporter" "dist/$name"
+          tar --sort=name --owner=0 --group=0 --numeric-owner --mtime="$DATE" \
+            -C "$RUNNER_TEMP" -cf - "$name" | gzip -9n > "dist/$name.tar.gz"
+          cd dist
+          sha256sum -- * > SHA256SUMS
+          cat SHA256SUMS
+
+      - name: Attest the binary and the archive
+        uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        with:
+          subject-path: |
+            dist/hypervisor-exporter-${{ steps.vars.outputs.version }}-linux-amd64
+            dist/hypervisor-exporter-${{ steps.vars.outputs.version }}-linux-amd64.tar.gz
+
+      - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
+      - uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Build and push the image
+        id: image
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
+        with:
+          context: .
+          file: packaging/Dockerfile
+          platforms: linux/amd64
+          push: true
+          tags: ${{ steps.vars.outputs.tags }}
+          build-args: |
+            VERSION=${{ steps.vars.outputs.version }}
+            REVISION=${{ steps.vars.outputs.revision }}
+            DATE=${{ steps.vars.outputs.date }}
+
+      - name: Attest the image
+        uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        with:
+          subject-name: ${{ steps.vars.outputs.image }}
+          subject-digest: ${{ steps.image.outputs.digest }}
+          push-to-registry: true
+          # A storage record needs the artifact-metadata permission. The
+          # verification does not use it.
+          create-storage-record: false
+
+      - name: Create the GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          PRERELEASE: ${{ steps.vars.outputs.prerelease }}
+          VERSION: ${{ steps.vars.outputs.version }}
+          IMAGE: ${{ steps.vars.outputs.image }}
+          DIGEST: ${{ steps.image.outputs.digest }}
+        run: |
+          flags=()
+          if [[ "$PRERELEASE" == true ]]; then
+            flags+=(--prerelease)
+          fi
+          # gh puts these notes before the generated notes.
+          notes="Container image: \`$IMAGE:$VERSION\`"$'\n\n'
+          notes+="Image digest: \`$DIGEST\`"
+          gh release create "$GITHUB_REF_NAME" \
+            --verify-tag \
+            --title "$GITHUB_REF_NAME" \
+            --notes "$notes" \
+            --generate-notes \
+            "${flags[@]}" \
+            dist/*

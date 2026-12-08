@@ -1,0 +1,16 @@
+esxi:
+  listen:
+    address: "[::]:9272"
+    tls_cert_file: /run/secrets/exporter-tls-cert
+    tls_key_file: /run/secrets/exporter-tls-key
+    username: vmagent
+    password_file: /run/secrets/exporter-password
+  hosts:
+    - esxi01.example.com
+  username: svc-hv-exporter
+  password_file: /run/secrets/esxi-password
+  ca_file: /etc/hypervisor-exporter/esxi-ca.pem
+  interval: 20s
+  timeout: 20s
+  concurrency: 65
+  login_backoff: 1m

@@ -1,0 +1,47 @@
+version: "2"
+
+run:
+  timeout: 5m
+
+linters:
+  default: standard
+  enable:
+    - bodyclose
+    - errorlint
+    - goheader
+    - gocritic
+    - gosec
+    - misspell
+    - nilerr
+    - noctx
+    - revive
+    - unconvert
+    - unparam
+  settings:
+    goheader:
+      values:
+        regexp:
+          COPYRIGHT_YEAR: '20[0-9]{2}'
+      template: |-
+        Copyright {{ COPYRIGHT_YEAR }} The hypervisor-exporter Authors
+        SPDX-License-Identifier: Apache-2.0
+    gosec:
+      excludes:
+        # G304: the exporter reads files from configured paths by design.
+        - G304
+        # G115: integer conversions in binary protocol code (IPMI, device mapper)
+        # are checked where they matter.
+        - G115
+  exclusions:
+    presets:
+      - std-error-handling
+      - common-false-positives
+
+formatters:
+  enable:
+    - gofmt
+    - goimports
+  settings:
+    goimports:
+      local-prefixes:
+        - github.com/torob/hypervisor-exporter

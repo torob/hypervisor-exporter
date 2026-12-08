@@ -1,0 +1,18 @@
+# HELP hypervisor_test_gauge Help with \\ and\nnewline
+# TYPE hypervisor_test_gauge gauge
+hypervisor_test_gauge{host="esxi01.example.com",name="PS Status"} 1.5
+hypervisor_test_gauge{host="esxi01.example.com",name="PS Status #2"} NaN
+hypervisor_test_gauge{host="esxi02.example.com:8443",name="inlet"} +Inf
+hypervisor_test_gauge{host="esxi02.example.com:8443"} -Inf
+# HELP hypervisor_test_info Always 1
+# TYPE hypervisor_test_info gauge
+hypervisor_test_info 1
+# HELP hypervisor_test_labels Labels
+# TYPE hypervisor_test_labels gauge
+hypervisor_test_labels{host="esxi01.example.com",b="x"} 0
+hypervisor_test_labels{host="esxi01.example.com",a="y"} -0.25
+hypervisor_test_labels{host="esxi01.example.com",a="q\"b\\s\nn",b="ok"} 3
+# HELP hypervisor_test_ops_total Operations
+# TYPE hypervisor_test_ops_total counter
+hypervisor_test_ops_total{host="esxi01.example.com"} 1e+21
+hypervisor_test_ops_total{host="esxi02.example.com:8443"} 42

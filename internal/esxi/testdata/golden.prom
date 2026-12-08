@@ -1,0 +1,166 @@
+hypervisor_host_boot_time_seconds{host="esxi01.example.com"} 1.7960256e+09
+hypervisor_host_cpu_cores{host="esxi01.example.com"} 2
+hypervisor_host_cpu_count{host="esxi01.example.com"} 2
+hypervisor_host_cpu_frequency_hertz{host="esxi01.example.com"} 2.294e+09
+hypervisor_host_cpu_sockets{host="esxi01.example.com"} 2
+hypervisor_host_cpu_threads{host="esxi01.example.com"} 2
+hypervisor_host_cpu_used_seconds_total{host="esxi01.example.com"} 1.7349607672188316
+hypervisor_host_disk_bus_resets_total{host="esxi01.example.com",disk="mpx.vmhba0:C0:T0:L0"} 67
+hypervisor_host_disk_capacity_bytes{host="esxi01.example.com",disk="mpx.vmhba0:C0:T0:L0",model="VMware Virtual S"} 3.4359738368e+10
+hypervisor_host_disk_commands_aborted_total{host="esxi01.example.com",disk="mpx.vmhba0:C0:T0:L0"} 87
+hypervisor_host_disk_read_bytes_total{host="esxi01.example.com",disk="mpx.vmhba0:C0:T0:L0"} 1.536e+06
+hypervisor_host_disk_read_time_seconds_total{host="esxi01.example.com",disk="mpx.vmhba0:C0:T0:L0"} 100.1
+hypervisor_host_disk_reads_completed_total{host="esxi01.example.com",disk="mpx.vmhba0:C0:T0:L0"} 3740
+hypervisor_host_disk_stage_time_seconds_total{host="esxi01.example.com",disk="mpx.vmhba0:C0:T0:L0",stage="device"} 31.46
+hypervisor_host_disk_stage_time_seconds_total{host="esxi01.example.com",disk="mpx.vmhba0:C0:T0:L0",stage="kernel"} 236.06
+hypervisor_host_disk_stage_time_seconds_total{host="esxi01.example.com",disk="mpx.vmhba0:C0:T0:L0",stage="queue"} 64.46
+hypervisor_host_disk_write_time_seconds_total{host="esxi01.example.com",disk="mpx.vmhba0:C0:T0:L0"} 16.5
+hypervisor_host_disk_writes_completed_total{host="esxi01.example.com",disk="mpx.vmhba0:C0:T0:L0"} 2860
+hypervisor_host_disk_written_bytes_total{host="esxi01.example.com",disk="mpx.vmhba0:C0:T0:L0"} 1.45408e+06
+hypervisor_host_hardware_health{host="esxi01.example.com",component="memory",name="DIMM A1",state="green"} 0
+hypervisor_host_hardware_health{host="esxi01.example.com",component="memory",name="DIMM A1 #2",state="yellow"} 1
+hypervisor_host_hardware_health{host="esxi01.example.com",component="cpu",name="CPU 1",state="green"} 0
+hypervisor_host_hardware_health{host="esxi01.example.com",component="cpu",name="CPU 2",state="gray"} 3
+hypervisor_host_info{host="esxi01.example.com",platform="esxi",version="8.0.2 build-21997540",vendor="VMware, Inc.",model="VMware Virtual Platform",serial="CZ0000TEST",cpu_model="Intel(R) Core(TM) i7-3615QM CPU @ 2.30GHz"} 1
+hypervisor_host_maintenance_mode{host="esxi01.example.com"} 0
+hypervisor_host_memory_active_bytes{host="esxi01.example.com"} 38912
+hypervisor_host_memory_balloon_bytes{host="esxi01.example.com"} 31744
+hypervisor_host_memory_bytes{host="esxi01.example.com",memory_type="used"} 14336
+hypervisor_host_memory_bytes{host="esxi01.example.com",memory_type="free"} 4.294416384e+09
+hypervisor_host_memory_compressed_bytes{host="esxi01.example.com"} 29696
+hypervisor_host_memory_sharing_saved_bytes{host="esxi01.example.com"} 3072
+hypervisor_host_memory_swap_in_bytes_total{host="esxi01.example.com"} 3.01056e+06
+hypervisor_host_memory_swap_out_bytes_total{host="esxi01.example.com"} 1.29024e+06
+hypervisor_host_memory_swap_used_bytes{host="esxi01.example.com"} 38912
+hypervisor_host_memory_total_bytes{host="esxi01.example.com"} 4.29443072e+09
+hypervisor_host_network_receive_bytes_total{host="esxi01.example.com",interface="vmnic0",kind="physical"} 716800
+hypervisor_host_network_receive_bytes_total{host="esxi01.example.com",interface="vmnic1",kind="physical"} 798720
+hypervisor_host_network_receive_drops_total{host="esxi01.example.com",interface="vmnic0",kind="physical"} 7
+hypervisor_host_network_receive_drops_total{host="esxi01.example.com",interface="vmnic1",kind="physical"} 11
+hypervisor_host_network_receive_errors_total{host="esxi01.example.com",interface="vmnic0",kind="physical"} 51
+hypervisor_host_network_receive_errors_total{host="esxi01.example.com",interface="vmnic1",kind="physical"} 55
+hypervisor_host_network_receive_packets_total{host="esxi01.example.com",interface="vmnic0",kind="physical"} 99
+hypervisor_host_network_receive_packets_total{host="esxi01.example.com",interface="vmnic1",kind="physical"} 103
+hypervisor_host_network_speed_bytes{host="esxi01.example.com",interface="vmnic0",kind="physical"} 1.25e+09
+hypervisor_host_network_speed_bytes{host="esxi01.example.com",interface="vmnic1",kind="physical"} 1.25e+09
+hypervisor_host_network_transmit_bytes_total{host="esxi01.example.com",interface="vmnic0",kind="physical"} 1.37216e+06
+hypervisor_host_network_transmit_bytes_total{host="esxi01.example.com",interface="vmnic1",kind="physical"} 1.45408e+06
+hypervisor_host_network_transmit_drops_total{host="esxi01.example.com",interface="vmnic0",kind="physical"} 159
+hypervisor_host_network_transmit_drops_total{host="esxi01.example.com",interface="vmnic1",kind="physical"} 163
+hypervisor_host_network_transmit_errors_total{host="esxi01.example.com",interface="vmnic0",kind="physical"} 3
+hypervisor_host_network_transmit_errors_total{host="esxi01.example.com",interface="vmnic1",kind="physical"} 7
+hypervisor_host_network_transmit_packets_total{host="esxi01.example.com",interface="vmnic0",kind="physical"} 51
+hypervisor_host_network_transmit_packets_total{host="esxi01.example.com",interface="vmnic1",kind="physical"} 55
+hypervisor_host_network_up{host="esxi01.example.com",interface="vmnic0",kind="physical"} 1
+hypervisor_host_network_up{host="esxi01.example.com",interface="vmnic1",kind="physical"} 1
+hypervisor_host_overall_health{host="esxi01.example.com",state="green"} 0
+hypervisor_host_power_watts{host="esxi01.example.com"} 17
+hypervisor_host_sensor_health{host="esxi01.example.com",sensor="System Board 1 Inlet Temp",sensor_type="temperature",role="inlet",state="green"} 0
+hypervisor_host_sensor_health{host="esxi01.example.com",sensor="Fan 1",sensor_type="fan",state="yellow"} 1
+hypervisor_host_sensor_health{host="esxi01.example.com",sensor="Fan 1 #2",sensor_type="fan",role="second_fan",state="green"} 0
+hypervisor_host_sensor_health{host="esxi01.example.com",sensor="PS 1 Voltage",sensor_type="voltage",state="red"} 2
+hypervisor_host_sensor_health{host="esxi01.example.com",sensor="System Board 1 Pwr Consumption",sensor_type="power",state="green"} 0
+hypervisor_host_sensor_health{host="esxi01.example.com",sensor="Processor 1 Status",sensor_type="other",state="unknown"} 3
+hypervisor_host_sensor_health{host="esxi01.example.com",sensor="Cooling Unit 1 Fan Redundancy",sensor_type="other",state="unknown"} 3
+hypervisor_host_sensor_timestamp_seconds{host="esxi01.example.com",sensor="System Board 1 Inlet Temp",sensor_type="temperature",role="inlet"} 1.7966376e+09
+hypervisor_host_sensor_timestamp_seconds{host="esxi01.example.com",sensor="Fan 1",sensor_type="fan"} 1.7966376005e+09
+hypervisor_host_sensor_timestamp_seconds{host="esxi01.example.com",sensor="System Board 1 Pwr Consumption",sensor_type="power"} 1.7966376e+09
+hypervisor_host_sensor_value{host="esxi01.example.com",sensor="System Board 1 Inlet Temp",sensor_type="temperature",unit="celsius",role="inlet"} 23.5
+hypervisor_host_sensor_value{host="esxi01.example.com",sensor="Fan 1",sensor_type="fan",unit="rpm"} 7200
+hypervisor_host_sensor_value{host="esxi01.example.com",sensor="Fan 1 #2",sensor_type="fan",unit="rpm",role="second_fan"} 7000
+hypervisor_host_sensor_value{host="esxi01.example.com",sensor="PS 1 Voltage",sensor_type="voltage",unit="volts"} 230
+hypervisor_host_sensor_value{host="esxi01.example.com",sensor="System Board 1 Pwr Consumption",sensor_type="power",unit="watts"} 200
+hypervisor_host_sensor_value{host="esxi01.example.com",sensor="Processor 1 Status",sensor_type="other",unit="other"} 0
+hypervisor_host_sensor_value{host="esxi01.example.com",sensor="Cooling Unit 1 Fan Redundancy",sensor_type="other",unit="percent"} 50
+hypervisor_host_storage_health{host="esxi01.example.com",component="controller",name="Smart Array P440ar Controller",state="green"} 0
+hypervisor_host_storage_health{host="esxi01.example.com",component="cache",name="Smart Array P440ar Cache",state="green"} 0
+hypervisor_host_storage_health{host="esxi01.example.com",component="battery",name="Smart Array P440ar Battery",state="yellow"} 1
+hypervisor_host_storage_health{host="esxi01.example.com",component="logical_drive",name="Logical Volume 1",state="green"} 0
+hypervisor_host_storage_health{host="esxi01.example.com",component="physical_drive",name="Disk 1 on HPSA1",state="red"} 2
+hypervisor_host_storage_health{host="esxi01.example.com",component="physical_drive",name="Disk 1 on HPSA1 #2",state="green"} 0
+hypervisor_host_storage_health{host="esxi01.example.com",component="other",name="Enclosure 1",state="unknown"} 3
+hypervisor_storage_capacity_bytes{host="esxi01.example.com",storage="LocalDS_0",storage_type="vmfs"} 1.099511627776e+12
+hypervisor_storage_health{host="esxi01.example.com",storage="LocalDS_0",storage_type="vmfs",state="accessible"} 0
+hypervisor_storage_provisioned_bytes{host="esxi01.example.com",storage="LocalDS_0",storage_type="vmfs"} 3.758096384e+10
+hypervisor_storage_used_bytes{host="esxi01.example.com",storage="LocalDS_0",storage_type="vmfs"} 3.221225472e+10
+hypervisor_vm_boot_time_seconds{host="esxi01.example.com",vm="ha-host_VM0",vm_id="2de21d9a-16d4-5892-9d91-faa37c3c57e3"} 1.7960259e+09
+hypervisor_vm_boot_time_seconds{host="esxi01.example.com",vm="ha-host_VM1",vm_id="9fcc8a9e-ff40-5e5f-93a0-520d3fdf622d"} 1.7960259e+09
+hypervisor_vm_cpu_costop_seconds_total{host="esxi01.example.com",vm="ha-host_VM0",vm_id="2de21d9a-16d4-5892-9d91-faa37c3c57e3"} 0.107
+hypervisor_vm_cpu_costop_seconds_total{host="esxi01.example.com",vm="ha-host_VM1",vm_id="9fcc8a9e-ff40-5e5f-93a0-520d3fdf622d"} 0.119
+hypervisor_vm_cpu_count{host="esxi01.example.com",vm="ha-host_VM0",vm_id="2de21d9a-16d4-5892-9d91-faa37c3c57e3"} 1
+hypervisor_vm_cpu_count{host="esxi01.example.com",vm="ha-host_VM2",vm_id="79978a32-181f-5d87-aa2d-8a895c90d77d"} 1
+hypervisor_vm_cpu_count{host="esxi01.example.com",vm="ha-host_VM1",vm_id="9fcc8a9e-ff40-5e5f-93a0-520d3fdf622d"} 1
+hypervisor_vm_cpu_limited_seconds_total{host="esxi01.example.com",vm="ha-host_VM0",vm_id="2de21d9a-16d4-5892-9d91-faa37c3c57e3"} 0.131
+hypervisor_vm_cpu_limited_seconds_total{host="esxi01.example.com",vm="ha-host_VM1",vm_id="9fcc8a9e-ff40-5e5f-93a0-520d3fdf622d"} 0.183
+hypervisor_vm_cpu_ready_seconds_total{host="esxi01.example.com",vm="ha-host_VM0",vm_id="2de21d9a-16d4-5892-9d91-faa37c3c57e3"} 0.063
+hypervisor_vm_cpu_ready_seconds_total{host="esxi01.example.com",vm="ha-host_VM1",vm_id="9fcc8a9e-ff40-5e5f-93a0-520d3fdf622d"} 0.11499999999999999
+hypervisor_vm_cpu_used_seconds_total{host="esxi01.example.com",vm="ha-host_VM0",vm_id="2de21d9a-16d4-5892-9d91-faa37c3c57e3"} 0.09590235396687008
+hypervisor_vm_cpu_used_seconds_total{host="esxi01.example.com",vm="ha-host_VM1",vm_id="9fcc8a9e-ff40-5e5f-93a0-520d3fdf622d"} 0.2005231037489102
+hypervisor_vm_disk_capacity_bytes{host="esxi01.example.com",vm="ha-host_VM0",vm_id="2de21d9a-16d4-5892-9d91-faa37c3c57e3",disk="scsi0:0",storage="LocalDS_0"} 1.073741824e+10
+hypervisor_vm_disk_capacity_bytes{host="esxi01.example.com",vm="ha-host_VM0",vm_id="2de21d9a-16d4-5892-9d91-faa37c3c57e3",disk="scsi0:1",storage="datastore2"} 2.147483648e+10
+hypervisor_vm_disk_capacity_bytes{host="esxi01.example.com",vm="ha-host_VM2",vm_id="79978a32-181f-5d87-aa2d-8a895c90d77d",disk="scsi0:0",storage="LocalDS_0"} 1.073741824e+10
+hypervisor_vm_disk_capacity_bytes{host="esxi01.example.com",vm="ha-host_VM1",vm_id="9fcc8a9e-ff40-5e5f-93a0-520d3fdf622d",disk="scsi0:0",storage="LocalDS_0"} 1.073741824e+10
+hypervisor_vm_disk_read_bytes_total{host="esxi01.example.com",vm="ha-host_VM0",vm_id="2de21d9a-16d4-5892-9d91-faa37c3c57e3",disk="scsi0:0"} 3.1744e+06
+hypervisor_vm_disk_read_bytes_total{host="esxi01.example.com",vm="ha-host_VM0",vm_id="2de21d9a-16d4-5892-9d91-faa37c3c57e3",disk="scsi0:1"} 3.25632e+06
+hypervisor_vm_disk_read_bytes_total{host="esxi01.example.com",vm="ha-host_VM1",vm_id="9fcc8a9e-ff40-5e5f-93a0-520d3fdf622d",disk="scsi0:0"} 3.91168e+06
+hypervisor_vm_disk_read_time_seconds_total{host="esxi01.example.com",vm="ha-host_VM0",vm_id="2de21d9a-16d4-5892-9d91-faa37c3c57e3",disk="scsi0:0"} 57.3
+hypervisor_vm_disk_read_time_seconds_total{host="esxi01.example.com",vm="ha-host_VM0",vm_id="2de21d9a-16d4-5892-9d91-faa37c3c57e3",disk="scsi0:1"} 61.66
+hypervisor_vm_disk_read_time_seconds_total{host="esxi01.example.com",vm="ha-host_VM1",vm_id="9fcc8a9e-ff40-5e5f-93a0-520d3fdf622d",disk="scsi0:0"} 32.5
+hypervisor_vm_disk_reads_completed_total{host="esxi01.example.com",vm="ha-host_VM0",vm_id="2de21d9a-16d4-5892-9d91-faa37c3c57e3",disk="scsi0:0"} 2140
+hypervisor_vm_disk_reads_completed_total{host="esxi01.example.com",vm="ha-host_VM0",vm_id="2de21d9a-16d4-5892-9d91-faa37c3c57e3",disk="scsi0:1"} 2220
+hypervisor_vm_disk_reads_completed_total{host="esxi01.example.com",vm="ha-host_VM1",vm_id="9fcc8a9e-ff40-5e5f-93a0-520d3fdf622d",disk="scsi0:0"} 1260
+hypervisor_vm_disk_write_time_seconds_total{host="esxi01.example.com",vm="ha-host_VM0",vm_id="2de21d9a-16d4-5892-9d91-faa37c3c57e3",disk="scsi0:0"} 21.1
+hypervisor_vm_disk_write_time_seconds_total{host="esxi01.example.com",vm="ha-host_VM0",vm_id="2de21d9a-16d4-5892-9d91-faa37c3c57e3",disk="scsi0:1"} 25.3
+hypervisor_vm_disk_write_time_seconds_total{host="esxi01.example.com",vm="ha-host_VM1",vm_id="9fcc8a9e-ff40-5e5f-93a0-520d3fdf622d",disk="scsi0:0"} 17.46
+hypervisor_vm_disk_writes_completed_total{host="esxi01.example.com",vm="ha-host_VM0",vm_id="2de21d9a-16d4-5892-9d91-faa37c3c57e3",disk="scsi0:0"} 460
+hypervisor_vm_disk_writes_completed_total{host="esxi01.example.com",vm="ha-host_VM0",vm_id="2de21d9a-16d4-5892-9d91-faa37c3c57e3",disk="scsi0:1"} 540
+hypervisor_vm_disk_writes_completed_total{host="esxi01.example.com",vm="ha-host_VM1",vm_id="9fcc8a9e-ff40-5e5f-93a0-520d3fdf622d",disk="scsi0:0"} 1180
+hypervisor_vm_disk_written_bytes_total{host="esxi01.example.com",vm="ha-host_VM0",vm_id="2de21d9a-16d4-5892-9d91-faa37c3c57e3",disk="scsi0:0"} 2.27328e+06
+hypervisor_vm_disk_written_bytes_total{host="esxi01.example.com",vm="ha-host_VM0",vm_id="2de21d9a-16d4-5892-9d91-faa37c3c57e3",disk="scsi0:1"} 2.3552e+06
+hypervisor_vm_disk_written_bytes_total{host="esxi01.example.com",vm="ha-host_VM1",vm_id="9fcc8a9e-ff40-5e5f-93a0-520d3fdf622d",disk="scsi0:0"} 552960
+hypervisor_vm_info{host="esxi01.example.com",vm="ha-host_VM0",vm_id="2de21d9a-16d4-5892-9d91-faa37c3c57e3",guest_os="otherGuest"} 1
+hypervisor_vm_info{host="esxi01.example.com",vm="ha-host_VM2",vm_id="79978a32-181f-5d87-aa2d-8a895c90d77d",guest_os="otherGuest"} 1
+hypervisor_vm_info{host="esxi01.example.com",vm="ha-host_VM1",vm_id="9fcc8a9e-ff40-5e5f-93a0-520d3fdf622d",guest_os="otherGuest"} 1
+hypervisor_vm_memory_active_bytes{host="esxi01.example.com",vm="ha-host_VM0",vm_id="2de21d9a-16d4-5892-9d91-faa37c3c57e3"} 11264
+hypervisor_vm_memory_active_bytes{host="esxi01.example.com",vm="ha-host_VM1",vm_id="9fcc8a9e-ff40-5e5f-93a0-520d3fdf622d"} 34816
+hypervisor_vm_memory_assigned_bytes{host="esxi01.example.com",vm="ha-host_VM0",vm_id="2de21d9a-16d4-5892-9d91-faa37c3c57e3"} 3.3554432e+07
+hypervisor_vm_memory_assigned_bytes{host="esxi01.example.com",vm="ha-host_VM2",vm_id="79978a32-181f-5d87-aa2d-8a895c90d77d"} 3.3554432e+07
+hypervisor_vm_memory_assigned_bytes{host="esxi01.example.com",vm="ha-host_VM1",vm_id="9fcc8a9e-ff40-5e5f-93a0-520d3fdf622d"} 3.3554432e+07
+hypervisor_vm_memory_balloon_bytes{host="esxi01.example.com",vm="ha-host_VM0",vm_id="2de21d9a-16d4-5892-9d91-faa37c3c57e3"} 34816
+hypervisor_vm_memory_balloon_bytes{host="esxi01.example.com",vm="ha-host_VM1",vm_id="9fcc8a9e-ff40-5e5f-93a0-520d3fdf622d"} 37888
+hypervisor_vm_memory_compressed_bytes{host="esxi01.example.com",vm="ha-host_VM0",vm_id="2de21d9a-16d4-5892-9d91-faa37c3c57e3"} 19456
+hypervisor_vm_memory_compressed_bytes{host="esxi01.example.com",vm="ha-host_VM1",vm_id="9fcc8a9e-ff40-5e5f-93a0-520d3fdf622d"} 2048
+hypervisor_vm_memory_overhead_bytes{host="esxi01.example.com",vm="ha-host_VM0",vm_id="2de21d9a-16d4-5892-9d91-faa37c3c57e3"} 1024
+hypervisor_vm_memory_overhead_bytes{host="esxi01.example.com",vm="ha-host_VM1",vm_id="9fcc8a9e-ff40-5e5f-93a0-520d3fdf622d"} 4096
+hypervisor_vm_memory_swapped_bytes{host="esxi01.example.com",vm="ha-host_VM0",vm_id="2de21d9a-16d4-5892-9d91-faa37c3c57e3"} 31744
+hypervisor_vm_memory_swapped_bytes{host="esxi01.example.com",vm="ha-host_VM1",vm_id="9fcc8a9e-ff40-5e5f-93a0-520d3fdf622d"} 45056
+hypervisor_vm_memory_used_bytes{host="esxi01.example.com",vm="ha-host_VM0",vm_id="2de21d9a-16d4-5892-9d91-faa37c3c57e3"} 17408
+hypervisor_vm_memory_used_bytes{host="esxi01.example.com",vm="ha-host_VM1",vm_id="9fcc8a9e-ff40-5e5f-93a0-520d3fdf622d"} 20480
+hypervisor_vm_network_receive_bytes_total{host="esxi01.example.com",vm="ha-host_VM0",vm_id="2de21d9a-16d4-5892-9d91-faa37c3c57e3",interface="net0"} 2.3552e+06
+hypervisor_vm_network_receive_bytes_total{host="esxi01.example.com",vm="ha-host_VM0",vm_id="2de21d9a-16d4-5892-9d91-faa37c3c57e3",interface="net1"} 2.43712e+06
+hypervisor_vm_network_receive_bytes_total{host="esxi01.example.com",vm="ha-host_VM1",vm_id="9fcc8a9e-ff40-5e5f-93a0-520d3fdf622d",interface="net0"} 3.42016e+06
+hypervisor_vm_network_receive_drops_total{host="esxi01.example.com",vm="ha-host_VM0",vm_id="2de21d9a-16d4-5892-9d91-faa37c3c57e3",interface="net0"} 183
+hypervisor_vm_network_receive_drops_total{host="esxi01.example.com",vm="ha-host_VM0",vm_id="2de21d9a-16d4-5892-9d91-faa37c3c57e3",interface="net1"} 187
+hypervisor_vm_network_receive_drops_total{host="esxi01.example.com",vm="ha-host_VM1",vm_id="9fcc8a9e-ff40-5e5f-93a0-520d3fdf622d",interface="net0"} 75
+hypervisor_vm_network_receive_packets_total{host="esxi01.example.com",vm="ha-host_VM0",vm_id="2de21d9a-16d4-5892-9d91-faa37c3c57e3",interface="net0"} 91
+hypervisor_vm_network_receive_packets_total{host="esxi01.example.com",vm="ha-host_VM0",vm_id="2de21d9a-16d4-5892-9d91-faa37c3c57e3",interface="net1"} 95
+hypervisor_vm_network_receive_packets_total{host="esxi01.example.com",vm="ha-host_VM1",vm_id="9fcc8a9e-ff40-5e5f-93a0-520d3fdf622d",interface="net0"} 183
+hypervisor_vm_network_transmit_bytes_total{host="esxi01.example.com",vm="ha-host_VM0",vm_id="2de21d9a-16d4-5892-9d91-faa37c3c57e3",interface="net0"} 1.69984e+06
+hypervisor_vm_network_transmit_bytes_total{host="esxi01.example.com",vm="ha-host_VM0",vm_id="2de21d9a-16d4-5892-9d91-faa37c3c57e3",interface="net1"} 1.78176e+06
+hypervisor_vm_network_transmit_bytes_total{host="esxi01.example.com",vm="ha-host_VM1",vm_id="9fcc8a9e-ff40-5e5f-93a0-520d3fdf622d",interface="net0"} 2.7648e+06
+hypervisor_vm_network_transmit_drops_total{host="esxi01.example.com",vm="ha-host_VM0",vm_id="2de21d9a-16d4-5892-9d91-faa37c3c57e3",interface="net0"} 31
+hypervisor_vm_network_transmit_drops_total{host="esxi01.example.com",vm="ha-host_VM0",vm_id="2de21d9a-16d4-5892-9d91-faa37c3c57e3",interface="net1"} 35
+hypervisor_vm_network_transmit_drops_total{host="esxi01.example.com",vm="ha-host_VM1",vm_id="9fcc8a9e-ff40-5e5f-93a0-520d3fdf622d",interface="net0"} 123
+hypervisor_vm_network_transmit_packets_total{host="esxi01.example.com",vm="ha-host_VM0",vm_id="2de21d9a-16d4-5892-9d91-faa37c3c57e3",interface="net0"} 139
+hypervisor_vm_network_transmit_packets_total{host="esxi01.example.com",vm="ha-host_VM0",vm_id="2de21d9a-16d4-5892-9d91-faa37c3c57e3",interface="net1"} 143
+hypervisor_vm_network_transmit_packets_total{host="esxi01.example.com",vm="ha-host_VM1",vm_id="9fcc8a9e-ff40-5e5f-93a0-520d3fdf622d",interface="net0"} 31
+hypervisor_vm_running{host="esxi01.example.com",vm="ha-host_VM0",vm_id="2de21d9a-16d4-5892-9d91-faa37c3c57e3"} 1
+hypervisor_vm_running{host="esxi01.example.com",vm="ha-host_VM2",vm_id="79978a32-181f-5d87-aa2d-8a895c90d77d"} 0
+hypervisor_vm_running{host="esxi01.example.com",vm="ha-host_VM1",vm_id="9fcc8a9e-ff40-5e5f-93a0-520d3fdf622d"} 1
+hypervisor_vm_snapshot_oldest_timestamp_seconds{host="esxi01.example.com",vm="ha-host_VM0",vm_id="2de21d9a-16d4-5892-9d91-faa37c3c57e3"} 1.767323045e+09
+hypervisor_vm_snapshots{host="esxi01.example.com",vm="ha-host_VM0",vm_id="2de21d9a-16d4-5892-9d91-faa37c3c57e3"} 2
+hypervisor_vm_snapshots{host="esxi01.example.com",vm="ha-host_VM2",vm_id="79978a32-181f-5d87-aa2d-8a895c90d77d"} 0
+hypervisor_vm_snapshots{host="esxi01.example.com",vm="ha-host_VM1",vm_id="9fcc8a9e-ff40-5e5f-93a0-520d3fdf622d"} 0
+hypervisor_vm_tools_running{host="esxi01.example.com",vm="ha-host_VM0",vm_id="2de21d9a-16d4-5892-9d91-faa37c3c57e3"} 0
+hypervisor_vm_tools_running{host="esxi01.example.com",vm="ha-host_VM2",vm_id="79978a32-181f-5d87-aa2d-8a895c90d77d"} 0
+hypervisor_vm_tools_running{host="esxi01.example.com",vm="ha-host_VM1",vm_id="9fcc8a9e-ff40-5e5f-93a0-520d3fdf622d"} 1

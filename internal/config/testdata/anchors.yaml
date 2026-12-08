@@ -1,0 +1,13 @@
+# Anchors and aliases work.
+esxi:
+  listen:
+    tls_cert_file: /run/secrets/exporter-tls-cert
+    tls_key_file: /run/secrets/exporter-tls-key
+    username: &user vmagent
+    password_file: /run/secrets/exporter-password
+  hosts: &hosts
+    - esxi01.example.com
+  username: *user
+  password_file: /run/secrets/esxi-password
+  ca_file: /etc/hypervisor-exporter/esxi-ca.pem
+  <<: {interval: 30s}

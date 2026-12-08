@@ -1,0 +1,5 @@
+proxmox:
+  node: pve01
+---
+proxmox:
+  node: pve02

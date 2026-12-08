@@ -1,0 +1,18 @@
+proxmox:
+  node: ""
+  interval: 5s
+  push:
+    url: http://monitoring.example.com/api/v1/import/prometheus
+    username: "pve:01"
+    password_file: push-password
+    ca_file: /etc/hypervisor-exporter/push-ca.pem
+    timeout: 0s
+    max_buffer_age: 2h
+  ipmi:
+    interval: 10s
+    timeout: 10s
+  storage:
+    interval: 30s
+    timeout: -1s
+    ssacli_path: ssacli
+    storcli_path: ${CREDENTIALS_DIRECTORY}/storcli64

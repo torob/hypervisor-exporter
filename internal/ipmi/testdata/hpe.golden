@@ -1,0 +1,30 @@
+hypervisor_host_power_watts{host="pve01"} 285
+hypervisor_host_sel_entries{host="pve01"} 12
+hypervisor_host_sensor_health{host="pve01",sensor="01-Inlet Ambient",sensor_type="temperature",role="inlet",state="nominal"} 0
+hypervisor_host_sensor_health{host="pve01",sensor="02-CPU 1",sensor_type="temperature",role="cpu",state="nominal"} 0
+hypervisor_host_sensor_health{host="pve01",sensor="03-CPU 2",sensor_type="temperature",role="cpu",state="nominal"} 0
+hypervisor_host_sensor_health{host="pve01",sensor="04-P1 DIMM 1-6",sensor_type="temperature",state="nominal"} 0
+hypervisor_host_sensor_health{host="pve01",sensor="05-P1 DIMM 7-12",sensor_type="temperature",state="no reading"} 3
+hypervisor_host_sensor_health{host="pve01",sensor="06-HD Max",sensor_type="temperature",state="nominal"} 0
+hypervisor_host_sensor_health{host="pve01",sensor="07-Chipset",sensor_type="temperature",state="warning"} 1
+hypervisor_host_sensor_health{host="pve01",sensor="08-VR P1",sensor_type="temperature",state="critical"} 2
+hypervisor_host_sensor_health{host="pve01",sensor="Fan 1",sensor_type="fan",state="nominal"} 0
+hypervisor_host_sensor_health{host="pve01",sensor="Fan 2",sensor_type="fan",state="nominal"} 0
+hypervisor_host_sensor_health{host="pve01",sensor="Fan 3",sensor_type="fan",state="nominal"} 0
+hypervisor_host_sensor_health{host="pve01",sensor="Fan 4",sensor_type="fan",state="no reading"} 3
+hypervisor_host_sensor_health{host="pve01",sensor="Power Meter",sensor_type="power",state="nominal"} 0
+hypervisor_host_sensor_health{host="pve01",sensor="Power Supply 1",sensor_type="other",state="nominal"} 0
+hypervisor_host_sensor_health{host="pve01",sensor="Power Supply 2",sensor_type="other",state="critical"} 2
+hypervisor_host_sensor_health{host="pve01",sensor="Power Supplies",sensor_type="other",state="nominal"} 0
+hypervisor_host_sensor_health{host="pve01",sensor="Fans",sensor_type="fan",state="warning"} 1
+hypervisor_host_sensor_value{host="pve01",sensor="01-Inlet Ambient",sensor_type="temperature",unit="celsius",role="inlet"} 22
+hypervisor_host_sensor_value{host="pve01",sensor="02-CPU 1",sensor_type="temperature",unit="celsius",role="cpu"} 40
+hypervisor_host_sensor_value{host="pve01",sensor="03-CPU 2",sensor_type="temperature",unit="celsius",role="cpu"} 38
+hypervisor_host_sensor_value{host="pve01",sensor="04-P1 DIMM 1-6",sensor_type="temperature",unit="celsius"} 33
+hypervisor_host_sensor_value{host="pve01",sensor="06-HD Max",sensor_type="temperature",unit="celsius"} 35
+hypervisor_host_sensor_value{host="pve01",sensor="07-Chipset",sensor_type="temperature",unit="celsius"} 80
+hypervisor_host_sensor_value{host="pve01",sensor="08-VR P1",sensor_type="temperature",unit="celsius"} 110
+hypervisor_host_sensor_value{host="pve01",sensor="Fan 1",sensor_type="fan",unit="percent"} 29.4
+hypervisor_host_sensor_value{host="pve01",sensor="Fan 2",sensor_type="fan",unit="percent"} 31.36
+hypervisor_host_sensor_value{host="pve01",sensor="Fan 3",sensor_type="fan",unit="percent"} 29.4
+hypervisor_host_sensor_value{host="pve01",sensor="Power Meter",sensor_type="power",unit="watts"} 280

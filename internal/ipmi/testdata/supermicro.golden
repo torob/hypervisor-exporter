@@ -1,0 +1,44 @@
+hypervisor_host_sel_entries{host="pve01"} 3
+hypervisor_host_sensor_health{host="pve01",sensor="CPU1 Temp",sensor_type="temperature",role="cpu",state="nominal"} 0
+hypervisor_host_sensor_health{host="pve01",sensor="CPU2 Temp",sensor_type="temperature",role="cpu",state="nominal"} 0
+hypervisor_host_sensor_health{host="pve01",sensor="PCH Temp",sensor_type="temperature",state="nominal"} 0
+hypervisor_host_sensor_health{host="pve01",sensor="System Temp",sensor_type="temperature",role="inlet",state="nominal"} 0
+hypervisor_host_sensor_health{host="pve01",sensor="Peripheral Temp",sensor_type="temperature",state="nominal"} 0
+hypervisor_host_sensor_health{host="pve01",sensor="DIMMA1 Temp",sensor_type="temperature",state="nominal"} 0
+hypervisor_host_sensor_health{host="pve01",sensor="DIMMB1 Temp",sensor_type="temperature",state="no reading"} 3
+hypervisor_host_sensor_health{host="pve01",sensor="FAN1",sensor_type="fan",state="nominal"} 0
+hypervisor_host_sensor_health{host="pve01",sensor="FAN2",sensor_type="fan",state="nominal"} 0
+hypervisor_host_sensor_health{host="pve01",sensor="FAN3",sensor_type="fan",state="no reading"} 3
+hypervisor_host_sensor_health{host="pve01",sensor="FAN4",sensor_type="fan",state="critical"} 2
+hypervisor_host_sensor_health{host="pve01",sensor="FANA",sensor_type="fan",state="nominal"} 0
+hypervisor_host_sensor_health{host="pve01",sensor="12V",sensor_type="voltage",state="nominal"} 0
+hypervisor_host_sensor_health{host="pve01",sensor="5VCC",sensor_type="voltage",state="nominal"} 0
+hypervisor_host_sensor_health{host="pve01",sensor="3.3VCC",sensor_type="voltage",state="nominal"} 0
+hypervisor_host_sensor_health{host="pve01",sensor="VBAT",sensor_type="voltage",state="nominal"} 0
+hypervisor_host_sensor_health{host="pve01",sensor="Vcpu1",sensor_type="voltage",state="nominal"} 0
+hypervisor_host_sensor_health{host="pve01",sensor="5VSB",sensor_type="voltage",state="warning"} 1
+hypervisor_host_sensor_health{host="pve01",sensor="VDimmAB",sensor_type="voltage",state="nominal"} 0
+hypervisor_host_sensor_health{host="pve01",sensor="PS1 Curr In",sensor_type="current",state="nominal"} 0
+hypervisor_host_sensor_health{host="pve01",sensor="PS1 Input Power",sensor_type="power",state="nominal"} 0
+hypervisor_host_sensor_health{host="pve01",sensor="PS Status",sensor_type="other",state="nominal"} 0
+hypervisor_host_sensor_health{host="pve01",sensor="PS Status #2",sensor_type="other",role="psu2",state="critical"} 2
+hypervisor_host_sensor_health{host="pve01",sensor="Chassis Intru",sensor_type="other",state="nominal"} 0
+hypervisor_host_sensor_value{host="pve01",sensor="CPU1 Temp",sensor_type="temperature",unit="celsius",role="cpu"} 45
+hypervisor_host_sensor_value{host="pve01",sensor="CPU2 Temp",sensor_type="temperature",unit="celsius",role="cpu"} 42
+hypervisor_host_sensor_value{host="pve01",sensor="PCH Temp",sensor_type="temperature",unit="celsius"} 52
+hypervisor_host_sensor_value{host="pve01",sensor="System Temp",sensor_type="temperature",unit="celsius",role="inlet"} 28
+hypervisor_host_sensor_value{host="pve01",sensor="Peripheral Temp",sensor_type="temperature",unit="celsius"} 34
+hypervisor_host_sensor_value{host="pve01",sensor="DIMMA1 Temp",sensor_type="temperature",unit="celsius"} 31
+hypervisor_host_sensor_value{host="pve01",sensor="FAN1",sensor_type="fan",unit="rpm"} 3500
+hypervisor_host_sensor_value{host="pve01",sensor="FAN2",sensor_type="fan",unit="rpm"} 3600
+hypervisor_host_sensor_value{host="pve01",sensor="FAN4",sensor_type="fan",unit="rpm"} 300
+hypervisor_host_sensor_value{host="pve01",sensor="FANA",sensor_type="fan",unit="rpm"} 3400
+hypervisor_host_sensor_value{host="pve01",sensor="12V",sensor_type="voltage",unit="volts"} 12
+hypervisor_host_sensor_value{host="pve01",sensor="5VCC",sensor_type="voltage",unit="volts"} 5.022
+hypervisor_host_sensor_value{host="pve01",sensor="3.3VCC",sensor_type="voltage",unit="volts"} 3.298
+hypervisor_host_sensor_value{host="pve01",sensor="VBAT",sensor_type="voltage",unit="volts"} 3.105
+hypervisor_host_sensor_value{host="pve01",sensor="Vcpu1",sensor_type="voltage",unit="volts"} 0.83
+hypervisor_host_sensor_value{host="pve01",sensor="5VSB",sensor_type="voltage",unit="volts"} 4.563
+hypervisor_host_sensor_value{host="pve01",sensor="VDimmAB",sensor_type="voltage",unit="volts"} 1.2
+hypervisor_host_sensor_value{host="pve01",sensor="PS1 Curr In",sensor_type="current",unit="amperes"} 1.2
+hypervisor_host_sensor_value{host="pve01",sensor="PS1 Input Power",sensor_type="power",unit="watts"} 300

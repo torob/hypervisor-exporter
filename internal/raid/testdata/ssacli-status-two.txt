@@ -1,0 +1,12 @@
+
+Smart Array P440ar in Slot 0 (Embedded)
+   Controller Status: OK
+   Cache Status: Permanently Disabled
+   Cache Status Details: Cache disabled; low batteries.
+   Battery/Capacitor Status: Failed (Replace Batteries/Capacitors)
+
+Smart Array P840 in Slot 1
+   Controller Status: OK
+   Cache Status: Temporarily Disabled
+   Cache Status Details: Cache disabled; battery/capacitor not present.
+

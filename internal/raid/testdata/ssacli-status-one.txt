@@ -1,0 +1,6 @@
+
+HPE Smart Array P408i-a SR Gen10 in Slot 0 (Embedded)
+   Controller Status: OK
+   Cache Status: OK
+   Battery/Capacitor Status: OK
+

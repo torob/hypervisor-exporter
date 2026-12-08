@@ -1,0 +1,35 @@
+# Configuration of the esxi run command on a monitoring host.
+# Reference: docs/configuration.md
+
+sensor_roles:
+  # HPE: "01-Inlet Ambient". Supermicro: "Inlet Temp".
+  - match: '.*(01-Inlet Ambient|Inlet Temp).*'
+    sensor_type: temperature
+    role: inlet
+  # HPE: "02-CPU 1". Supermicro: "CPU1 Temp".
+  - match: '.*CPU ?[0-9]+.*'
+    sensor_type: temperature
+    role: cpu
+
+esxi:
+  # The /metrics endpoint. It always uses TLS 1.3 and basic auth.
+  listen:
+    address: ":9272"
+    tls_cert_file: /run/secrets/exporter-tls-cert
+    tls_key_file: /run/secrets/exporter-tls-key
+    # client_ca_file: /run/secrets/exporter-client-ca   # Optional: require a client certificate.
+    username: vmagent
+    password_file: /run/secrets/exporter-password
+
+  # The connection to the ESXi hosts.
+  username: svc-hv-exporter
+  password_file: /run/secrets/esxi-password
+  ca_file: /etc/hypervisor-exporter/esxi-ca.pem
+  interval: 60s
+  timeout: 30s
+  concurrency: 8
+  login_backoff: 15m
+  hosts:
+    - esxi01.example.com
+    - esxi02.example.com
+    - esxi03.example.com

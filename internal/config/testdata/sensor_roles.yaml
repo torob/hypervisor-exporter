@@ -1,0 +1,24 @@
+sensor_roles:
+  - match: '.*(Inlet Temp'
+    role: inlet
+  - match: 'CPU[0-9]+ Temp'
+    sensor_type: temperatures
+    role: CPU
+  - sensor_type: fan
+  - match: 'Fan.*'
+  - just a string
+  -
+  - match: 'PSU.*'
+    sensor_type: power
+    role: psu_1
+esxi:
+  listen:
+    tls_cert_file: /run/secrets/exporter-tls-cert
+    tls_key_file: /run/secrets/exporter-tls-key
+    username: vmagent
+    password_file: /run/secrets/exporter-password
+  hosts:
+    - esxi01.example.com
+  username: svc-hv-exporter
+  password_file: /run/secrets/esxi-password
+  ca_file: /etc/hypervisor-exporter/esxi-ca.pem

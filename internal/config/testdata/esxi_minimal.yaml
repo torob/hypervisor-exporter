@@ -1,0 +1,12 @@
+# Only the required keys of esxi run.
+esxi:
+  listen:
+    tls_cert_file: /run/secrets/exporter-tls-cert
+    tls_key_file: /run/secrets/exporter-tls-key
+    username: vmagent
+    password_file: /run/secrets/exporter-password
+  hosts:
+    - esxi01.example.com
+  username: svc-hv-exporter
+  password_file: /run/secrets/esxi-password
+  ca_file: /etc/hypervisor-exporter/esxi-ca.pem

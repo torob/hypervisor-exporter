@@ -1,0 +1,284 @@
+{
+"Controllers":[
+{
+	"Command Status" : {
+		"CLI Version" : "007.2707.0000.0000 Dec 18, 2023",
+		"Operating system" : "Linux 6.8.12-4-pve",
+		"Controller" : 0,
+		"Status" : "Success",
+		"Description" : "None"
+	},
+	"Response Data" : {
+		"Basics" : {
+			"Controller" : 0,
+			"Model" : "AVAGO MegaRAID SAS 9361-8i",
+			"Serial Number" : "SK00000000",
+			"Current Controller Date/Time" : "12/07/2026, 10:15:02",
+			"Current System Date/time" : "12/07/2026, 10:15:03",
+			"SAS Address" : "500605b000000000",
+			"PCI Address" : "00:3b:00:00",
+			"Mfg Date" : "03/14/19",
+			"Rework Date" : "00/00/00",
+			"Revision No" : "03005"
+		},
+		"Version" : {
+			"Firmware Package Build" : "24.21.0-0151",
+			"Firmware Version" : "4.680.00-8527",
+			"Bios Version" : "6.36.00.3_4.19.08.00_0x06180203",
+			"NVDATA Version" : "3.1705.00-0020",
+			"Ctrl-R Version" : "5.19-0603",
+			"Preboot CLI Version" : "01.07-05:#%0000",
+			"Boot Block Version" : "3.07.00.00-0003",
+			"Driver Name" : "megaraid_sas",
+			"Driver Version" : "07.727.03.00-rc1"
+		},
+		"Bus" : {
+			"Vendor Id" : 4096,
+			"Device Id" : 93,
+			"SubVendor Id" : 4096,
+			"SubDevice Id" : 37728,
+			"Host Interface" : "PCI-E",
+			"Device Interface" : "SAS-12G",
+			"Bus Number" : 59,
+			"Device Number" : 0,
+			"Function Number" : 0,
+			"Domain ID" : 0
+		},
+		"Pending Images in Flash" : {
+			"Image name" : "No pending images"
+		},
+		"Status" : {
+			"Controller Status" : "Optimal",
+			"Memory Correctable Errors" : 0,
+			"Memory Uncorrectable Errors" : 0,
+			"ECC Bucket Count" : 0,
+			"Any Offline VD Cache Preserved" : "No",
+			"BBU Status" : 0,
+			"PD Firmware Download in progress" : "No",
+			"Support PD Firmware Download" : "Yes",
+			"Lock Key Assigned" : "No",
+			"Failed to get lock key on bootup" : "No",
+			"Lock key has not been backed up" : "No",
+			"Bios was not detected during boot" : "No",
+			"Controller must be rebooted to complete security operation" : "No",
+			"A rollback operation is in progress" : "No",
+			"At least one PFK exists in NVRAM" : "No",
+			"SSC Policy is WB" : "No",
+			"Controller has booted into safe mode" : "No",
+			"Controller shutdown required" : "No"
+		},
+		"HwCfg" : {
+			"ChipRevision" : " C0",
+			"BatteryFRU" : "N/A",
+			"Front End Port Count" : 0,
+			"Backend Port Count" : 8,
+			"BBU" : "Present",
+			"Alarm" : "Absent",
+			"Serial Debugger" : "Present",
+			"NVRAM Size" : "32KB",
+			"Flash Size" : "16MB",
+			"On Board Memory Size" : "1024MB",
+			"CacheVault Flash Size" : "4.000 GB",
+			"TPM" : "Absent",
+			"Upgrade Key" : "Absent",
+			"On Board Expander" : "Absent",
+			"Temperature Sensor for ROC" : "Present",
+			"Temperature Sensor for Controller" : "Absent",
+			"Upgradable CPLD" : "Absent",
+			"Upgradable PSOC" : "Present",
+			"Current Size of CacheCade (GB)" : 0,
+			"Current Size of FW Cache (MB)" : 709,
+			"ROC temperature(Degree Celsius)" : 61
+		},
+		"Virtual Drives" : 3,
+		"VD LIST" : [
+			{
+				"DG/VD" : "0/0",
+				"TYPE" : "RAID1",
+				"State" : "Optl",
+				"Access" : "RW",
+				"Consist" : "Yes",
+				"Cache" : "RWBD",
+				"Cac" : "-",
+				"sCC" : "ON",
+				"Size" : "446.625 GB",
+				"Name" : "system"
+			},
+			{
+				"DG/VD" : "1/1",
+				"TYPE" : "RAID5",
+				"State" : "Dgrd",
+				"Access" : "RW",
+				"Consist" : "No",
+				"Cache" : "RWBD",
+				"Cac" : "-",
+				"sCC" : "ON",
+				"Size" : "3.491 TB",
+				"Name" : "data"
+			},
+			{
+				"DG/VD" : "2/2",
+				"TYPE" : "RAID1",
+				"State" : "Rec",
+				"Access" : "RW",
+				"Consist" : "No",
+				"Cache" : "RWBD",
+				"Cac" : "-",
+				"sCC" : "ON",
+				"Size" : "1.745 TB",
+				"Name" : "backup"
+			}
+		],
+		"Physical Drives" : 8,
+		"PD LIST" : [
+			{
+				"EID:Slt" : "252:0",
+				"DID" : 8,
+				"State" : "Onln",
+				"DG" : 0,
+				"Size" : "446.625 GB",
+				"Intf" : "SATA",
+				"Med" : "SSD",
+				"SED" : "N",
+				"PI" : "N",
+				"SeSz" : "512B",
+				"Model" : "SAMSUNG MZ7LH480HAHQ-00005",
+				"Sp" : "U",
+				"Type" : "-"
+			},
+			{
+				"EID:Slt" : "252:1",
+				"DID" : 9,
+				"State" : "Onln",
+				"DG" : 0,
+				"Size" : "446.625 GB",
+				"Intf" : "SATA",
+				"Med" : "SSD",
+				"SED" : "N",
+				"PI" : "N",
+				"SeSz" : "512B",
+				"Model" : "SAMSUNG MZ7LH480HAHQ-00005",
+				"Sp" : "U",
+				"Type" : "-"
+			},
+			{
+				"EID:Slt" : "252:2",
+				"DID" : 10,
+				"State" : "Onln",
+				"DG" : 1,
+				"Size" : "1.745 TB",
+				"Intf" : "SAS",
+				"Med" : "HDD",
+				"SED" : "N",
+				"PI" : "N",
+				"SeSz" : "512B",
+				"Model" : "AL15SEB18EQ     ",
+				"Sp" : "U",
+				"Type" : "-"
+			},
+			{
+				"EID:Slt" : "252:3",
+				"DID" : 11,
+				"State" : "Rbld",
+				"DG" : 1,
+				"Size" : "1.745 TB",
+				"Intf" : "SAS",
+				"Med" : "HDD",
+				"SED" : "N",
+				"PI" : "N",
+				"SeSz" : "512B",
+				"Model" : "AL15SEB18EQ     ",
+				"Sp" : "U",
+				"Type" : "-"
+			},
+			{
+				"EID:Slt" : "252:4",
+				"DID" : 12,
+				"State" : "Onln",
+				"DG" : 1,
+				"Size" : "1.745 TB",
+				"Intf" : "SAS",
+				"Med" : "HDD",
+				"SED" : "N",
+				"PI" : "N",
+				"SeSz" : "512B",
+				"Model" : "AL15SEB18EQ     ",
+				"Sp" : "U",
+				"Type" : "-"
+			},
+			{
+				"EID:Slt" : "252:5",
+				"DID" : 13,
+				"State" : "UGood",
+				"DG" : "-",
+				"Size" : "1.745 TB",
+				"Intf" : "SAS",
+				"Med" : "HDD",
+				"SED" : "N",
+				"PI" : "N",
+				"SeSz" : "512B",
+				"Model" : "AL15SEB18EQ     ",
+				"Sp" : "U",
+				"Type" : "-"
+			},
+			{
+				"EID:Slt" : "252:6",
+				"DID" : 14,
+				"State" : "Onln",
+				"DG" : 2,
+				"Size" : "1.745 TB",
+				"Intf" : "SAS",
+				"Med" : "HDD",
+				"SED" : "N",
+				"PI" : "N",
+				"SeSz" : "512B",
+				"Model" : "AL15SEB18EQ     ",
+				"Sp" : "U",
+				"Type" : "-"
+			},
+			{
+				"EID:Slt" : "252:7",
+				"DID" : 15,
+				"State" : "Onln",
+				"DG" : 2,
+				"Size" : "1.745 TB",
+				"Intf" : "SAS",
+				"Med" : "HDD",
+				"SED" : "N",
+				"PI" : "N",
+				"SeSz" : "512B",
+				"Model" : "AL15SEB18EQ     ",
+				"Sp" : "U",
+				"Type" : "-"
+			}
+		],
+		"Enclosures" : 1,
+		"Enclosure LIST" : [
+			{
+				"EID" : 252,
+				"State" : "OK",
+				"Slots" : 8,
+				"PD" : 8,
+				"PS" : 0,
+				"Fans" : 0,
+				"TSs" : 0,
+				"Alms" : 0,
+				"SIM" : 1,
+				"Port#" : "-",
+				"ProdID" : "SGPIO",
+				"VendorSpecific" : " "
+			}
+		],
+		"Cachevault_Info" : [
+			{
+				"Model" : "CVPM02",
+				"State" : "Optimal",
+				"Temp" : "29C",
+				"Mode" : "-",
+				"MfgDate" : "2019/02/11"
+			}
+		]
+	}
+}
+]
+}

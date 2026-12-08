@@ -1,0 +1,11 @@
+# Empty sections: all default values.
+proxmox:
+  node: pve01
+  push:
+    url: https://192.0.2.10/api/v1/import/prometheus
+    username: pve01-push
+    password_file: /etc/hypervisor-exporter/push-password
+    ca_file: /etc/hypervisor-exporter/push-ca.pem
+    max_buffer_age: 0s
+  ipmi: {}
+  storage: {}

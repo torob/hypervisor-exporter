@@ -1,0 +1,36 @@
+hypervisor_host_storage_health{host="pve01",component="controller",name="Smart Array P440ar in Slot 0 (Embedded)",state="OK"} 0
+hypervisor_host_storage_health{host="pve01",component="cache",name="Smart Array P440ar in Slot 0 (Embedded)/cache",state="Permanently Disabled"} 1
+hypervisor_host_storage_health{host="pve01",component="battery",name="Smart Array P440ar in Slot 0 (Embedded)/battery",state="Failed (Replace Batteries/Capacitors)"} 2
+hypervisor_host_storage_health{host="pve01",component="logical_drive",name="Smart Array P440ar in Slot 0 (Embedded)/logicaldrive 1",state="Interim Recovery Mode"} 1
+hypervisor_host_storage_health{host="pve01",component="logical_drive",name="Smart Array P440ar in Slot 0 (Embedded)/logicaldrive 2",state="Recovering"} 1
+hypervisor_host_storage_health{host="pve01",component="physical_drive",name="Smart Array P440ar in Slot 0 (Embedded)/physicaldrive 1I:1:1",state="OK"} 0
+hypervisor_host_storage_health{host="pve01",component="physical_drive",name="Smart Array P440ar in Slot 0 (Embedded)/physicaldrive 1I:1:2",state="Failed"} 2
+hypervisor_host_storage_health{host="pve01",component="physical_drive",name="Smart Array P440ar in Slot 0 (Embedded)/physicaldrive 1I:1:3",state="OK"} 0
+hypervisor_host_storage_health{host="pve01",component="physical_drive",name="Smart Array P440ar in Slot 0 (Embedded)/physicaldrive 1I:1:4",state="Rebuilding"} 1
+hypervisor_host_storage_health{host="pve01",component="physical_drive",name="Smart Array P440ar in Slot 0 (Embedded)/physicaldrive 2I:1:5",state="OK"} 0
+hypervisor_host_storage_health{host="pve01",component="physical_drive",name="Smart Array P440ar in Slot 0 (Embedded)/physicaldrive 2I:1:6",state="Predictive Failure"} 1
+hypervisor_host_storage_health{host="pve01",component="physical_drive",name="Smart Array P440ar in Slot 0 (Embedded)/physicaldrive 2I:1:7",state="OK"} 0
+hypervisor_host_storage_health{host="pve01",component="controller",name="Smart Array P840 in Slot 1",state="OK"} 0
+hypervisor_host_storage_health{host="pve01",component="cache",name="Smart Array P840 in Slot 1/cache",state="Temporarily Disabled"} 1
+hypervisor_host_storage_health{host="pve01",component="logical_drive",name="Smart Array P840 in Slot 1/logicaldrive 1",state="OK"} 0
+hypervisor_host_storage_health{host="pve01",component="physical_drive",name="Smart Array P840 in Slot 1/physicaldrive 1I:0:1",state="OK"} 0
+hypervisor_host_storage_health{host="pve01",component="physical_drive",name="Smart Array P840 in Slot 1/physicaldrive 1I:0:2",state="OK"} 0
+hypervisor_host_storage_health{host="pve01",component="physical_drive",name="Smart Array P840 in Slot 1/physicaldrive 1I:0:3",state="OK"} 0
+hypervisor_host_storage_health{host="pve01",component="physical_drive",name="Smart Array P840 in Slot 1/physicaldrive 1I:0:4",state="OK"} 0
+hypervisor_host_storage_health{host="pve01",component="physical_drive",name="Smart Array P840 in Slot 1/physicaldrive 1I:0:5",state="OK"} 0
+hypervisor_host_storage_health{host="pve01",component="controller",name="c0",state="Optimal"} 0
+hypervisor_host_storage_health{host="pve01",component="battery",name="c0/battery",state="Optimal"} 0
+hypervisor_host_storage_health{host="pve01",component="logical_drive",name="c0/v0",state="Optl"} 0
+hypervisor_host_storage_health{host="pve01",component="logical_drive",name="c0/v1",state="Dgrd"} 1
+hypervisor_host_storage_health{host="pve01",component="logical_drive",name="c0/v2",state="Rec"} 1
+hypervisor_host_storage_health{host="pve01",component="physical_drive",name="c0/e252/s0",state="Onln"} 0
+hypervisor_host_storage_health{host="pve01",component="physical_drive",name="c0/e252/s1",state="Onln"} 0
+hypervisor_host_storage_health{host="pve01",component="physical_drive",name="c0/e252/s2",state="Onln"} 0
+hypervisor_host_storage_health{host="pve01",component="physical_drive",name="c0/e252/s3",state="Rbld"} 1
+hypervisor_host_storage_health{host="pve01",component="physical_drive",name="c0/e252/s4",state="Onln"} 0
+hypervisor_host_storage_health{host="pve01",component="physical_drive",name="c0/e252/s5",state="UGood"} 0
+hypervisor_host_storage_health{host="pve01",component="physical_drive",name="c0/e252/s6",state="Onln"} 0
+hypervisor_host_storage_health{host="pve01",component="physical_drive",name="c0/e252/s7",state="Onln"} 0
+hypervisor_host_storage_health{host="pve01",component="controller",name="0000:5e:00.0",state="unsupported driver aacraid"} 3
+hypervisor_host_storage_health{host="pve01",component="controller",name="0000:86:00.0",state="unsupported driver smartpqi"} 3
+hypervisor_host_storage_health{host="pve01",component="controller",name="0000:d8:00.0",state="no driver"} 3

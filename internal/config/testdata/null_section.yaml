@@ -1,0 +1,7 @@
+proxmox:
+  push:
+    url: https://monitoring.example.com/api/v1/import/prometheus
+    password_file: /etc/hypervisor-exporter/push-password
+    ca_file: /etc/hypervisor-exporter/push-ca.pem
+  ipmi:
+  storage: ~

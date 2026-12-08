@@ -1,0 +1,42 @@
+
+HPE Smart Array P408i-a SR Gen10 in Slot 0 (Embedded)   (sn: PEYHB0ARH0000A)
+
+
+
+   Internal Drive Cage at Port 1I, Box 3, OK
+
+
+
+   Internal Drive Cage at Port 2I, Box 0, OK
+
+
+   Port Name: 1I
+         Port ID: 0
+         Port Connection Number: 0
+         SAS Address: 51402EC000000000
+         Port Location: Internal
+
+   Port Name: 2I
+         Port ID: 1
+         Port Connection Number: 1
+         SAS Address: 51402EC000000004
+         Port Location: Internal
+
+   Array A (Solid State SATA, Unused Space: 0  MB)
+
+      logicaldrive 1 (447.10 GB, RAID 1, OK)
+
+      physicaldrive 1I:3:1 (port 1I:box 3:bay 1, SATA SSD, 480 GB, OK)
+      physicaldrive 1I:3:2 (port 1I:box 3:bay 2, SATA SSD, 480 GB, OK)
+
+   Array B (SAS, Unused Space: 0  MB)
+
+      logicaldrive 2 (3.27 TB, RAID 5, OK)
+
+      physicaldrive 1I:3:3 (port 1I:box 3:bay 3, SAS HDD, 1.2 TB, OK)
+      physicaldrive 1I:3:4 (port 1I:box 3:bay 4, SAS HDD, 1.2 TB, OK)
+      physicaldrive 1I:3:5 (port 1I:box 3:bay 5, SAS HDD, 1.2 TB, OK)
+      physicaldrive 1I:3:6 (port 1I:box 3:bay 6, SAS HDD, 1.2 TB, OK)
+
+   SEP (Vendor ID HPE, Model Smart Adapter) 379  (WWID: 51402EC000000008, Port: Unknown)
+

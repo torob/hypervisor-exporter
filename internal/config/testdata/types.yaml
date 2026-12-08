@@ -1,0 +1,24 @@
+sensor_roles:
+  match: x
+esxi:
+  listen:
+    address: 9272
+    tls_cert_file: [/run/secrets/exporter-tls-cert]
+    tls_key_file: /run/secrets/exporter-tls-key
+    username: vmagent
+    password_file: /run/secrets/exporter-password
+  hosts:
+    esxi01: esxi01.example.com
+  username: svc-hv-exporter
+  password_file: /run/secrets/esxi-password
+  ca_file: /etc/hypervisor-exporter/esxi-ca.pem
+  interval: 60
+  timeout: true
+  concurrency: "8"
+  login_backoff: 15 minutes
+proxmox:
+  interval: 1.5
+  push: https://monitoring.example.com
+  ipmi: yes
+  storage:
+    - interval: 10m

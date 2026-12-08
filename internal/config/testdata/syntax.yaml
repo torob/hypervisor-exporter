@@ -1,0 +1,4 @@
+esxi:
+  listen:
+    address: ":9272"
+  username: svc: hv-exporter

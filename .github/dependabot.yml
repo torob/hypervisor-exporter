@@ -1,0 +1,37 @@
+# Dependabot opens update pull requests each week. One pull request contains
+# all minor and patch updates of an ecosystem. Each major update gets its own
+# pull request.
+version: 2
+updates:
+  # The actions in .github/workflows. Dependabot keeps the SHA pins and
+  # updates the version comments.
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 3
+    groups:
+      github-actions:
+        patterns: ["*"]
+        update-types: [minor, patch]
+
+  - package-ecosystem: gomod
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 3
+    groups:
+      go-modules:
+        patterns: ["*"]
+        update-types: [minor, patch]
+
+  # The build image in packaging/Dockerfile (tag and digest).
+  - package-ecosystem: docker
+    directory: /packaging
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 3
+    groups:
+      docker-images:
+        patterns: ["*"]
+        update-types: [minor, patch]

@@ -1,0 +1,54 @@
+
+Smart Array P440ar in Slot 0 (Embedded)   (sn: PDNLH0BRH0000A)
+
+
+   Internal Drive Cage at Port 1I, Box 1, OK
+
+
+
+   Internal Drive Cage at Port 2I, Box 1, OK
+
+
+   Port Name: 1I
+
+   Port Name: 2I
+
+   Array A (SAS, Unused Space: 0  MB)
+
+      logicaldrive 1 (558.88 GB, RAID 1, Interim Recovery Mode)
+
+      physicaldrive 1I:1:1 (port 1I:box 1:bay 1, SAS HDD, 600 GB, OK)
+      physicaldrive 1I:1:2 (port 1I:box 1:bay 2, SAS HDD, 600 GB, Failed)
+
+   Array B (SAS, Unused Space: 0  MB)
+
+      logicaldrive 2 (1.64 TB, RAID 5, Recovering, 37% complete)
+
+      physicaldrive 1I:1:3 (port 1I:box 1:bay 3, SAS HDD, 600 GB, OK)
+      physicaldrive 1I:1:4 (port 1I:box 1:bay 4, SAS HDD, 600 GB, Rebuilding)
+      physicaldrive 2I:1:5 (port 2I:box 1:bay 5, SAS HDD, 600 GB, OK)
+      physicaldrive 2I:1:6 (port 2I:box 1:bay 6, SAS HDD, 600 GB, Predictive Failure)
+
+   Unassigned
+
+      physicaldrive 2I:1:7 (port 2I:box 1:bay 7, SAS HDD, 600 GB, OK)
+
+   SEP (Vendor ID PMCSIERA, Model SRCv8x6G) 380  (WWID: 5001438000000000)
+
+Smart Array P840 in Slot 1   (sn: PDNNF0ARH0000B)
+
+
+   Port Name: 1I
+
+   Port Name: 2I
+
+   Array A (Solid State SAS, Unused Space: 0  MB)
+
+      logicaldrive 1 (1.75 TB, RAID 1+0, OK)
+
+      physicaldrive 1I:0:1 (port 1I:box 0:bay 1, SAS SSD, 960 GB, OK)
+      physicaldrive 1I:0:2 (port 1I:box 0:bay 2, SAS SSD, 960 GB, OK)
+      physicaldrive 1I:0:3 (port 1I:box 0:bay 3, SAS SSD, 960 GB, OK)
+      physicaldrive 1I:0:4 (port 1I:box 0:bay 4, SAS SSD, 960 GB, OK)
+      physicaldrive 1I:0:5 (port 1I:box 0:bay 5, SAS SSD, 960 GB, OK, spare)
+

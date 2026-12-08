@@ -1,0 +1,114 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  # release.yml calls this workflow before a release.
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version: 1.27.x
+      - uses: golangci/golangci-lint-action@ba0d7d2ec06a0ea1cb5fa41b2e4a3ab91d21278a # v9.3.0
+        with:
+          # v2.15.0 or later: older versions cannot read the export data of
+          # Go 1.27.3 and later.
+          version: v2.15.0
+
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version: 1.27.x
+      - name: Check the format
+        run: |
+          files="$(gofmt -l .)"
+          if [ -n "$files" ]; then
+            echo "These files are not formatted with gofmt:"
+            echo "$files"
+            exit 1
+          fi
+      - name: Vet
+        run: go vet ./...
+      - name: Test
+        # TestDescsMatchDocs (internal/metric) fails when desc_gen.go is not
+        # the generator output for docs/metrics.md.
+        # TestVMAgent (internal/push) needs Docker. The runner has Docker, so
+        # the test pulls victoriametrics/victoria-metrics and
+        # victoriametrics/vmagent from Docker Hub and runs them.
+        run: go test -race ./...
+
+  govulncheck:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version: 1.27.x
+      - name: Run govulncheck
+        run: go run golang.org/x/vuln/cmd/govulncheck@v1.10.0 ./...
+
+  # Tests the device-mapper ioctl code with a real LVM thin pool on a loop
+  # device. The test needs root.
+  privileged:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version: 1.27.x
+      - name: Install the LVM tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y lvm2 thin-provisioning-tools
+          sudo modprobe dm_thin_pool
+      - name: Run the privileged test as root
+        # Root uses the same Go toolchain and caches as the runner user.
+        run: |
+          sudo env \
+            "PATH=$PATH" \
+            "GOPATH=$(go env GOPATH)" \
+            "GOMODCACHE=$(go env GOMODCACHE)" \
+            "GOCACHE=$(go env GOCACHE)" \
+            go test -run TestPrivileged -v ./internal/devmapper/
+
+  # Runs "proxmox run --once" in a chroot in a new user namespace.
+  userns:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version: 1.27.x
+      - name: Allow unprivileged user namespaces
+        # Ubuntu 24.04 blocks them with AppArmor. Other kernels can lack this
+        # setting.
+        run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0 || true
+      - name: Run the chroot test
+        run: go test -run TestChroot -v ./cmd/hypervisor-exporter/

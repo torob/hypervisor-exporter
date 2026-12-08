@@ -1,0 +1,6 @@
+# Only the required keys of proxmox run.
+proxmox:
+  push:
+    url: https://monitoring.example.com:8427/api/v1/import/prometheus
+    password_file: ${CREDENTIALS_DIRECTORY}/push-password
+    ca_file: /etc/hypervisor-exporter/push-ca.pem

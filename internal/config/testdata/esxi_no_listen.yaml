@@ -1,0 +1,5 @@
+esxi:
+  hosts: []
+  username: ""
+  password_file: /run/secrets/esxi-password
+  ca_file: /etc/hypervisor-exporter/esxi-ca.pem

@@ -1,0 +1,17 @@
+esxi:
+  listen:
+    address: "localhost"
+    tls_cert_file: exporter-tls-cert
+    tls_key_file: ./exporter-tls-key
+    client_ca_file: /run/${CREDENTIALS_DIRECTORY}/ca.pem
+    username: "vm:agent"
+    password_file: ${CREDENTIALS_DIRECTORY}/
+  hosts:
+    - esxi01.example.com
+  username: svc-hv-exporter
+  password_file: $CREDENTIALS_DIRECTORY/esxi-password
+  ca_file: ""
+  interval: 10s
+  timeout: 10s
+  concurrency: 0
+  login_backoff: 30s

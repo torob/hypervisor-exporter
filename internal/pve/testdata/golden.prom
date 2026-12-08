@@ -1,0 +1,223 @@
+hypervisor_host_boot_time_seconds{host="pve01"} 1.7e+09
+hypervisor_host_cpu_cores{host="pve01"} 32
+hypervisor_host_cpu_count{host="pve01"} 64
+hypervisor_host_cpu_frequency_hertz{host="pve01"} 2e+09
+hypervisor_host_cpu_sockets{host="pve01"} 2
+hypervisor_host_cpu_threads{host="pve01"} 64
+hypervisor_host_cpu_used_seconds_total{host="pve01"} 1.58084491e+06
+hypervisor_host_disk_capacity_bytes{host="pve01",disk="nvme0n1",model="EXAMPLE NVME 1.6T"} 1.7179869184e+12
+hypervisor_host_disk_capacity_bytes{host="pve01",disk="sda",model="EXAMPLE SSD 480G"} 5.1539607552e+11
+hypervisor_host_disk_capacity_bytes{host="pve01",disk="sdb",model="EXAMPLE HDD 4T"} 4.398046511104e+12
+hypervisor_host_disk_io_errors_total{host="pve01",disk="sda"} 0
+hypervisor_host_disk_io_errors_total{host="pve01",disk="sdb"} 31
+hypervisor_host_disk_read_bytes_total{host="pve01",disk="nvme0n1"} 2.86765056e+08
+hypervisor_host_disk_read_bytes_total{host="pve01",disk="sda"} 4.1005056e+07
+hypervisor_host_disk_read_bytes_total{host="pve01",disk="sdb"} 8.1965056e+07
+hypervisor_host_disk_read_time_seconds_total{host="pve01",disk="nvme0n1"} 2.103
+hypervisor_host_disk_read_time_seconds_total{host="pve01",disk="sda"} 0.303
+hypervisor_host_disk_read_time_seconds_total{host="pve01",disk="sdb"} 0.603
+hypervisor_host_disk_reads_completed_total{host="pve01",disk="nvme0n1"} 7011
+hypervisor_host_disk_reads_completed_total{host="pve01",disk="sda"} 1011
+hypervisor_host_disk_reads_completed_total{host="pve01",disk="sdb"} 2011
+hypervisor_host_disk_write_time_seconds_total{host="pve01",disk="nvme0n1"} 4.206
+hypervisor_host_disk_write_time_seconds_total{host="pve01",disk="sda"} 0.606
+hypervisor_host_disk_write_time_seconds_total{host="pve01",disk="sdb"} 1.206
+hypervisor_host_disk_writes_completed_total{host="pve01",disk="nvme0n1"} 14022
+hypervisor_host_disk_writes_completed_total{host="pve01",disk="sda"} 2022
+hypervisor_host_disk_writes_completed_total{host="pve01",disk="sdb"} 4022
+hypervisor_host_disk_written_bytes_total{host="pve01",disk="nvme0n1"} 5.73530112e+08
+hypervisor_host_disk_written_bytes_total{host="pve01",disk="sda"} 8.2010112e+07
+hypervisor_host_disk_written_bytes_total{host="pve01",disk="sdb"} 1.63930112e+08
+hypervisor_host_info{host="pve01",platform="proxmox",version="8.4.1",vendor="Example Vendor",model="Example Server X100",serial="EXAMPLE0001",cpu_model="Intel(R) Xeon(R) Gold 6338 CPU @ 2.00GHz"} 1
+hypervisor_host_memory_bytes{host="pve01",memory_type="used"} 1.69038979072e+11
+hypervisor_host_memory_bytes{host="pve01",memory_type="cache"} 8.8493828096e+10
+hypervisor_host_memory_bytes{host="pve01",memory_type="free"} 1.2641974272e+10
+hypervisor_host_memory_sharing_saved_bytes{host="pve01"} 5.05675776e+08
+hypervisor_host_memory_swap_in_bytes_total{host="pve01"} 1.7698816e+07
+hypervisor_host_memory_swap_out_bytes_total{host="pve01"} 3.590144e+07
+hypervisor_host_memory_swap_total_bytes{host="pve01"} 8.589930496e+09
+hypervisor_host_memory_swap_used_bytes{host="pve01"} 3.97930496e+08
+hypervisor_host_memory_total_bytes{host="pve01"} 2.7017478144e+11
+hypervisor_host_network_receive_bytes_total{host="pve01",interface="bond0",kind="bond"} 5.000001e+06
+hypervisor_host_network_receive_bytes_total{host="pve01",interface="bond0.100",kind="vlan"} 6.000001e+06
+hypervisor_host_network_receive_bytes_total{host="pve01",interface="dummy0",kind="other"} 9.000001e+06
+hypervisor_host_network_receive_bytes_total{host="pve01",interface="eno1",kind="physical"} 2.000001e+06
+hypervisor_host_network_receive_bytes_total{host="pve01",interface="eno2",kind="physical"} 3.000001e+06
+hypervisor_host_network_receive_bytes_total{host="pve01",interface="eno3",kind="physical"} 4.000001e+06
+hypervisor_host_network_receive_bytes_total{host="pve01",interface="vmbr0",kind="bridge"} 7.000001e+06
+hypervisor_host_network_receive_bytes_total{host="pve01",interface="vmbr1",kind="bridge"} 8.000001e+06
+hypervisor_host_network_receive_drops_total{host="pve01",interface="bond0",kind="bond"} 10
+hypervisor_host_network_receive_drops_total{host="pve01",interface="bond0.100",kind="vlan"} 12
+hypervisor_host_network_receive_drops_total{host="pve01",interface="dummy0",kind="other"} 18
+hypervisor_host_network_receive_drops_total{host="pve01",interface="eno1",kind="physical"} 4
+hypervisor_host_network_receive_drops_total{host="pve01",interface="eno2",kind="physical"} 6
+hypervisor_host_network_receive_drops_total{host="pve01",interface="eno3",kind="physical"} 8
+hypervisor_host_network_receive_drops_total{host="pve01",interface="vmbr0",kind="bridge"} 14
+hypervisor_host_network_receive_drops_total{host="pve01",interface="vmbr1",kind="bridge"} 16
+hypervisor_host_network_receive_errors_total{host="pve01",interface="bond0",kind="bond"} 5
+hypervisor_host_network_receive_errors_total{host="pve01",interface="bond0.100",kind="vlan"} 6
+hypervisor_host_network_receive_errors_total{host="pve01",interface="dummy0",kind="other"} 9
+hypervisor_host_network_receive_errors_total{host="pve01",interface="eno1",kind="physical"} 2
+hypervisor_host_network_receive_errors_total{host="pve01",interface="eno2",kind="physical"} 3
+hypervisor_host_network_receive_errors_total{host="pve01",interface="eno3",kind="physical"} 4
+hypervisor_host_network_receive_errors_total{host="pve01",interface="vmbr0",kind="bridge"} 7
+hypervisor_host_network_receive_errors_total{host="pve01",interface="vmbr1",kind="bridge"} 8
+hypervisor_host_network_receive_packets_total{host="pve01",interface="bond0",kind="bond"} 5002
+hypervisor_host_network_receive_packets_total{host="pve01",interface="bond0.100",kind="vlan"} 6002
+hypervisor_host_network_receive_packets_total{host="pve01",interface="dummy0",kind="other"} 9002
+hypervisor_host_network_receive_packets_total{host="pve01",interface="eno1",kind="physical"} 2002
+hypervisor_host_network_receive_packets_total{host="pve01",interface="eno2",kind="physical"} 3002
+hypervisor_host_network_receive_packets_total{host="pve01",interface="eno3",kind="physical"} 4002
+hypervisor_host_network_receive_packets_total{host="pve01",interface="vmbr0",kind="bridge"} 7002
+hypervisor_host_network_receive_packets_total{host="pve01",interface="vmbr1",kind="bridge"} 8002
+hypervisor_host_network_speed_bytes{host="pve01",interface="bond0",kind="bond"} 2.5e+09
+hypervisor_host_network_speed_bytes{host="pve01",interface="bond0.100",kind="vlan"} 2.5e+09
+hypervisor_host_network_speed_bytes{host="pve01",interface="eno1",kind="physical"} 1.25e+09
+hypervisor_host_network_speed_bytes{host="pve01",interface="eno2",kind="physical"} 1.25e+09
+hypervisor_host_network_transmit_bytes_total{host="pve01",interface="bond0",kind="bond"} 1.5000003e+07
+hypervisor_host_network_transmit_bytes_total{host="pve01",interface="bond0.100",kind="vlan"} 1.8000003e+07
+hypervisor_host_network_transmit_bytes_total{host="pve01",interface="dummy0",kind="other"} 2.7000003e+07
+hypervisor_host_network_transmit_bytes_total{host="pve01",interface="eno1",kind="physical"} 6.000003e+06
+hypervisor_host_network_transmit_bytes_total{host="pve01",interface="eno2",kind="physical"} 9.000003e+06
+hypervisor_host_network_transmit_bytes_total{host="pve01",interface="eno3",kind="physical"} 1.2000003e+07
+hypervisor_host_network_transmit_bytes_total{host="pve01",interface="vmbr0",kind="bridge"} 2.1000003e+07
+hypervisor_host_network_transmit_bytes_total{host="pve01",interface="vmbr1",kind="bridge"} 2.4000003e+07
+hypervisor_host_network_transmit_drops_total{host="pve01",interface="bond0",kind="bond"} 20
+hypervisor_host_network_transmit_drops_total{host="pve01",interface="bond0.100",kind="vlan"} 24
+hypervisor_host_network_transmit_drops_total{host="pve01",interface="dummy0",kind="other"} 36
+hypervisor_host_network_transmit_drops_total{host="pve01",interface="eno1",kind="physical"} 8
+hypervisor_host_network_transmit_drops_total{host="pve01",interface="eno2",kind="physical"} 12
+hypervisor_host_network_transmit_drops_total{host="pve01",interface="eno3",kind="physical"} 16
+hypervisor_host_network_transmit_drops_total{host="pve01",interface="vmbr0",kind="bridge"} 28
+hypervisor_host_network_transmit_drops_total{host="pve01",interface="vmbr1",kind="bridge"} 32
+hypervisor_host_network_transmit_errors_total{host="pve01",interface="bond0",kind="bond"} 15
+hypervisor_host_network_transmit_errors_total{host="pve01",interface="bond0.100",kind="vlan"} 18
+hypervisor_host_network_transmit_errors_total{host="pve01",interface="dummy0",kind="other"} 27
+hypervisor_host_network_transmit_errors_total{host="pve01",interface="eno1",kind="physical"} 6
+hypervisor_host_network_transmit_errors_total{host="pve01",interface="eno2",kind="physical"} 9
+hypervisor_host_network_transmit_errors_total{host="pve01",interface="eno3",kind="physical"} 12
+hypervisor_host_network_transmit_errors_total{host="pve01",interface="vmbr0",kind="bridge"} 21
+hypervisor_host_network_transmit_errors_total{host="pve01",interface="vmbr1",kind="bridge"} 24
+hypervisor_host_network_transmit_packets_total{host="pve01",interface="bond0",kind="bond"} 15004
+hypervisor_host_network_transmit_packets_total{host="pve01",interface="bond0.100",kind="vlan"} 18004
+hypervisor_host_network_transmit_packets_total{host="pve01",interface="dummy0",kind="other"} 27004
+hypervisor_host_network_transmit_packets_total{host="pve01",interface="eno1",kind="physical"} 6004
+hypervisor_host_network_transmit_packets_total{host="pve01",interface="eno2",kind="physical"} 9004
+hypervisor_host_network_transmit_packets_total{host="pve01",interface="eno3",kind="physical"} 12004
+hypervisor_host_network_transmit_packets_total{host="pve01",interface="vmbr0",kind="bridge"} 21004
+hypervisor_host_network_transmit_packets_total{host="pve01",interface="vmbr1",kind="bridge"} 24004
+hypervisor_host_network_up{host="pve01",interface="bond0",kind="bond"} 1
+hypervisor_host_network_up{host="pve01",interface="bond0.100",kind="vlan"} 1
+hypervisor_host_network_up{host="pve01",interface="dummy0",kind="other"} 0
+hypervisor_host_network_up{host="pve01",interface="eno1",kind="physical"} 1
+hypervisor_host_network_up{host="pve01",interface="eno2",kind="physical"} 1
+hypervisor_host_network_up{host="pve01",interface="eno3",kind="physical"} 0
+hypervisor_host_network_up{host="pve01",interface="vmbr0",kind="bridge"} 1
+hypervisor_host_network_up{host="pve01",interface="vmbr1",kind="bridge"} 1
+hypervisor_host_pressure_stall_seconds_total{host="pve01",resource="cpu",scope="some"} 123.456789
+hypervisor_host_pressure_stall_seconds_total{host="pve01",resource="cpu",scope="full"} 0
+hypervisor_host_pressure_stall_seconds_total{host="pve01",resource="memory",scope="some"} 2.345678
+hypervisor_host_pressure_stall_seconds_total{host="pve01",resource="memory",scope="full"} 1.234567
+hypervisor_host_pressure_stall_seconds_total{host="pve01",resource="io",scope="some"} 34.56789
+hypervisor_host_pressure_stall_seconds_total{host="pve01",resource="io",scope="full"} 23.456789
+hypervisor_storage_capacity_bytes{host="pve01",storage="backup",storage_type="dir"} 1.099511627776e+12
+hypervisor_storage_capacity_bytes{host="pve01",storage="fast",storage_type="lvmthin"} 2.147483648e+11
+hypervisor_storage_capacity_bytes{host="pve01",storage="local",storage_type="dir"} 1.099511627776e+12
+hypervisor_storage_capacity_bytes{host="pve01",storage="local-lvm",storage_type="lvmthin"} 1.7179869184e+12
+hypervisor_storage_health{host="pve01",storage="archive",storage_type="dir",state="not_mounted"} 2
+hypervisor_storage_health{host="pve01",storage="backup",storage_type="dir",state="ok"} 0
+hypervisor_storage_health{host="pve01",storage="fast",storage_type="lvmthin",state="out_of_data_space"} 2
+hypervisor_storage_health{host="pve01",storage="local",storage_type="dir",state="ok"} 0
+hypervisor_storage_health{host="pve01",storage="local-lvm",storage_type="lvmthin",state="rw"} 0
+hypervisor_storage_health{host="pve01",storage="spare",storage_type="lvmthin",state="missing"} 2
+hypervisor_storage_health{host="pve01",storage="usb",storage_type="dir",state="missing"} 2
+hypervisor_storage_metadata_capacity_bytes{host="pve01",storage="fast",storage_type="lvmthin"} 1.073741824e+09
+hypervisor_storage_metadata_capacity_bytes{host="pve01",storage="local-lvm",storage_type="lvmthin"} 1.70459136e+10
+hypervisor_storage_metadata_used_bytes{host="pve01",storage="fast",storage_type="lvmthin"} 4.194304e+06
+hypervisor_storage_metadata_used_bytes{host="pve01",storage="local-lvm",storage_type="lvmthin"} 9.6075776e+07
+hypervisor_storage_used_bytes{host="pve01",storage="backup",storage_type="dir"} 4.294967296e+11
+hypervisor_storage_used_bytes{host="pve01",storage="fast",storage_type="lvmthin"} 2.147483648e+11
+hypervisor_storage_used_bytes{host="pve01",storage="local",storage_type="dir"} 4.294967296e+11
+hypervisor_storage_used_bytes{host="pve01",storage="local-lvm",storage_type="lvmthin"} 8.1105190912e+10
+hypervisor_vm_boot_time_seconds{host="pve01",vm="web100",vm_id="100"} 1.70000001e+09
+hypervisor_vm_boot_time_seconds{host="pve01",vm="VM 101",vm_id="101"} 1.700000011e+09
+hypervisor_vm_cpu_count{host="pve01",vm="web100",vm_id="100"} 4
+hypervisor_vm_cpu_count{host="pve01",vm="VM 101",vm_id="101"} 3
+hypervisor_vm_cpu_count{host="pve01",vm="db102",vm_id="102"} 2
+hypervisor_vm_cpu_limited_seconds_total{host="pve01",vm="web100",vm_id="100"} 0.054321
+hypervisor_vm_cpu_limited_seconds_total{host="pve01",vm="VM 101",vm_id="101"} 0.108642
+hypervisor_vm_cpu_ready_seconds_total{host="pve01",vm="web100",vm_id="100"} 0.018
+hypervisor_vm_cpu_ready_seconds_total{host="pve01",vm="VM 101",vm_id="101"} 0.024
+hypervisor_vm_cpu_used_seconds_total{host="pve01",vm="web100",vm_id="100"} 123.456789
+hypervisor_vm_cpu_used_seconds_total{host="pve01",vm="VM 101",vm_id="101"} 246.913578
+hypervisor_vm_disk_capacity_bytes{host="pve01",vm="web100",vm_id="100",disk="scsi0",storage="local-lvm"} 3.4359738368e+10
+hypervisor_vm_disk_capacity_bytes{host="pve01",vm="VM 101",vm_id="101",disk="sata0",storage="local"} 1.610612736e+09
+hypervisor_vm_disk_capacity_bytes{host="pve01",vm="VM 101",vm_id="101",disk="scsi0",storage="local-lvm"} 6.8719476736e+10
+hypervisor_vm_disk_capacity_bytes{host="pve01",vm="VM 101",vm_id="101",disk="virtio1",storage="vmdata"} 1.073741824e+11
+hypervisor_vm_disk_capacity_bytes{host="pve01",vm="db102",vm_id="102",disk="scsi0",storage="local-lvm"} 1.7179869184e+10
+hypervisor_vm_disk_capacity_bytes{host="pve01",vm="db102",vm_id="102",disk="scsi1",storage="fast"} 1.099511627776e+12
+hypervisor_vm_disk_read_bytes_total{host="pve01",vm="web100",vm_id="100",disk="scsi0"} 5.73485056e+08
+hypervisor_vm_disk_read_bytes_total{host="pve01",vm="VM 101",vm_id="101",disk="scsi0"} 6.14445056e+08
+hypervisor_vm_disk_read_bytes_total{host="pve01",vm="VM 101",vm_id="101",disk="virtio1"} 6.55405056e+08
+hypervisor_vm_disk_read_time_seconds_total{host="pve01",vm="web100",vm_id="100",disk="scsi0"} 4.203
+hypervisor_vm_disk_read_time_seconds_total{host="pve01",vm="VM 101",vm_id="101",disk="scsi0"} 4.503
+hypervisor_vm_disk_read_time_seconds_total{host="pve01",vm="VM 101",vm_id="101",disk="virtio1"} 4.803
+hypervisor_vm_disk_reads_completed_total{host="pve01",vm="web100",vm_id="100",disk="scsi0"} 14011
+hypervisor_vm_disk_reads_completed_total{host="pve01",vm="VM 101",vm_id="101",disk="scsi0"} 15011
+hypervisor_vm_disk_reads_completed_total{host="pve01",vm="VM 101",vm_id="101",disk="virtio1"} 16011
+hypervisor_vm_disk_write_time_seconds_total{host="pve01",vm="web100",vm_id="100",disk="scsi0"} 8.406
+hypervisor_vm_disk_write_time_seconds_total{host="pve01",vm="VM 101",vm_id="101",disk="scsi0"} 9.006
+hypervisor_vm_disk_write_time_seconds_total{host="pve01",vm="VM 101",vm_id="101",disk="virtio1"} 9.606
+hypervisor_vm_disk_writes_completed_total{host="pve01",vm="web100",vm_id="100",disk="scsi0"} 28022
+hypervisor_vm_disk_writes_completed_total{host="pve01",vm="VM 101",vm_id="101",disk="scsi0"} 30022
+hypervisor_vm_disk_writes_completed_total{host="pve01",vm="VM 101",vm_id="101",disk="virtio1"} 32022
+hypervisor_vm_disk_written_bytes_total{host="pve01",vm="web100",vm_id="100",disk="scsi0"} 1.146970112e+09
+hypervisor_vm_disk_written_bytes_total{host="pve01",vm="VM 101",vm_id="101",disk="scsi0"} 1.228890112e+09
+hypervisor_vm_disk_written_bytes_total{host="pve01",vm="VM 101",vm_id="101",disk="virtio1"} 1.310810112e+09
+hypervisor_vm_info{host="pve01",vm="web100",vm_id="100",guest_os="l26"} 1
+hypervisor_vm_info{host="pve01",vm="VM 101",vm_id="101",guest_os="win11"} 1
+hypervisor_vm_info{host="pve01",vm="db102",vm_id="102",guest_os="l26"} 1
+hypervisor_vm_memory_assigned_bytes{host="pve01",vm="web100",vm_id="100"} 4.294967296e+09
+hypervisor_vm_memory_assigned_bytes{host="pve01",vm="VM 101",vm_id="101"} 8.589934592e+09
+hypervisor_vm_memory_assigned_bytes{host="pve01",vm="db102",vm_id="102"} 5.36870912e+08
+hypervisor_vm_memory_swapped_bytes{host="pve01",vm="web100",vm_id="100"} 4096
+hypervisor_vm_memory_swapped_bytes{host="pve01",vm="VM 101",vm_id="101"} 8192
+hypervisor_vm_memory_used_bytes{host="pve01",vm="web100",vm_id="100"} 2.147495993e+09
+hypervisor_vm_memory_used_bytes{host="pve01",vm="VM 101",vm_id="101"} 4.294979641e+09
+hypervisor_vm_network_receive_bytes_total{host="pve01",vm="web100",vm_id="100",interface="net0"} 3.0000003e+07
+hypervisor_vm_network_receive_bytes_total{host="pve01",vm="VM 101",vm_id="101",interface="net0"} 4.2000003e+07
+hypervisor_vm_network_receive_bytes_total{host="pve01",vm="VM 101",vm_id="101",interface="net1"} 5.4000003e+07
+hypervisor_vm_network_receive_drops_total{host="pve01",vm="web100",vm_id="100",interface="net0"} 40
+hypervisor_vm_network_receive_drops_total{host="pve01",vm="VM 101",vm_id="101",interface="net0"} 56
+hypervisor_vm_network_receive_drops_total{host="pve01",vm="VM 101",vm_id="101",interface="net1"} 72
+hypervisor_vm_network_receive_packets_total{host="pve01",vm="web100",vm_id="100",interface="net0"} 30004
+hypervisor_vm_network_receive_packets_total{host="pve01",vm="VM 101",vm_id="101",interface="net0"} 42004
+hypervisor_vm_network_receive_packets_total{host="pve01",vm="VM 101",vm_id="101",interface="net1"} 54004
+hypervisor_vm_network_transmit_bytes_total{host="pve01",vm="web100",vm_id="100",interface="net0"} 1.0000001e+07
+hypervisor_vm_network_transmit_bytes_total{host="pve01",vm="VM 101",vm_id="101",interface="net0"} 1.4000001e+07
+hypervisor_vm_network_transmit_bytes_total{host="pve01",vm="VM 101",vm_id="101",interface="net1"} 1.8000001e+07
+hypervisor_vm_network_transmit_drops_total{host="pve01",vm="web100",vm_id="100",interface="net0"} 20
+hypervisor_vm_network_transmit_drops_total{host="pve01",vm="VM 101",vm_id="101",interface="net0"} 28
+hypervisor_vm_network_transmit_drops_total{host="pve01",vm="VM 101",vm_id="101",interface="net1"} 36
+hypervisor_vm_network_transmit_packets_total{host="pve01",vm="web100",vm_id="100",interface="net0"} 10002
+hypervisor_vm_network_transmit_packets_total{host="pve01",vm="VM 101",vm_id="101",interface="net0"} 14002
+hypervisor_vm_network_transmit_packets_total{host="pve01",vm="VM 101",vm_id="101",interface="net1"} 18002
+hypervisor_vm_pressure_stall_seconds_total{host="pve01",vm="web100",vm_id="100",resource="cpu",scope="some"} 0.001111
+hypervisor_vm_pressure_stall_seconds_total{host="pve01",vm="web100",vm_id="100",resource="cpu",scope="full"} 0.000111
+hypervisor_vm_pressure_stall_seconds_total{host="pve01",vm="web100",vm_id="100",resource="memory",scope="some"} 0.002222
+hypervisor_vm_pressure_stall_seconds_total{host="pve01",vm="web100",vm_id="100",resource="memory",scope="full"} 0.000222
+hypervisor_vm_pressure_stall_seconds_total{host="pve01",vm="web100",vm_id="100",resource="io",scope="some"} 0.003333
+hypervisor_vm_pressure_stall_seconds_total{host="pve01",vm="web100",vm_id="100",resource="io",scope="full"} 0.000333
+hypervisor_vm_pressure_stall_seconds_total{host="pve01",vm="VM 101",vm_id="101",resource="cpu",scope="some"} 0.002222
+hypervisor_vm_pressure_stall_seconds_total{host="pve01",vm="VM 101",vm_id="101",resource="cpu",scope="full"} 0.000222
+hypervisor_vm_pressure_stall_seconds_total{host="pve01",vm="VM 101",vm_id="101",resource="memory",scope="some"} 0.004444
+hypervisor_vm_pressure_stall_seconds_total{host="pve01",vm="VM 101",vm_id="101",resource="memory",scope="full"} 0.000444
+hypervisor_vm_pressure_stall_seconds_total{host="pve01",vm="VM 101",vm_id="101",resource="io",scope="some"} 0.006666
+hypervisor_vm_pressure_stall_seconds_total{host="pve01",vm="VM 101",vm_id="101",resource="io",scope="full"} 0.000666
+hypervisor_vm_running{host="pve01",vm="web100",vm_id="100"} 1
+hypervisor_vm_running{host="pve01",vm="VM 101",vm_id="101"} 1
+hypervisor_vm_running{host="pve01",vm="db102",vm_id="102"} 0
+hypervisor_vm_snapshot_oldest_timestamp_seconds{host="pve01",vm="web100",vm_id="100"} 1.6900001e+09
+hypervisor_vm_snapshots{host="pve01",vm="web100",vm_id="100"} 2
+hypervisor_vm_snapshots{host="pve01",vm="VM 101",vm_id="101"} 0
+hypervisor_vm_snapshots{host="pve01",vm="db102",vm_id="102"} 1

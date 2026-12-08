@@ -1,0 +1,52 @@
+# hypervisor-exporter.service
+# Runs "proxmox run" on a Proxmox VE host. See docs/commands.md.
+[Unit]
+Description=hypervisor-exporter Proxmox agent
+After=network-online.target pve-cluster.service
+Wants=network-online.target
+
+[Service]
+ExecStart=/usr/local/bin/hypervisor-exporter proxmox run --config /etc/hypervisor-exporter/config.yaml
+# Root is necessary for /dev/ipmi0, /dev/mapper/control and the RAID tools.
+User=root
+# The source file must be readable only by root (mode 0600).
+LoadCredential=push-password:/etc/hypervisor-exporter/push-password
+
+# Sandbox
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+NoNewPrivileges=yes
+CapabilityBoundingSet=CAP_SYS_ADMIN CAP_SYS_RAWIO
+ProtectKernelModules=yes
+ProtectKernelTunables=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+ProtectHostname=yes
+ProtectKernelLogs=yes
+RestrictNamespaces=yes
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+SystemCallArchitectures=native
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+# Do not set PrivateDevices=yes. The command needs /dev/ipmi0, the RAID
+# controller devices and /dev/mapper/control.
+# Do not set ProtectProc=invisible. The command reads the QEMU threads in /proc.
+#
+# Stricter settings. Test them with the RAID tools of each server type before
+# you use them: a tool can need other device nodes or system calls.
+#DevicePolicy=closed
+#DeviceAllow=/dev/ipmi0 rw
+#DeviceAllow=/dev/mapper/control rw
+#DeviceAllow=char-megaraid_sas_ioctl rw
+#DeviceAllow=char-sg rw
+#SystemCallFilter=@system-service
+
+CPUQuota=10%
+MemoryMax=256M
+Restart=always
+RestartSec=10s
+
+[Install]
+WantedBy=multi-user.target

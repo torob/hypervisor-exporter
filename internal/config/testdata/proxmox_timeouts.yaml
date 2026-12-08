@@ -1,0 +1,15 @@
+proxmox:
+  node: pve01
+  interval: 10s
+  push:
+    url: https://monitoring.example.com/api/v1/import/prometheus#top
+    password_file: /etc/hypervisor-exporter/push-password
+    ca_file: /etc/hypervisor-exporter/push-ca.pem
+    timeout: 10s
+    max_buffer_age: -1s
+  ipmi:
+    interval: 30s
+    timeout: 31s
+  storage:
+    interval: 1m
+    timeout: 60s

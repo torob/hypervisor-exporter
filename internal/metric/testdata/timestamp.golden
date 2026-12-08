@@ -1,0 +1,10 @@
+hypervisor_test_gauge{host="esxi01.example.com",name="PS Status"} 1.5 1765000000123
+hypervisor_test_gauge{host="esxi01.example.com",name="PS Status #2"} NaN 1765000000123
+hypervisor_test_gauge{host="esxi02.example.com:8443",name="inlet"} +Inf 1765000000123
+hypervisor_test_gauge{host="esxi02.example.com:8443"} -Inf 1765000000123
+hypervisor_test_info 1 1765000000123
+hypervisor_test_labels{host="esxi01.example.com",b="x"} 0 1765000000123
+hypervisor_test_labels{host="esxi01.example.com",a="y"} -0.25 1765000000123
+hypervisor_test_labels{host="esxi01.example.com",a="q\"b\\s\nn",b="ok"} 3 1765000000123
+hypervisor_test_ops_total{host="esxi01.example.com"} 1e+21 1765000000123
+hypervisor_test_ops_total{host="esxi02.example.com:8443"} 42 1765000000123

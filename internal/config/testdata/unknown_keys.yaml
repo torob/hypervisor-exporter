@@ -1,0 +1,27 @@
+sensor_roles:
+  - match: 'Inlet Temp'
+    role: inlet
+    sensortype: temperature
+esxi:
+  listen:
+    adress: ":9272"
+    tls_cert_file: /run/secrets/exporter-tls-cert
+    tls_key_file: /run/secrets/exporter-tls-key
+    username: vmagent
+    password_file: /run/secrets/exporter-password
+  hosts:
+    - esxi01.example.com
+  username: svc-hv-exporter
+  password_file: /run/secrets/esxi-password
+  ca_file: /etc/hypervisor-exporter/esxi-ca.pem
+  insecure: true
+proxmox:
+  push:
+    url: https://monitoring.example.com/api/v1/import/prometheus
+    password_file: /etc/hypervisor-exporter/push-password
+    ca_file: /etc/hypervisor-exporter/push-ca.pem
+    gzip: true
+  ipmi:
+    interval: 60s
+    sdr_cache: /var/cache/sdr
+log_level: debug

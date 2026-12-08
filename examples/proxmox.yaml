@@ -1,0 +1,32 @@
+# Configuration of the proxmox run command on a Proxmox host.
+# Reference: docs/configuration.md
+
+sensor_roles:
+  # HPE: "01-Inlet Ambient". Supermicro: "Inlet Temp".
+  - match: '.*(01-Inlet Ambient|Inlet Temp).*'
+    sensor_type: temperature
+    role: inlet
+  # HPE: "02-CPU 1". Supermicro: "CPU1 Temp".
+  - match: '.*CPU ?[0-9]+.*'
+    sensor_type: temperature
+    role: cpu
+
+proxmox:
+  # node: pve01               # Default: the short host name.
+  interval: 30s
+  push:
+    # The push endpoint on the monitoring host, for example vmauth in front of vmagent.
+    url: https://monitoring.example.com:8427/api/v1/import/prometheus
+    # username: pve01         # Default: the value of node.
+    password_file: ${CREDENTIALS_DIRECTORY}/push-password
+    ca_file: /etc/hypervisor-exporter/push-ca.pem
+    timeout: 10s
+    max_buffer_age: 10m
+  ipmi:
+    interval: 60s
+    timeout: 30s
+  storage:
+    interval: 10m
+    timeout: 120s
+    ssacli_path: /usr/sbin/ssacli
+    storcli_path: /opt/MegaRAID/storcli/storcli64

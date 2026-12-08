@@ -1,0 +1,28 @@
+esxi:
+  listen:
+    tls_cert_file: /run/secrets/exporter-tls-cert
+    tls_key_file: /run/secrets/exporter-tls-key
+    username: vmagent
+    password_file: /run/secrets/exporter-password
+  username: svc-hv-exporter
+  password_file: /run/secrets/esxi-password
+  ca_file: /etc/hypervisor-exporter/esxi-ca.pem
+  hosts:
+    - esxi01.example.com
+    - esxi02.example.com:8443
+    - 192.0.2.3
+    - 192.0.2.4:443
+    - 2001:db8::5
+    - "[2001:db8::6]"
+    - "[2001:db8::7]:8443"
+    - https://esxi08.example.com
+    - esxi09.example.com/sdk
+    - root@esxi10.example.com
+    - esxi11.example.com:0
+    - esxi12.example.com:https
+    - "[esxi13.example.com]:443"
+    - esxi 14.example.com
+    - ""
+    - esxi01.example.com
+    -
+    - "esxi02.example.com:"
