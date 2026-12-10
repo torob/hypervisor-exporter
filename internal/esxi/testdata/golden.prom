@@ -1,3 +1,8 @@
+hypervisor_host_autostart_enabled{host="esxi01.example.com"} 1
+hypervisor_host_autostart_start_delay_seconds{host="esxi01.example.com"} 120
+hypervisor_host_autostart_stop_action{host="esxi01.example.com",action="poweroff"} 1
+hypervisor_host_autostart_stop_delay_seconds{host="esxi01.example.com"} 120
+hypervisor_host_autostart_wait_for_heartbeat{host="esxi01.example.com"} 0
 hypervisor_host_boot_time_seconds{host="esxi01.example.com"} 1.7960256e+09
 hypervisor_host_cpu_cores{host="esxi01.example.com"} 2
 hypervisor_host_cpu_count{host="esxi01.example.com"} 2
@@ -91,6 +96,8 @@ hypervisor_storage_capacity_bytes{host="esxi01.example.com",storage="LocalDS_0",
 hypervisor_storage_health{host="esxi01.example.com",storage="LocalDS_0",storage_type="vmfs",state="accessible"} 0
 hypervisor_storage_provisioned_bytes{host="esxi01.example.com",storage="LocalDS_0",storage_type="vmfs"} 3.758096384e+10
 hypervisor_storage_used_bytes{host="esxi01.example.com",storage="LocalDS_0",storage_type="vmfs"} 3.221225472e+10
+hypervisor_vm_autostart_enabled{host="esxi01.example.com",vm="ha-host_VM0",vm_id="2de21d9a-16d4-5892-9d91-faa37c3c57e3"} 1
+hypervisor_vm_autostart_enabled{host="esxi01.example.com",vm="ha-host_VM1",vm_id="9fcc8a9e-ff40-5e5f-93a0-520d3fdf622d"} 0
 hypervisor_vm_boot_time_seconds{host="esxi01.example.com",vm="ha-host_VM0",vm_id="2de21d9a-16d4-5892-9d91-faa37c3c57e3"} 1.7960259e+09
 hypervisor_vm_boot_time_seconds{host="esxi01.example.com",vm="ha-host_VM1",vm_id="9fcc8a9e-ff40-5e5f-93a0-520d3fdf622d"} 1.7960259e+09
 hypervisor_vm_cpu_costop_seconds_total{host="esxi01.example.com",vm="ha-host_VM0",vm_id="2de21d9a-16d4-5892-9d91-faa37c3c57e3"} 0.107

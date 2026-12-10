@@ -39,6 +39,9 @@ func soapKey(r *http.Request, body []byte) string {
 			if k == "RetrievePropertiesEx" && bytes.Contains(body, []byte("perfCounter")) {
 				return "perfCounter"
 			}
+			if k == "RetrievePropertiesEx" && bytes.Contains(body, []byte("configManager.autoStartManager")) {
+				return "autoStartManager"
+			}
 			return k
 		}
 	}

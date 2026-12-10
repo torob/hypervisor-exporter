@@ -159,6 +159,26 @@ The `hypervisor_collector_*` series always stay. Use
 | `hypervisor_host_maintenance_mode{host}` | Gauge | ESXi | 1 if the host is in maintenance mode |
 | `hypervisor_host_overall_health{host, state}` | Gauge | ESXi | `overallStatus` of the host, as a [health value](#health-values) |
 
+### Autostart
+
+The default autostart settings of an ESXi host (`config.defaults` of the
+`HostAutoStartManager`). The setting of each VM is
+`hypervisor_vm_autostart_enabled`.
+
+| Metric | Type | Platform | Description |
+| --- | --- | --- | --- |
+| `hypervisor_host_autostart_enabled{host}` | Gauge | ESXi | 1 if the host starts and stops its VMs with the system (`defaults.enabled`). 0 if the value is not set. |
+| `hypervisor_host_autostart_start_delay_seconds{host}` | Gauge | ESXi | The wait after the start of a VM before the host starts the next VM (`defaults.startDelay`) |
+| `hypervisor_host_autostart_stop_delay_seconds{host}` | Gauge | ESXi | The longest wait for a VM to stop before the host stops the next VM (`defaults.stopDelay`) |
+| `hypervisor_host_autostart_wait_for_heartbeat{host}` | Gauge | ESXi | 1 if a start waits for VMware Tools (`defaults.waitForHeartbeat`). The host then starts the next VM when VMware Tools runs in the started VM, or at the end of the start delay. 0 if the value is not set. |
+| `hypervisor_host_autostart_stop_action{host, action}` | Gauge | ESXi | Always 1. `action`: `defaults.stopAction` in lowercase, for example `guestshutdown`, `poweroff`, `suspend` or `none`. No series if the host has no stop action. |
+
+The exporter reads the autostart settings with the same property request as
+the other properties. If the host has no autostart manager, or if the account
+cannot read its `config`, the host has no autostart series and its VMs have no
+`hypervisor_vm_autostart_enabled` series. This is not a read error. The
+exporter logs this one time at the `info` level.
+
 ### CPU
 
 | Metric | Type | Platform | Description |
@@ -332,6 +352,7 @@ value, use `max by (storage) (...)`.
 | `hypervisor_vm_snapshots{host, vm, vm_id}` | Gauge | Both | Number of snapshots |
 | `hypervisor_vm_snapshot_oldest_timestamp_seconds{host, vm, vm_id}` | Gauge | Both | Time of the oldest snapshot. No series if the VM has no snapshot. |
 | `hypervisor_vm_tools_running{host, vm, vm_id}` | Gauge | ESXi | 1 if VMware Tools runs in the guest |
+| `hypervisor_vm_autostart_enabled{host, vm, vm_id}` | Gauge | Both | 1 if the VM starts when the host starts. ESXi: the `startAction` of the VM in `powerInfo` of the autostart settings is `powerOn` (in any case). 0 if the VM is not in `powerInfo`. The value does not include the switch of the host: see `hypervisor_host_autostart_enabled`. No series if the exporter cannot read the autostart settings (see [autostart](#autostart)). Proxmox: `onboot: 1` in the VM configuration. No series for a template (ESXi `config.template`, Proxmox `template: 1`). |
 
 ### CPU
 
@@ -417,6 +438,8 @@ changes the direction: what the tap interface sends, the VM receives.
 | Lost data on a Proxmox host | `increase(hypervisor_push_dropped_total[1h]) > 0` |
 | Thin pool almost full | `hypervisor_storage_used_bytes{storage_type="lvmthin"} / hypervisor_storage_capacity_bytes{storage_type="lvmthin"} > 0.9` |
 | Thin pool is not writable | `hypervisor_storage_health{storage_type="lvmthin"} == 2` |
+| A VM does not start with its host | `hypervisor_vm_autostart_enabled == 0` |
+| Autostart is off on a host | `hypervisor_host_autostart_enabled == 0` |
 
 The alert for missing data from a whole host must not use these metrics,
 because they stop with the host. Use `absent_over_time()` or the MetricsQL

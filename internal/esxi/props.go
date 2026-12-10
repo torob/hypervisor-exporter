@@ -46,6 +46,7 @@ type vmInfo struct {
 	oldest     time.Time
 	disks      []vmDisk
 	nics       []int32 // Device keys of the NICs, sorted. NIC i is net<i>.
+	template   bool    // config.template
 }
 
 type vmDisk struct {
@@ -98,10 +99,15 @@ type inventory struct {
 	host       *hostInfo
 	vms        []vmInfo
 	datastores []datastoreInfo
+	// autoStart is the config of the autostart manager. Nil: the read
+	// does not have it (no manager, or the property is in the missing set).
+	autoStart *types.HostAutoStartManagerConfig
 }
 
 // add decodes the objects of one RetrievePropertiesEx result. It keeps
 // only the first HostSystem. A VM without config.instanceUuid is skipped.
+// An object or a property in the missing set is not an error: the
+// inventory does not have it.
 func (inv *inventory) add(objects []types.ObjectContent) {
 	for i := range objects {
 		oc := &objects[i]
@@ -121,6 +127,12 @@ func (inv *inventory) add(objects []types.ObjectContent) {
 			for _, p := range oc.PropSet {
 				if s, ok := p.Val.(types.DatastoreSummary); ok && p.Name == "summary" {
 					inv.datastores = append(inv.datastores, datastoreInfo{summary: s})
+				}
+			}
+		case "HostAutoStartManager":
+			for _, p := range oc.PropSet {
+				if cfg, ok := p.Val.(types.HostAutoStartManagerConfig); ok && p.Name == "config" {
+					inv.autoStart = &cfg
 				}
 			}
 		}
@@ -199,6 +211,8 @@ func decodeVM(oc *types.ObjectContent, vm *vmInfo) {
 			}
 		case "guest.toolsRunningStatus":
 			vm.tools, _ = p.Val.(string)
+		case "config.template":
+			vm.template, _ = p.Val.(bool)
 		case "snapshot":
 			if s, ok := p.Val.(types.VirtualMachineSnapshotInfo); ok {
 				countSnapshots(s.RootSnapshotList, vm)

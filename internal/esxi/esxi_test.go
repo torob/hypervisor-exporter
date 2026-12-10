@@ -108,7 +108,8 @@ func mustRead(t *testing.T, c *Client) []metric.Sample {
 }
 
 // goldenSetup changes the simulated VMs: VM0 gets a second disk, a second
-// NIC and two snapshots; VM2 is powered off.
+// NIC and two snapshots; VM2 is a template and is powered off. In the
+// autostart config, VM0 has the start action PowerOn and VM1 None.
 func goldenSetup(t *testing.T, srv *esxitest.Server) {
 	t.Helper()
 	vms := srv.VMs()
@@ -153,6 +154,7 @@ func goldenSetup(t *testing.T, srv *esxitest.Server) {
 	vm0.Guest.ToolsRunningStatus = string(types.VirtualMachineToolsRunningStatusGuestToolsNotRunning)
 
 	vm2 := vms[2]
+	vm2.Config.Template = true
 	vm2.Runtime.PowerState = types.VirtualMachinePowerStatePoweredOff
 	vm2.Runtime.BootTime = nil
 	vm2.Guest.ToolsRunningStatus = string(types.VirtualMachineToolsRunningStatusGuestToolsNotRunning)
@@ -319,9 +321,10 @@ func TestRequestsAndMaxSample(t *testing.T) {
 
 	mustRead(t, c)
 	// Versions, RetrieveServiceContent, Login, CreateContainerView,
-	// perfCounter, RetrievePropertiesEx, QueryPerf.
-	if n := srv.Requests(); n != 7 {
-		t.Errorf("first read: %d requests, want 7", n)
+	// configManager.autoStartManager, perfCounter, RetrievePropertiesEx,
+	// QueryPerf.
+	if n := srv.Requests(); n != 8 {
+		t.Errorf("first read: %d requests, want 8", n)
 	}
 	checkMaxSample(t, srv, 5) // ceil(60 s / 20 s) + 2
 
@@ -331,8 +334,8 @@ func TestRequestsAndMaxSample(t *testing.T) {
 	if n := srv.Requests() - before; n != 2 {
 		t.Errorf("second read: %d requests, want 2", n)
 	}
-	if n := srv.Calls("RetrievePropertiesEx"); n != 3 {
-		t.Errorf("RetrievePropertiesEx calls = %d, want 3", n)
+	if n := srv.Calls("RetrievePropertiesEx"); n != 4 {
+		t.Errorf("RetrievePropertiesEx calls = %d, want 4", n)
 	}
 	// 45 s on the local clock since the last query: ceil(45/20)+2.
 	checkMaxSample(t, srv, 5)
@@ -1171,7 +1174,7 @@ func soapClient(t *testing.T, answer func(req string) string) *Client {
 	t.Cleanup(func() { c.t.tr.CloseIdleConnections() })
 	pc := types.ManagedObjectReference{Type: "PropertyCollector", Value: "ha-property-collector"}
 	c.sess.content = &types.ServiceContent{PropertyCollector: pc}
-	c.props = propertyRequest(pc, types.ManagedObjectReference{Type: "ContainerView", Value: "session[1]1"})
+	c.props = propertyRequest(pc, types.ManagedObjectReference{Type: "ContainerView", Value: "session[1]1"}, nil)
 	return c
 }
 
@@ -1250,4 +1253,247 @@ func TestReadResetsBytesLimit(t *testing.T) {
 	}
 	c.t.left = 0
 	mustRead(t, c)
+}
+
+// autoStartDescs are the metrics of the autostart settings.
+var autoStartDescs = []*metric.Desc{
+	metric.HostAutostartEnabled, metric.HostAutostartStartDelaySeconds, metric.HostAutostartStopDelaySeconds,
+	metric.HostAutostartWaitForHeartbeat, metric.HostAutostartStopAction, metric.VMAutostartEnabled,
+}
+
+// countSeries returns the number of samples of the metric.
+func countSeries(samples []metric.Sample, d *metric.Desc) int {
+	n := 0
+	for _, s := range samples {
+		if s.Desc == d {
+			n++
+		}
+	}
+	return n
+}
+
+func TestAutoStart(t *testing.T) {
+	clock := newClock()
+	srv := esxitest.New(t, esxitest.Options{VMs: 4, Now: clock.Now})
+	// VM0: PowerOn, VM1: None, VM2 and VM3: not in powerInfo. VM3 is a
+	// template.
+	vms := srv.VMs()
+	vms[3].Config.Template = true
+	vms[3].Runtime.PowerState = types.VirtualMachinePowerStatePoweredOff
+	vms[3].Runtime.BootTime = nil
+	c := newClient(t, srv, clock)
+	h := srv.Host
+
+	type want struct {
+		enabled, start, stop, heartbeat float64
+		action                          string // "": no stop_action series.
+		vms                             [4]float64
+	}
+	check := func(name string, s []metric.Sample, w want) {
+		t.Helper()
+		for _, tc := range []struct {
+			d    *metric.Desc
+			want float64
+		}{
+			{metric.HostAutostartEnabled, w.enabled},
+			{metric.HostAutostartStartDelaySeconds, w.start},
+			{metric.HostAutostartStopDelaySeconds, w.stop},
+			{metric.HostAutostartWaitForHeartbeat, w.heartbeat},
+		} {
+			if got := find(s, tc.d, h); got != tc.want {
+				t.Errorf("%s: %s = %v, want %v", name, tc.d.Name, got, tc.want)
+			}
+		}
+		n := countSeries(s, metric.HostAutostartStopAction)
+		switch {
+		case w.action == "" && n != 0:
+			t.Errorf("%s: %d stop_action series, want none", name, n)
+		case w.action != "" && (n != 1 || find(s, metric.HostAutostartStopAction, h, w.action) != 1):
+			t.Errorf("%s: %d stop_action series, want one with action %q", name, n, w.action)
+		}
+		for i, vm := range vms {
+			got := find(s, metric.VMAutostartEnabled, h, vm.Name, vm.Config.InstanceUuid)
+			if math.IsNaN(w.vms[i]) != math.IsNaN(got) || (!math.IsNaN(got) && got != w.vms[i]) {
+				t.Errorf("%s: VM%d autostart_enabled = %v, want %v", name, i, got, w.vms[i])
+			}
+		}
+		// A template has the other VM series.
+		if v := find(s, metric.VMInfo, h, vms[3].Name, vms[3].Config.InstanceUuid, "*"); v != 1 {
+			t.Errorf("%s: template vm_info = %v, want 1", name, v)
+		}
+	}
+	noSeries := math.NaN()
+
+	check("defaults of the fake host", mustRead(t, c), want{
+		enabled: 1, start: 120, stop: 120, heartbeat: 0, action: "poweroff",
+		vms: [4]float64{1, 0, 0, noSeries},
+	})
+
+	m := srv.AutoStartManager()
+	m.Config.Defaults = &types.AutoStartDefaults{
+		Enabled: types.NewBool(false), StartDelay: 15, StopDelay: 5,
+		WaitForHeartbeat: types.NewBool(true), StopAction: "GuestShutdown",
+	}
+	m.Config.PowerInfo[1].StartAction = "powerOn" // Any case.
+	calls := srv.Calls("RetrievePropertiesEx")
+	clock.Add(60 * time.Second)
+	check("changed settings", mustRead(t, c), want{
+		enabled: 0, start: 15, stop: 5, heartbeat: 1, action: "guestshutdown",
+		vms: [4]float64{1, 1, 0, noSeries},
+	})
+	// The autostart config is in the same RetrievePropertiesEx call.
+	if n := srv.Calls("RetrievePropertiesEx") - calls; n != 1 {
+		t.Errorf("%d RetrievePropertiesEx calls in one read, want 1", n)
+	}
+
+	// Values that are not set: the pointers to bool give 0, and an empty
+	// stop action gives no series.
+	m.Config.Defaults = &types.AutoStartDefaults{StartDelay: 10}
+	m.Config.PowerInfo[0].StartAction = "systemDefault"
+	clock.Add(60 * time.Second)
+	check("values not set", mustRead(t, c), want{
+		start: 10, vms: [4]float64{0, 1, 0, noSeries},
+	})
+
+	// No defaults: the zero values.
+	m.Config.Defaults = nil
+	m.Config.PowerInfo = nil
+	clock.Add(60 * time.Second)
+	check("no defaults", mustRead(t, c), want{vms: [4]float64{0, 0, 0, noSeries}})
+}
+
+// TestNoAutoStart checks a host whose autostart config the exporter cannot
+// read: the reads work and have no autostart series, and the client logs
+// this one time.
+func TestNoAutoStart(t *testing.T) {
+	tests := []struct {
+		name   string
+		change func(*esxitest.Server)
+		log    string
+	}{
+		{
+			name:   "no autostart manager",
+			change: func(s *esxitest.Server) { s.HostSystem().ConfigManager.AutoStartManager = nil },
+			log:    `level=INFO msg="no autostart metrics: the host has no autostart manager" host=`,
+		},
+		{
+			// As in the govmomi simulator (vcsim): configManager has the
+			// reference, but the object does not exist.
+			name: "the autostart manager does not exist",
+			change: func(s *esxitest.Server) {
+				s.HostSystem().ConfigManager.AutoStartManager = &types.ManagedObjectReference{
+					Type: "HostAutoStartManager", Value: "no-such-mgr",
+				}
+			},
+			log: `level=INFO msg="no autostart metrics: cannot read the config of the autostart manager no-such-mgr" host=`,
+		},
+	}
+	for _, tc := range tests {
+		t.Run(tc.name, func(t *testing.T) {
+			clock := newClock()
+			srv := esxitest.New(t, esxitest.Options{VMs: 2, Now: clock.Now})
+			tc.change(srv)
+			var logs bytes.Buffer
+			c := newClient(t, srv, clock, func(o *Options) {
+				o.Logger = slog.New(slog.NewTextHandler(&logs, nil))
+			})
+			for i := range 2 {
+				s := mustRead(t, c)
+				for _, d := range autoStartDescs {
+					if n := countSeries(s, d); n != 0 {
+						t.Errorf("read %d: %d series of %s, want none", i, n, d.Name)
+					}
+				}
+				if v := find(s, metric.HostInfo, srv.Host, "*", "*", "*", "*", "*", "*"); v != 1 {
+					t.Errorf("read %d: host_info = %v, want 1", i, v)
+				}
+				clock.Add(60 * time.Second)
+			}
+			if n := strings.Count(logs.String(), tc.log); n != 1 {
+				t.Errorf("log has %d lines %q, want 1:\n%s", n, tc.log, logs.String())
+			}
+			if n := strings.Count(logs.String(), "no autostart metrics"); n != 1 {
+				t.Errorf("log has %d lines about autostart, want 1:\n%s", n, logs.String())
+			}
+		})
+	}
+}
+
+// TestDecodeAutoStart decodes autostart configs in the XML of a real ESXi
+// host.
+func TestDecodeAutoStart(t *testing.T) {
+	const host = `<objects><obj type="HostSystem">ha-host</obj></objects>`
+	tests := []struct {
+		name    string
+		objects string
+		want    *types.HostAutoStartManagerConfig
+	}{
+		{
+			name: "config",
+			objects: `<objects><obj type="HostAutoStartManager">ha-autostart-mgr</obj><propSet><name>config</name>` +
+				`<val xsi:type="HostAutoStartManagerConfig"><defaults><enabled>true</enabled><startDelay>15</startDelay>` +
+				`<stopDelay>5</stopDelay><waitForHeartbeat>true</waitForHeartbeat><stopAction>GuestShutdown</stopAction></defaults>` +
+				`<powerInfo><key type="VirtualMachine">1</key><startOrder>1</startOrder><startDelay>-1</startDelay>` +
+				`<waitForHeartbeat>systemDefault</waitForHeartbeat><startAction>PowerOn</startAction><stopDelay>-1</stopDelay>` +
+				`<stopAction>SystemDefault</stopAction></powerInfo></val></propSet></objects>`,
+			want: &types.HostAutoStartManagerConfig{
+				Defaults: &types.AutoStartDefaults{
+					Enabled: types.NewBool(true), StartDelay: 15, StopDelay: 5,
+					WaitForHeartbeat: types.NewBool(true), StopAction: "GuestShutdown",
+				},
+				PowerInfo: []types.AutoStartPowerInfo{{
+					Key:        types.ManagedObjectReference{Type: "VirtualMachine", Value: "1"},
+					StartOrder: 1, StartDelay: -1, WaitForHeartbeat: "systemDefault",
+					StartAction: "PowerOn", StopDelay: -1, StopAction: "SystemDefault",
+				}},
+			},
+		},
+		{
+			name: "no permission",
+			objects: `<objects><obj type="HostAutoStartManager">ha-autostart-mgr</obj><missingSet><path>config</path>` +
+				`<fault><fault xsi:type="NoPermission"><object type="HostAutoStartManager">ha-autostart-mgr</object>` +
+				`<privilegeId>System.Read</privilegeId></fault><localizedMessage></localizedMessage></fault></missingSet></objects>`,
+		},
+		{
+			name: "the object does not exist",
+			objects: `<objects><obj type="HostAutoStartManager">ha-autostart-mgr</obj><missingSet><path></path>` +
+				`<fault><fault xsi:type="ManagedObjectNotFound"><obj type="HostAutoStartManager">ha-autostart-mgr</obj></fault>` +
+				`<localizedMessage></localizedMessage></fault></missingSet></objects>`,
+		},
+	}
+	for _, tc := range tests {
+		t.Run(tc.name, func(t *testing.T) {
+			c := soapClient(t, func(string) string {
+				return `<RetrievePropertiesExResponse xmlns="urn:vim25"><returnval>` + host + tc.objects +
+					`</returnval></RetrievePropertiesExResponse>`
+			})
+			inv, err := c.inventory(context.Background())
+			if err != nil {
+				t.Fatalf("inventory: %v", err)
+			}
+			if tc.want == nil {
+				if inv.autoStart != nil {
+					t.Fatalf("autoStart = %+v, want nil", inv.autoStart)
+				}
+				return
+			}
+			if inv.autoStart == nil {
+				t.Fatal("autoStart = nil")
+			}
+			got, want := inv.autoStart, tc.want
+			if *got.Defaults.Enabled != *want.Defaults.Enabled || got.Defaults.StartDelay != want.Defaults.StartDelay ||
+				got.Defaults.StopDelay != want.Defaults.StopDelay ||
+				*got.Defaults.WaitForHeartbeat != *want.Defaults.WaitForHeartbeat ||
+				got.Defaults.StopAction != want.Defaults.StopAction {
+				t.Errorf("defaults = %+v, want %+v", *got.Defaults, *want.Defaults)
+			}
+			if !slices.EqualFunc(got.PowerInfo, want.PowerInfo, func(a, b types.AutoStartPowerInfo) bool {
+				return a.Key == b.Key && a.StartOrder == b.StartOrder && a.StartDelay == b.StartDelay &&
+					a.WaitForHeartbeat == b.WaitForHeartbeat && a.StartAction == b.StartAction &&
+					a.StopDelay == b.StopDelay && a.StopAction == b.StopAction
+			}) {
+				t.Errorf("powerInfo = %+v, want %+v", got.PowerInfo, want.PowerInfo)
+			}
+		})
+	}
 }

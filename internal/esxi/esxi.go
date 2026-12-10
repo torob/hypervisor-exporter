@@ -88,6 +88,9 @@ type Client struct {
 	sess  session
 	props *types.RetrievePropertiesEx // The property request (one for each session).
 	state perf.State
+	// autoStartLogged is true after the log message that the host has no
+	// autostart settings. The client logs it one time.
+	autoStartLogged bool
 	// lastQuery is the local time of the last QueryPerf call that worked.
 	// The maxSample of the next query uses only the local clock, because
 	// the ESXi clock can be ahead or behind.
@@ -104,8 +107,11 @@ type session struct {
 	content  *types.ServiceContent
 	loggedIn bool
 	view     *types.ManagedObjectReference
-	host     *counterSet // nil: the counters are not read yet.
-	vm       *counterSet
+	// autoStart is the autostart manager of the host (nil: the host has
+	// none). It is set with props.
+	autoStart *types.ManagedObjectReference
+	host      *counterSet // nil: the counters are not read yet.
+	vm        *counterSet
 }
 
 // New returns a client for one host. It does not connect to the host.
@@ -303,8 +309,8 @@ func (c *Client) login(ctx context.Context) error {
 	return nil
 }
 
-// prepare makes the container view and reads the counter keys, once for
-// each session.
+// prepare makes the container view, finds the autostart manager and reads
+// the counter keys, once for each session.
 func (c *Client) prepare(ctx context.Context) error {
 	sc := c.sess.content
 	if c.sess.view == nil {
@@ -319,7 +325,15 @@ func (c *Client) prepare(ctx context.Context) error {
 		}
 		view := res.Returnval
 		c.sess.view = &view
-		c.props = propertyRequest(sc.PropertyCollector, view)
+		c.props = nil // A new view needs a new property request.
+	}
+	if c.props == nil {
+		ref, err := c.autoStartManager(ctx)
+		if err != nil {
+			return err
+		}
+		c.sess.autoStart = ref
+		c.props = propertyRequest(sc.PropertyCollector, *c.sess.view, ref)
 	}
 	if c.sess.host == nil {
 		infos, err := c.perfCounters(ctx)
@@ -336,6 +350,50 @@ func (c *Client) prepare(ctx context.Context) error {
 		c.sess.host, c.sess.vm = &host, &vm
 	}
 	return nil
+}
+
+// autoStartManager returns the autostart manager of the host
+// (configManager.autoStartManager), or nil if the host has none or if the
+// account cannot read the property. Nil is not an error: the reads then
+// have no autostart series.
+func (c *Client) autoStartManager(ctx context.Context) (*types.ManagedObjectReference, error) {
+	const path = "configManager.autoStartManager"
+	res, err := methods.RetrievePropertiesEx(ctx, c.t, &types.RetrievePropertiesEx{
+		This: c.sess.content.PropertyCollector,
+		SpecSet: []types.PropertyFilterSpec{{
+			ObjectSet: []types.ObjectSpec{viewObjectSpec(*c.sess.view)},
+			PropSet:   []types.PropertySpec{{Type: "HostSystem", PathSet: []string{path}}},
+		}},
+	})
+	if err != nil {
+		return nil, fmt.Errorf("read %s: %w", path, err)
+	}
+	if res.Returnval != nil {
+		// Only the first HostSystem, as in inventory.add.
+		for _, oc := range res.Returnval.Objects {
+			if oc.Obj.Type != "HostSystem" {
+				continue
+			}
+			for _, p := range oc.PropSet {
+				if ref, ok := p.Val.(types.ManagedObjectReference); ok && p.Name == path {
+					return &ref, nil
+				}
+			}
+			break
+		}
+	}
+	c.logNoAutoStart("the host has no autostart manager")
+	return nil, nil
+}
+
+// logNoAutoStart logs at info level that the reads have no autostart
+// series, one time for each client.
+func (c *Client) logNoAutoStart(reason string) {
+	if c.autoStartLogged {
+		return
+	}
+	c.autoStartLogged = true
+	c.log.Info("no autostart metrics: " + reason)
 }
 
 // perfCounters reads the perfCounter property of the performance manager.
@@ -374,24 +432,36 @@ var (
 	vmProperties = []string{
 		"name", "config.instanceUuid", "config.guestId", "config.hardware.numCPU",
 		"config.hardware.memoryMB", "config.hardware.device", "runtime.powerState",
-		"runtime.bootTime", "snapshot", "guest.toolsRunningStatus",
+		"runtime.bootTime", "snapshot", "guest.toolsRunningStatus", "config.template",
 	}
 	datastoreProperties = []string{"summary"}
+	autoStartProperties = []string{"config"}
 )
 
+// viewObjectSpec returns the object spec of the objects in the container
+// view.
+func viewObjectSpec(view types.ManagedObjectReference) types.ObjectSpec {
+	return types.ObjectSpec{
+		Obj:  view,
+		Skip: types.NewBool(true),
+		SelectSet: []types.BaseSelectionSpec{
+			&types.TraversalSpec{Type: "ContainerView", Path: "view"},
+		},
+	}
+}
+
 // propertyRequest returns the RetrievePropertiesEx request of the
-// container view.
-func propertyRequest(collector, view types.ManagedObjectReference) *types.RetrievePropertiesEx {
-	return &types.RetrievePropertiesEx{
+// container view and of the autostart manager. autoStart can be nil.
+//
+// The autostart manager has its own filter spec with
+// reportMissingObjectsInResults: if the manager does not exist (the govmomi
+// simulator has the reference but not the object), the result does not have
+// it. Without this, the whole call fails with ManagedObjectNotFound.
+func propertyRequest(collector, view types.ManagedObjectReference, autoStart *types.ManagedObjectReference) *types.RetrievePropertiesEx {
+	req := &types.RetrievePropertiesEx{
 		This: collector,
 		SpecSet: []types.PropertyFilterSpec{{
-			ObjectSet: []types.ObjectSpec{{
-				Obj:  view,
-				Skip: types.NewBool(true),
-				SelectSet: []types.BaseSelectionSpec{
-					&types.TraversalSpec{Type: "ContainerView", Path: "view"},
-				},
-			}},
+			ObjectSet: []types.ObjectSpec{viewObjectSpec(view)},
 			PropSet: []types.PropertySpec{
 				{Type: "HostSystem", PathSet: hostProperties},
 				{Type: "VirtualMachine", PathSet: vmProperties},
@@ -399,6 +469,14 @@ func propertyRequest(collector, view types.ManagedObjectReference) *types.Retrie
 			},
 		}},
 	}
+	if autoStart != nil {
+		req.SpecSet = append(req.SpecSet, types.PropertyFilterSpec{
+			ObjectSet:                     []types.ObjectSpec{{Obj: *autoStart}},
+			PropSet:                       []types.PropertySpec{{Type: "HostAutoStartManager", PathSet: autoStartProperties}},
+			ReportMissingObjectsInResults: types.NewBool(true),
+		})
+	}
+	return req
 }
 
 // read makes one read in the current session.
@@ -412,6 +490,10 @@ func (c *Client) read(ctx context.Context) ([]metric.Sample, error) {
 	inv, err := c.inventory(ctx)
 	if err != nil {
 		return nil, err
+	}
+	if c.sess.autoStart != nil && inv.autoStart == nil {
+		// For example NoPermission in the missing set.
+		c.logNoAutoStart("cannot read the config of the autostart manager " + c.sess.autoStart.Value)
 	}
 	res, err := c.queryPerf(ctx, inv)
 	if err != nil {

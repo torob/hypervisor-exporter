@@ -10,7 +10,8 @@
 // index i (VMID FirstVMID+i) has variant i%3:
 //
 //   - 0: name "web<vmid>", 4 vCPUs (cores), 4096 MiB, scsi0 on local-lvm
-//     (lvmthin), ide2 CD-ROM, net0 with firewall, two snapshots with snaptime.
+//     (lvmthin), ide2 CD-ROM, net0 with firewall, two snapshots with snaptime,
+//     "onboot: 1".
 //   - 1: no name, vcpus 3, "memory: current=8192", scsi0 on local-lvm,
 //     virtio1 on vmdata (lvm), sata0 on local (dir), a pass-through disk,
 //     net0 with firewall and net1 without, [PENDING] and [special:cloudinit]
@@ -770,7 +771,7 @@ func (g *gen) vmConfig(v vm) string {
 		b.WriteString("ide2: none,media=cdrom\nmemory: 4096\nmeta: creation-qemu=8.1.5,ctime=1700000000\n")
 		fmt.Fprintf(&b, "name: web%d\n", id)
 		fmt.Fprintf(&b, "net0: virtio=BC:24:11:00:%02X:00,bridge=vmbr0,firewall=1\n", id%256)
-		b.WriteString("numa: 0\nostype: l26\nparent: daily\n")
+		b.WriteString("numa: 0\nonboot: 1\nostype: l26\nparent: daily\n")
 		fmt.Fprintf(&b, "scsi0: local-lvm:vm-%d-disk-0,iothread=1,size=32G\n", id)
 		b.WriteString("scsihw: virtio-scsi-single\nsmbios1: uuid=00000000-0000-4000-8000-000000000001\n")
 		b.WriteString("sockets: 1\nvmgenid: 00000000-0000-4000-8000-000000000002\n")

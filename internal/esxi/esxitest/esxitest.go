@@ -13,6 +13,12 @@
 //     agrees with the boot times.
 //   - The host has a serial number, sensors and hardware status, and fixed
 //     boot times.
+//   - An ESXi host has an autostart manager "ha-autostart-mgr" (the
+//     simulator has only the reference in configManager). Its defaults are
+//     the defaults of the simulator, but enabled: start and stop delay 120 s,
+//     no wait for the heartbeat, stop action "PowerOff". In powerInfo, the
+//     first VM (by name) has the start action "PowerOn" and the second VM
+//     "None". The other VMs are not in powerInfo.
 //   - A call without a session (other than RetrieveServiceContent and Login)
 //     gets NotAuthenticated, as on a real host. EndSessions ends the
 //     sessions.
@@ -150,6 +156,8 @@ type Server struct {
 	blocked chan struct{} // Closed when a request blocks.
 	query   []types.PerfQuerySpec
 	missing map[types.ManagedObjectReference]bool // See NotFound.
+
+	autoStart *mo.HostAutoStartManager // nil for a vCenter Server.
 }
 
 // New starts a simulated host. The test cleanup stops it.
@@ -252,6 +260,10 @@ func (s *Server) VMs() []*simulator.VirtualMachine {
 	slices.SortFunc(vms, func(a, b *simulator.VirtualMachine) int { return strings.Compare(a.Name, b.Name) })
 	return vms
 }
+
+// AutoStartManager returns the autostart manager of the host, or nil for a
+// vCenter Server. Change it only before or between the reads.
+func (s *Server) AutoStartManager() *mo.HostAutoStartManager { return s.autoStart }
 
 // LastQuery returns the query specs of the last QueryPerf call, also of a
 // call that failed.
@@ -418,6 +430,48 @@ func (s *Server) setup() {
 		ds.Summary.Type = "VMFS"
 		ds.Summary.Uncommitted = 5 << 30
 	}
+	if s.model.ServiceContent.About.ApiType == "HostAgent" {
+		s.addAutoStartManager()
+	}
+}
+
+// addAutoStartManager registers the autostart manager of the host, which
+// the simulator does not have.
+func (s *Server) addAutoStartManager() {
+	ref := types.ManagedObjectReference{Type: "HostAutoStartManager", Value: "ha-autostart-mgr"}
+	cfg := types.HostAutoStartManagerConfig{
+		Defaults: &types.AutoStartDefaults{
+			Enabled:          types.NewBool(true),
+			StartDelay:       120,
+			StopDelay:        120,
+			WaitForHeartbeat: types.NewBool(false),
+			StopAction:       "PowerOff",
+		},
+	}
+	// As on a real host: the start action is in title case, and -1 means
+	// the default of the host.
+	for i, vm := range s.VMs() {
+		info := types.AutoStartPowerInfo{
+			Key:              vm.Self,
+			StartOrder:       -1,
+			StartDelay:       -1,
+			WaitForHeartbeat: types.AutoStartWaitHeartbeatSettingSystemDefault,
+			StartAction:      "None",
+			StopDelay:        -1,
+			StopAction:       "SystemDefault",
+		}
+		switch i {
+		case 0:
+			info.StartOrder, info.StartAction = 1, "PowerOn"
+		case 1:
+		default:
+			continue
+		}
+		cfg.PowerInfo = append(cfg.PowerInfo, info)
+	}
+	s.autoStart = &mo.HostAutoStartManager{Self: ref, Config: cfg}
+	s.registry().Put(s.autoStart)
+	s.HostSystem().ConfigManager.AutoStartManager = &ref
 }
 
 // healthSystemRuntime returns the sensors and hardware status of the

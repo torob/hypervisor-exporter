@@ -28,6 +28,7 @@ type scratch struct {
 	refs    []*resolved
 	values  []float64
 	pending []pending
+	starts  map[string]string // See startActions.
 }
 
 func (s *scratch) newInventory() *inventory {
@@ -35,6 +36,23 @@ func (s *scratch) newInventory() *inventory {
 	clear(s.inv.datastores)
 	s.inv = inventory{vms: s.inv.vms[:0], datastores: s.inv.datastores[:0]}
 	return &s.inv
+}
+
+// startActions returns the startAction of each VM in the powerInfo list of
+// the autostart config, by VM reference value. It returns nil if cfg is nil.
+func (s *scratch) startActions(cfg *types.HostAutoStartManagerConfig) map[string]string {
+	if cfg == nil {
+		return nil
+	}
+	if s.starts == nil {
+		s.starts = make(map[string]string, len(cfg.PowerInfo))
+	}
+	for i := range cfg.PowerInfo {
+		if p := &cfg.PowerInfo[i]; p.Key.Type == "VirtualMachine" {
+			s.starts[p.Key.Value] = p.StartAction
+		}
+	}
+	return s.starts
 }
 
 // pending is one sample from a counter, before the sort.
@@ -100,15 +118,16 @@ func (c *Client) samples(inv *inventory, perfRes []types.BasePerfEntityMetricBas
 		hostMHz: float64(h.hw.CpuMhz),
 		memory:  float64(h.hw.MemorySize),
 	}
-	b.hostSamples(h)
+	b.hostSamples(h, inv.autoStart)
 	b.datastoreSamples(inv.datastores)
 
+	starts := c.scratch.startActions(inv.autoStart)
 	c.state.Begin()
 	c.perfSamples(b, findMetric(perfRes, h.ref.Value, 0), c.sess.host, nil)
 	hint := 1 // Index of the next VM in the QueryPerf result.
 	for i := range inv.vms {
 		vm := &inv.vms[i]
-		b.vmSamples(vm)
+		b.vmSamples(vm, starts)
 		if vm.running() {
 			c.perfSamples(b, findMetric(perfRes, vm.ref.Value, hint), c.sess.vm, vm)
 			hint++
@@ -117,6 +136,7 @@ func (c *Client) samples(inv *inventory, perfRes []types.BasePerfEntityMetricBas
 	c.state.End()
 	clear(c.scratch.series)
 	clear(c.scratch.refs)
+	clear(c.scratch.starts)
 	c.lastSamples, c.lastLabels = len(b.out), b.labels.total
 	return b.out
 }
@@ -137,7 +157,9 @@ func findMetric(res []types.BasePerfEntityMetricBase, entity string, hint int) *
 	return nil
 }
 
-func (b *builder) hostSamples(h *hostInfo) {
+// hostSamples adds the samples of the host properties. autoStart is nil if
+// the read has no autostart config: then the host has no autostart series.
+func (b *builder) hostSamples(h *hostInfo, autoStart *types.HostAutoStartManagerConfig) {
 	host := b.host
 	version := h.product.Version
 	if h.product.Build != "" {
@@ -155,6 +177,9 @@ func (b *builder) hostSamples(h *hostInfo) {
 	b.add(metric.HostCPUThreads, float64(h.hw.NumCpuThreads), host)
 	b.add(metric.HostCPUFrequencyHertz, float64(h.hw.CpuMhz)*1e6, host)
 	b.add(metric.HostMemoryTotalBytes, float64(h.hw.MemorySize), host)
+	if autoStart != nil {
+		b.autoStartSamples(autoStart.Defaults)
+	}
 
 	for _, d := range h.disks {
 		b.add(metric.HostDiskCapacityBytes, d.capacity, host, d.name, d.model)
@@ -174,6 +199,22 @@ func (b *builder) hostSamples(h *hostInfo) {
 		if hw := h.health.HardwareStatusInfo; hw != nil {
 			b.hardwareSamples(hw)
 		}
+	}
+}
+
+// autoStartSamples adds the default autostart settings of the host. Nil
+// defaults are the zero values. A pointer to a bool that is nil gives 0.
+func (b *builder) autoStartSamples(d *types.AutoStartDefaults) {
+	if d == nil {
+		d = &types.AutoStartDefaults{}
+	}
+	isTrue := func(v *bool) bool { return v != nil && *v }
+	b.add(metric.HostAutostartEnabled, boolValue(isTrue(d.Enabled)), b.host)
+	b.add(metric.HostAutostartStartDelaySeconds, float64(d.StartDelay), b.host)
+	b.add(metric.HostAutostartStopDelaySeconds, float64(d.StopDelay), b.host)
+	b.add(metric.HostAutostartWaitForHeartbeat, boolValue(isTrue(d.WaitForHeartbeat)), b.host)
+	if action := strings.ToLower(strings.TrimSpace(d.StopAction)); action != "" {
+		b.add(metric.HostAutostartStopAction, 1, b.host, action)
 	}
 }
 
@@ -314,10 +355,17 @@ func (b *builder) datastoreSamples(list []datastoreInfo) {
 	}
 }
 
-func (b *builder) vmSamples(vm *vmInfo) {
+// vmSamples adds the samples of the VM properties. starts is the result of
+// startActions: nil if the read has no autostart config. Then the VM has no
+// autostart series. A template has no autostart series.
+func (b *builder) vmSamples(vm *vmInfo, starts map[string]string) {
 	host, name, id := b.host, vm.name, vm.id
 	b.add(metric.VMInfo, 1, host, name, id, vm.guestID)
 	b.add(metric.VMRunning, boolValue(vm.running()), host, name, id)
+	if starts != nil && !vm.template {
+		// A VM that is not in powerInfo does not start with the host.
+		b.add(metric.VMAutostartEnabled, boolValue(strings.EqualFold(starts[vm.ref.Value], "powerOn")), host, name, id)
+	}
 	if vm.running() && vm.bootTime != nil {
 		b.add(metric.VMBootTimeSeconds, unixSeconds(*vm.bootTime), host, name, id)
 	}

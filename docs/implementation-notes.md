@@ -182,7 +182,13 @@ Once for each session (at the first read and after a new login):
 3. `Login` (keep the `vmware_soap_session` cookie),
    `CreateContainerView(rootFolder, [HostSystem, VirtualMachine, Datastore],
    recursive)`.
-4. Read the `perfCounter` property one time and make the map
+4. Read `configManager.autoStartManager` of the HostSystem (one
+   `RetrievePropertiesEx` on the container view). On ESXi the reference is
+   usually `ha-autostart-mgr`. If the host has no reference, or the account
+   cannot read it, the property request has no autostart manager: the reads
+   have no autostart series, and the client logs this one time at the `info`
+   level.
+5. Read the `perfCounter` property one time and make the map
    `<group>.<name>.<rollup>` to counter key.
 
 Each read:
@@ -200,8 +206,27 @@ Each read:
    - VirtualMachine: `name`, `config.instanceUuid`, `config.guestId`,
      `config.hardware.numCPU`, `config.hardware.memoryMB`,
      `config.hardware.device`, `runtime.powerState`, `runtime.bootTime`,
-     `snapshot`, `guest.toolsRunningStatus`.
+     `snapshot`, `guest.toolsRunningStatus`, `config.template`.
    - Datastore: `summary`.
+   - HostAutoStartManager: `config`, only if the host has an autostart
+     manager. The manager is not in the container view, so it has a second
+     `PropertyFilterSpec` in the same call: `objectSet` is the manager
+     reference, with `reportMissingObjectsInResults=true`. Thus a manager
+     that does not exist (the govmomi simulator has the reference in
+     `configManager`, but no object) is not in the result. Without this flag,
+     the whole call fails with `ManagedObjectNotFound`. A `config` in the
+     missing set (for example `NoPermission`) is not a read error: the read
+     has no autostart series, and the client logs this one time at the
+     `info` level.
+   - Autostart series: the host series come from `config.defaults`
+     (`enabled` and `waitForHeartbeat` are `*bool`: nil gives 0; no
+     `stop_action` series for an empty `stopAction`; the action in
+     lowercase). For each VM that is not a template,
+     `hypervisor_vm_autostart_enabled` is 1 if the `startAction` of the VM in
+     `config.powerInfo` is `powerOn` (case-insensitive: ESXi writes
+     `PowerOn`), else 0, also if the VM is not in `powerInfo`. A template
+     (`config.template`) has no autostart series; its other series do not
+     change.
 2. One `QueryPerf`: one spec for the host and one for each powered-on VM,
    `intervalId=20`, `format=normal`, no start or end time. Instance `"*"` for
    `disk`, `virtualDisk` and `net`; instance `""` for all other counters. Leave
@@ -487,6 +512,9 @@ instance; "Virtual disk" is `scsi0:0` and so on; "NIC device key" is mapped to
   section; count `[name]` snapshot sections, but not `[PENDING]` or
   `[special:...]`. `cpu_count` = `vcpus`, else `cores * sockets` (default 1
   each). `memory` default 512 MiB; the `memory: current=4096` form is valid.
+  `onboot` and `template` are booleans as in Proxmox VE (`1`, `on`, `yes`,
+  `true` in any case; default false). `hypervisor_vm_autostart_enabled` is
+  `onboot`, for each VM that is not a template.
 - Running = the pid file exists, `/proc/<pid>/stat` exists, and
   `/proc/<pid>/cgroup` contains `/qemu.slice/<vmid>.scope`. A stale pid file,
   or a PID that another process now uses, means not running. A paused VM

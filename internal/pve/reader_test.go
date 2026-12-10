@@ -1036,3 +1036,27 @@ func TestVMOrderAndFallback(t *testing.T) {
 		t.Errorf("I/O without a dm device: %v", l)
 	}
 }
+
+// TestVMAutostart checks hypervisor_vm_autostart_enabled: VM 100 has
+// "onboot: 1", the other VMs have no onboot. A template has no series.
+func TestVMAutostart(t *testing.T) {
+	root := newRoot(t, 3)
+	conf := root.Path("/etc/pve/nodes/pve01/qemu-server/103.conf")
+	if err := os.WriteFile(conf, []byte("name: base\nonboot: 1\nostype: l26\ntemplate: 1\n"), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	r, _ := newReader(root, root.DM())
+	out := read(t, r)
+	want := []string{
+		`hypervisor_vm_autostart_enabled{host="pve01",vm="web100",vm_id="100"} 1`,
+		`hypervisor_vm_autostart_enabled{host="pve01",vm="VM 101",vm_id="101"} 0`,
+		`hypervisor_vm_autostart_enabled{host="pve01",vm="db102",vm_id="102"} 0`,
+	}
+	if got := lines(out, "hypervisor_vm_autostart_enabled"); strings.Join(got, "\n") != strings.Join(want, "\n") {
+		t.Errorf("got\n%s\nwant\n%s", strings.Join(got, "\n"), strings.Join(want, "\n"))
+	}
+	// The template has the other VM series.
+	if l := lines(out, `hypervisor_vm_info{host="pve01",vm="base",vm_id="103"`); len(l) != 1 {
+		t.Errorf("template vm_info: %v", l)
+	}
+}

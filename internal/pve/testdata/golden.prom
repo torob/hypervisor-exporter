@@ -139,6 +139,9 @@ hypervisor_storage_used_bytes{host="pve01",storage="backup",storage_type="dir"} 
 hypervisor_storage_used_bytes{host="pve01",storage="fast",storage_type="lvmthin"} 2.147483648e+11
 hypervisor_storage_used_bytes{host="pve01",storage="local",storage_type="dir"} 4.294967296e+11
 hypervisor_storage_used_bytes{host="pve01",storage="local-lvm",storage_type="lvmthin"} 8.1105190912e+10
+hypervisor_vm_autostart_enabled{host="pve01",vm="web100",vm_id="100"} 1
+hypervisor_vm_autostart_enabled{host="pve01",vm="VM 101",vm_id="101"} 0
+hypervisor_vm_autostart_enabled{host="pve01",vm="db102",vm_id="102"} 0
 hypervisor_vm_boot_time_seconds{host="pve01",vm="web100",vm_id="100"} 1.70000001e+09
 hypervisor_vm_boot_time_seconds{host="pve01",vm="VM 101",vm_id="101"} 1.700000011e+09
 hypervisor_vm_cpu_count{host="pve01",vm="web100",vm_id="100"} 4

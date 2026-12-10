@@ -17,6 +17,16 @@ var (
 	ESXiLoginBackoff = &Desc{Name: "hypervisor_esxi_login_backoff", Kind: Gauge, Labels: []string{"host"}, Help: "1 while the exporter waits after a failed login to the host"}
 	// ExporterBuildInfo is hypervisor_exporter_build_info.
 	ExporterBuildInfo = &Desc{Name: "hypervisor_exporter_build_info", Kind: Gauge, Labels: []string{"version", "revision", "goversion"}, Help: "Always 1"}
+	// HostAutostartEnabled is hypervisor_host_autostart_enabled.
+	HostAutostartEnabled = &Desc{Name: "hypervisor_host_autostart_enabled", Kind: Gauge, Labels: []string{"host"}, Help: "1 if the host starts and stops its VMs with the system (defaults.enabled)"}
+	// HostAutostartStartDelaySeconds is hypervisor_host_autostart_start_delay_seconds.
+	HostAutostartStartDelaySeconds = &Desc{Name: "hypervisor_host_autostart_start_delay_seconds", Kind: Gauge, Labels: []string{"host"}, Help: "The wait after the start of a VM before the host starts the next VM (defaults.startDelay)"}
+	// HostAutostartStopAction is hypervisor_host_autostart_stop_action.
+	HostAutostartStopAction = &Desc{Name: "hypervisor_host_autostart_stop_action", Kind: Gauge, Labels: []string{"host", "action"}, Help: "Always 1"}
+	// HostAutostartStopDelaySeconds is hypervisor_host_autostart_stop_delay_seconds.
+	HostAutostartStopDelaySeconds = &Desc{Name: "hypervisor_host_autostart_stop_delay_seconds", Kind: Gauge, Labels: []string{"host"}, Help: "The longest wait for a VM to stop before the host stops the next VM (defaults.stopDelay)"}
+	// HostAutostartWaitForHeartbeat is hypervisor_host_autostart_wait_for_heartbeat.
+	HostAutostartWaitForHeartbeat = &Desc{Name: "hypervisor_host_autostart_wait_for_heartbeat", Kind: Gauge, Labels: []string{"host"}, Help: "1 if a start waits for VMware Tools (defaults.waitForHeartbeat)"}
 	// HostBootTimeSeconds is hypervisor_host_boot_time_seconds.
 	HostBootTimeSeconds = &Desc{Name: "hypervisor_host_boot_time_seconds", Kind: Gauge, Labels: []string{"host"}, Help: "Boot time (Unix time)"}
 	// HostCPUCores is hypervisor_host_cpu_cores.
@@ -141,6 +151,8 @@ var (
 	StorageProvisionedBytes = &Desc{Name: "hypervisor_storage_provisioned_bytes", Kind: Gauge, Labels: []string{"host", "storage", "storage_type"}, Help: "Used space plus the space that thin disks can still use"}
 	// StorageUsedBytes is hypervisor_storage_used_bytes.
 	StorageUsedBytes = &Desc{Name: "hypervisor_storage_used_bytes", Kind: Gauge, Labels: []string{"host", "storage", "storage_type"}, Help: "Used space"}
+	// VMAutostartEnabled is hypervisor_vm_autostart_enabled.
+	VMAutostartEnabled = &Desc{Name: "hypervisor_vm_autostart_enabled", Kind: Gauge, Labels: []string{"host", "vm", "vm_id"}, Help: "1 if the VM starts when the host starts"}
 	// VMBootTimeSeconds is hypervisor_vm_boot_time_seconds.
 	VMBootTimeSeconds = &Desc{Name: "hypervisor_vm_boot_time_seconds", Kind: Gauge, Labels: []string{"host", "vm", "vm_id"}, Help: "Start time of a running VM (Unix time)"}
 	// VMCPUCostopSecondsTotal is hypervisor_vm_cpu_costop_seconds_total.
@@ -222,6 +234,11 @@ var All = []*Desc{
 	CollectorSuccess,
 	ESXiLoginBackoff,
 	ExporterBuildInfo,
+	HostAutostartEnabled,
+	HostAutostartStartDelaySeconds,
+	HostAutostartStopAction,
+	HostAutostartStopDelaySeconds,
+	HostAutostartWaitForHeartbeat,
 	HostBootTimeSeconds,
 	HostCPUCores,
 	HostCPUCount,
@@ -284,6 +301,7 @@ var All = []*Desc{
 	StorageMetadataUsedBytes,
 	StorageProvisionedBytes,
 	StorageUsedBytes,
+	VMAutostartEnabled,
 	VMBootTimeSeconds,
 	VMCPUCostopSecondsTotal,
 	VMCPUCount,

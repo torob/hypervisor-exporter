@@ -33,6 +33,8 @@ type vmConfig struct {
 	snapshots             int
 	oldest                int64 // the oldest snaptime
 	hasOldest             bool
+	onboot                bool // onboot: the VM starts when the host starts
+	template              bool // template: the VM is a template
 }
 
 // cpuCount returns vcpus, else cores * sockets (default 1 each).
@@ -100,6 +102,10 @@ func (c *vmConfig) parseKey(key, value []byte) {
 		if v, ok := parseMemory(value); ok {
 			c.memMiB = v
 		}
+	case "onboot":
+		c.onboot, _ = parseBool(string(value))
+	case "template":
+		c.template, _ = parseBool(string(value))
 	default:
 		switch {
 		case isKey(key, "net"):
@@ -259,6 +265,9 @@ func (r *Reader) readVM(dir, id string) {
 
 	l := r.labels(r.node, name, id)
 	r.add(metric.VMInfo, 1, r.labels(r.node, name, id, c.ostype))
+	if !c.template {
+		r.add(metric.VMAutostartEnabled, boolValue(c.onboot), l)
+	}
 	r.add(metric.VMRunning, boolValue(running), l)
 	if running {
 		r.add(metric.VMBootTimeSeconds, float64(r.btime)+float64(start)/userHZ, l)

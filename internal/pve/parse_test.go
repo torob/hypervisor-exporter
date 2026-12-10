@@ -389,6 +389,31 @@ func TestVMConfig(t *testing.T) {
 			want: vmConfig{memMiB: 512, snapshots: 1},
 		},
 		{
+			name: "onboot 1",
+			in:   "name: a\nonboot: 1\n",
+			want: vmConfig{name: "a", memMiB: 512, onboot: true},
+		},
+		{
+			name: "onboot 0",
+			in:   "name: a\nonboot: 0\n",
+			want: vmConfig{name: "a", memMiB: 512},
+		},
+		{
+			name: "no onboot",
+			in:   "name: a\n",
+			want: vmConfig{name: "a", memMiB: 512},
+		},
+		{
+			name: "onboot only in a snapshot",
+			in:   "name: a\n\n[s]\nonboot: 1\n\n[PENDING]\nonboot: 1\n",
+			want: vmConfig{name: "a", memMiB: 512, snapshots: 1},
+		},
+		{
+			name: "template",
+			in:   "name: base\nonboot: 1\ntemplate: 1\n",
+			want: vmConfig{name: "base", memMiB: 512, onboot: true, template: true},
+		},
+		{
 			name: "disks and networks",
 			in: "scsi0: local-lvm:vm-100-disk-0,iothread=1,size=32G\n" +
 				"virtio1: file=vmdata:vm-100-disk-1,size=100\n" +
@@ -427,9 +452,10 @@ func TestVMConfig(t *testing.T) {
 	}
 	// The parser reuses the slices and resets all fields.
 	var c vmConfig
-	c.parse([]byte("name: a\nscsi0: s:v,size=1K\nnet0: x\n[s]\nsnaptime: 5\n"))
+	c.parse([]byte("name: a\nonboot: 1\ntemplate: 1\nscsi0: s:v,size=1K\nnet0: x\n[s]\nsnaptime: 5\n"))
 	c.parse([]byte("cores: 2\n"))
-	if c.name != "" || len(c.disks) != 0 || len(c.nets) != 0 || c.snapshots != 0 || c.hasOldest || c.cpuCount() != 2 {
+	if c.name != "" || len(c.disks) != 0 || len(c.nets) != 0 || c.snapshots != 0 || c.hasOldest || c.cpuCount() != 2 ||
+		c.onboot || c.template {
 		t.Errorf("not reset: %+v", c)
 	}
 }
