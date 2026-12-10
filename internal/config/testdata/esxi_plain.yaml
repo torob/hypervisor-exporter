@@ -1,0 +1,10 @@
+# esxi run without TLS on /metrics: no tls_cert_file and no tls_key_file.
+esxi:
+  listen:
+    username: vmagent
+    password_file: /run/secrets/exporter-password
+  hosts:
+    - esxi01.example.com
+  username: svc-hv-exporter
+  password_file: /run/secrets/esxi-password
+  ca_file: /etc/hypervisor-exporter/esxi-ca.pem

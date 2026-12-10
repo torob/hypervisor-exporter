@@ -94,9 +94,9 @@ third ` #3`, and so on. See [labels](metrics.md#labels).
 | Key | Type | Default | Description |
 | --- | --- | --- | --- |
 | `listen.address` | String | `:9272` | Address and port of `/metrics` |
-| `listen.tls_cert_file` | Path | Required | PEM file with the server certificate of `/metrics`. Add the intermediate CA certificates after the server certificate. |
-| `listen.tls_key_file` | Path | Required | PEM file with the private key of the server certificate |
-| `listen.client_ca_file` | Path | Not set | PEM file with CA certificates. If it is set, each request must also have a client certificate that one of these CAs signed. |
+| `listen.tls_cert_file` | Path | Not set | PEM file with the server certificate of `/metrics`. Add the intermediate CA certificates after the server certificate. Set it together with `listen.tls_key_file`. See [TLS on `/metrics`](#tls-on-metrics). |
+| `listen.tls_key_file` | Path | Not set | PEM file with the private key of the server certificate. Set it together with `listen.tls_cert_file`. |
+| `listen.client_ca_file` | Path | Not set | PEM file with CA certificates. If it is set, each request must also have a client certificate that one of these CAs signed. You can set it only with `listen.tls_cert_file` and `listen.tls_key_file`. |
 | `listen.username` | String | Required | The basic auth user of `/metrics` |
 | `listen.password_file` | Path | Required | The file with the password of `listen.username`. vmagent can read the same file. |
 | `hosts` | List of strings | Required | The ESXi hosts. An entry is `host`, `host:port`, an IPv6 address, `[ipv6]` or `[ipv6]:port`, for example `esxi01.example.com`, `esxi01.example.com:8443`, `2001:db8::10` or `[2001:db8::10]:8443`. The default port is 443. The exporter connects to `https://<host>:<port>/sdk`. The `host` label is the entry as written. An entry can be in the list only one time. Each entry must be an ESXi host, not a vCenter Server. The first read checks this: for a vCenter Server, the read fails. |
@@ -116,6 +116,21 @@ openssl s_client -connect esxi01.example.com:443 -CAfile esxi-ca.pem -verify_hos
 ```
 
 The output must contain `Verify return code: 0 (ok)`.
+
+### TLS on `/metrics`
+
+| `listen.tls_cert_file` and `listen.tls_key_file` | `/metrics` uses |
+| --- | --- |
+| Both set | HTTPS, with TLS 1.3 only |
+| Neither set | Plain HTTP |
+| Only one set | This is an error. |
+
+- Basic auth is always required.
+- With plain HTTP, the network can see the basic auth password and the
+  metrics. Use plain HTTP only on a network that only vmagent can use, for
+  example a Compose network.
+- With plain HTTP, `listen.client_ca_file` is an error.
+- At start, `esxi run` writes a `WARN` log line if it uses plain HTTP.
 
 ## `proxmox`
 

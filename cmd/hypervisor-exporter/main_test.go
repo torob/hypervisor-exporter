@@ -138,9 +138,19 @@ func TestESXiOnceReadFails(t *testing.T) {
 }
 
 func TestESXiService(t *testing.T) {
+	t.Run("https", func(t *testing.T) { testESXiService(t, true) })
+	t.Run("plain http", func(t *testing.T) { testESXiService(t, false) })
+}
+
+// testESXiService runs esxi run and scrapes /metrics. With useTLS false, the
+// configuration has no TLS files and the server uses plain HTTP.
+func testESXiService(t *testing.T, useTLS bool) {
 	sim := esxitest.New(t, esxitest.Options{VMs: 2})
 	dir := t.TempDir()
-	certs := newCertFiles(t, dir)
+	certs := certFiles{plain: true}
+	if useTLS {
+		certs = newCertFiles(t, dir)
+	}
 	addr := freeAddr(t)
 	cfg := esxiConfig(t, dir, sim, addr, certs)
 
@@ -149,13 +159,18 @@ func TestESXiService(t *testing.T) {
 	var stderr syncBuffer
 	go func() { done <- run(ctx, []string{"esxi", "run", "--config", cfg}, io.Discard, &stderr) }()
 
-	client := &http.Client{Transport: &http.Transport{TLSClientConfig: &tls.Config{
-		RootCAs: certs.pool, MinVersion: tls.VersionTLS13,
-	}}}
+	tr := &http.Transport{}
+	url := "http://" + addr + "/metrics"
+	if useTLS {
+		tr.TLSClientConfig = &tls.Config{RootCAs: certs.pool, MinVersion: tls.VersionTLS13}
+		url = "https://" + addr + "/metrics"
+	}
+	t.Cleanup(tr.CloseIdleConnections)
+	client := &http.Client{Transport: tr}
 	want := fmt.Sprintf("hypervisor_collector_success{host=%q,collector=\"esxi\"} 1", sim.Host)
 	deadline := time.Now().Add(20 * time.Second)
 	for {
-		body, status := scrape(t, client, "https://"+addr+"/metrics", "vmagent", "listen-password")
+		body, status := scrape(t, client, url, "vmagent", "listen-password")
 		if status == http.StatusOK && strings.Contains(body, want) {
 			break
 		}
@@ -165,8 +180,11 @@ func TestESXiService(t *testing.T) {
 		}
 		time.Sleep(50 * time.Millisecond)
 	}
-	if _, status := scrape(t, client, "https://"+addr+"/metrics", "vmagent", "wrong"); status != http.StatusUnauthorized {
+	if _, status := scrape(t, client, url, "vmagent", "wrong"); status != http.StatusUnauthorized {
 		t.Errorf("wrong password: status %d, want 401", status)
+	}
+	if got, wantTLS := stderr.String(), fmt.Sprintf("tls=%t", useTLS); !strings.Contains(got, wantTLS) {
+		t.Errorf("log has no %s:\n%s", wantTLS, got)
 	}
 
 	cancel()
@@ -323,16 +341,18 @@ func esxiConfig(t *testing.T, dir string, sim *esxitest.Server, addr string, c c
 	writeFile(t, dir, "esxi-password", esxitest.DefaultPassword+"\n")
 	writeFile(t, dir, "esxi-ca.pem", string(sim.CAPEM()))
 	writeFile(t, dir, "listen-password", "listen-password\n")
-	cert, key := c.cert, c.key
-	if cert == "" {
-		cert, key = filepath.Join(dir, "missing-cert.pem"), filepath.Join(dir, "missing-key.pem")
+	tlsKeys := ""
+	if !c.plain {
+		cert, key := c.cert, c.key
+		if cert == "" {
+			cert, key = filepath.Join(dir, "missing-cert.pem"), filepath.Join(dir, "missing-key.pem")
+		}
+		tlsKeys = fmt.Sprintf("    tls_cert_file: %s\n    tls_key_file: %s\n", cert, key)
 	}
 	return writeFile(t, dir, "config.yaml", fmt.Sprintf(`esxi:
   listen:
     address: %q
-    tls_cert_file: %s
-    tls_key_file: %s
-    username: vmagent
+%s    username: vmagent
     password_file: %s
   hosts: [%q]
   username: %s
@@ -340,13 +360,16 @@ func esxiConfig(t *testing.T, dir string, sim *esxitest.Server, addr string, c c
   ca_file: %s
   interval: 20s
   timeout: 10s
-`, addr, cert, key, filepath.Join(dir, "listen-password"), sim.Host, esxitest.DefaultUsername,
+`, addr, tlsKeys, filepath.Join(dir, "listen-password"), sim.Host, esxitest.DefaultUsername,
 		filepath.Join(dir, "esxi-password"), filepath.Join(dir, "esxi-ca.pem")))
 }
 
+// certFiles are the TLS files of /metrics. The zero value names files that do
+// not exist. plain: the configuration has no TLS files.
 type certFiles struct {
 	cert, key string
 	pool      *x509.CertPool
+	plain     bool
 }
 
 // newCertFiles writes a self-signed server certificate for 127.0.0.1.

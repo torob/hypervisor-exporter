@@ -133,11 +133,21 @@ func TestParseErrors(t *testing.T) {
 			"line 1: esxi.username: value is required",
 			"line 1: esxi.password_file: value is required",
 			"line 1: esxi.ca_file: value is required",
-			"line 2: esxi.listen.tls_cert_file: value is required",
-			"line 2: esxi.listen.tls_key_file: value is required",
 			"line 2: esxi.listen.username: value is required",
 			"line 2: esxi.listen.password_file: value is required",
 		}},
+		// TLS on /metrics: both files or neither. A client CA needs TLS.
+		{"esxi_tls_cert_only.yaml", ScopeESXi, []string{
+			"line 2: esxi.listen.tls_key_file: value is required when esxi.listen.tls_cert_file is set",
+		}},
+		{"esxi_tls_key_only.yaml", ScopeESXi, []string{
+			"line 2: esxi.listen.tls_cert_file: value is required when esxi.listen.tls_key_file is set",
+		}},
+		{"esxi_plain_client_ca.yaml", ScopeValidate, []string{
+			"line 3: esxi.listen.client_ca_file: is allowed only with esxi.listen.tls_cert_file and esxi.listen.tls_key_file",
+		}},
+		// The TLS pair is a value check: not checked in the proxmox scope.
+		{"esxi_tls_key_only.yaml", ScopeProxmox, []string{"proxmox: section is required"}},
 		{"esxi_no_listen.yaml", ScopeESXi, []string{
 			"line 1: esxi.listen: section is required",
 			"line 2: esxi.hosts: must have at least one host",
@@ -419,6 +429,18 @@ func TestESXiDefaults(t *testing.T) {
 	}
 	if cfg.Proxmox != nil || len(cfg.SensorRoles) != 0 || cfg.Roles == nil {
 		t.Errorf("proxmox = %v, sensor_roles = %v, roles = %v", cfg.Proxmox, cfg.SensorRoles, cfg.Roles)
+	}
+}
+
+func TestESXiListenWithoutTLS(t *testing.T) {
+	cfg := parseFixture(t, "esxi_plain.yaml", ScopeESXi)
+	want := Listen{ //nolint:gosec // G101: file paths, not credentials.
+		Address:      ":9272",
+		Username:     "vmagent",
+		PasswordFile: "/run/secrets/exporter-password",
+	}
+	if cfg.ESXi.Listen != want {
+		t.Errorf("listen:\n got %+v\nwant %+v", cfg.ESXi.Listen, want)
 	}
 }
 

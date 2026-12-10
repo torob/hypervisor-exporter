@@ -541,9 +541,20 @@ func (d *decoder) listen(f field) Listen {
 			}
 		}
 	}
-	l.TLSCertFile = d.file(m.get("tls_cert_file"), true)
-	l.TLSKeyFile = d.file(m.get("tls_key_file"), true)
-	l.ClientCAFile = d.file(m.get("client_ca_file"), false)
+	// TLS is optional: set both TLS files, or neither for plain HTTP. A
+	// client certificate needs TLS.
+	cert, key, ca := m.get("tls_cert_file"), m.get("tls_key_file"), m.get("client_ca_file")
+	l.TLSCertFile = d.file(cert, false)
+	l.TLSKeyFile = d.file(key, false)
+	l.ClientCAFile = d.file(ca, false)
+	switch {
+	case cert.isSet() && !key.isSet():
+		d.valueErr(key, "value is required when %s is set", cert.path)
+	case key.isSet() && !cert.isSet():
+		d.valueErr(cert, "value is required when %s is set", key.path)
+	case ca.isSet() && !cert.isSet():
+		d.valueErr(ca, "is allowed only with %s and %s", cert.path, key.path)
+	}
 	l.Username = d.username(m.get("username"))
 	l.PasswordFile = d.file(m.get("password_file"), true)
 	return l

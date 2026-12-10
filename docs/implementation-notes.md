@@ -117,8 +117,12 @@ Measured on a 12 vCPU VM, each exporter pinned to 2 CPUs, against simulators:
 
 ### `/metrics` server
 
-- HTTP/1.1, TLS 1.3 only. Unknown path: 404 before the auth check. Known path
-  with a method other than `GET`/`HEAD`: 405 after the auth check. 401 has
+- HTTP/1.1 only, also without TLS (no h2c). TLS is optional: TLS 1.3 only
+  when `tls_cert_file` and `tls_key_file` are set, plain HTTP when neither is
+  set. Only one of them, or `client_ca_file` without TLS, is a configuration
+  error. Without TLS, log a `WARN` line at start. Unknown path: 404 before
+  the auth check. Known path with a method other than `GET`/`HEAD`: 405 after
+  the auth check. 401 has
   `WWW-Authenticate: Basic realm="hypervisor-exporter"`. No compression.
 
 ### Push

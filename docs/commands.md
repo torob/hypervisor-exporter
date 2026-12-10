@@ -45,11 +45,15 @@ a monitoring host, for example in the same Docker Compose app as vmagent.
 ### Operation
 
 1. At start, the command reads the configuration and the files that it names:
-   the two password files, the CA file, and the TLS certificate and key. If one
-   of them is missing or not correct, the command stops with exit code 1. With
-   `--once`, the command does not read the files of the `/metrics` server.
-2. `/metrics` always requires TLS 1.3 and basic auth. No option turns them
-   off.
+   the two password files, the CA file, and the TLS certificate and key if
+   they are set. If one of them is missing or not correct, the command stops
+   with exit code 1. With `--once`, the command does not read the files of the
+   `/metrics` server.
+2. `/metrics` always requires basic auth. TLS is optional. With
+   `esxi.listen.tls_cert_file` and `esxi.listen.tls_key_file`, `/metrics`
+   requires TLS 1.3. Without them, `/metrics` uses plain HTTP, and the command
+   writes a `WARN` log line at start. See
+   [TLS on `/metrics`](configuration.md#tls-on-metrics).
 3. Every `esxi.interval`, the command reads each host in `esxi.hosts`. It reads
    up to `esxi.concurrency` hosts at the same time. Each read has the time
    limit `esxi.timeout`. A read that does not end in this time limit, plus a
@@ -75,14 +79,16 @@ a monitoring host, for example in the same Docker Compose app as vmagent.
 
 ### Endpoint
 
-- URL: `https://<esxi.listen.address>/metrics`. The command serves no other
-  path.
-- Each request must use TLS 1.3 and basic auth, with the user
-  `esxi.listen.username` and the password in `esxi.listen.password_file`. The
-  exporter compares the password in constant time.
+- URL: `https://<esxi.listen.address>/metrics`. Without TLS, the URL is
+  `http://<esxi.listen.address>/metrics`. The command serves no other path.
+- Each request must use basic auth, with the user `esxi.listen.username` and
+  the password in `esxi.listen.password_file`. The exporter compares the
+  password in constant time.
+- With TLS, each request must use TLS 1.3.
 - If `esxi.listen.client_ca_file` is set, each request must also have a client
   certificate that this CA signed.
-- The server uses HTTP/1.1. It does not compress the responses.
+- The server uses only HTTP/1.1. Without TLS, it does not accept HTTP/2 over
+  plain TCP (h2c). It does not compress the responses.
 - The server accepts at most 64 connections at the same time.
 
 The server checks each request in this order:
@@ -187,6 +193,8 @@ scrape_configs:
     static_configs:
       - targets: ["hypervisor-exporter:9272"]
 ```
+
+If `/metrics` has no TLS, use `scheme: http` and remove `tls_config`.
 
 ## `proxmox run`
 

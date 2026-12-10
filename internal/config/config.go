@@ -71,10 +71,14 @@ type ESXi struct {
 
 // Listen is the esxi.listen section: the /metrics server.
 type Listen struct {
-	Address      string
-	TLSCertFile  string
-	TLSKeyFile   string
-	ClientCAFile string // Empty: the server does not ask for a client certificate.
+	Address string
+	// TLSCertFile and TLSKeyFile are both set or both empty. Empty: the
+	// server uses plain HTTP.
+	TLSCertFile string
+	TLSKeyFile  string
+	// ClientCAFile is set only with TLSCertFile and TLSKeyFile. Empty: the
+	// server does not ask for a client certificate.
+	ClientCAFile string
 	Username     string
 	PasswordFile string
 }

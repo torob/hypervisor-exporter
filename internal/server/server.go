@@ -1,8 +1,9 @@
 // Copyright 2026 The hypervisor-exporter Authors
 // SPDX-License-Identifier: Apache-2.0
 
-// Package server serves the /metrics endpoint of "esxi run": HTTPS with TLS
-// 1.3 only, HTTP/1.1 only, basic auth and an optional client certificate.
+// Package server serves the /metrics endpoint of "esxi run": HTTP/1.1 only,
+// with basic auth. TLS is optional. With TLS, the server uses TLS 1.3 only and
+// can require a client certificate. Without TLS, it serves plain HTTP.
 package server
 
 import (
@@ -53,10 +54,12 @@ type Options struct {
 	Address string
 	// CertFile is a PEM file with the server certificate, then the
 	// intermediate CA certificates. KeyFile is a PEM file with its private key.
+	// Set both for TLS. If both are empty, the server uses plain HTTP.
 	CertFile, KeyFile string
 	// ClientCAs are the CAs of the client certificates. If it is not nil,
 	// each client must send a certificate that one of these CAs signed. If it
-	// is nil, the server asks for no client certificate.
+	// is nil, the server asks for no client certificate. It needs CertFile
+	// and KeyFile.
 	ClientCAs *x509.CertPool
 	// Username and Password are the basic auth credentials. Both are required.
 	Username, Password string
@@ -69,7 +72,7 @@ type Server struct {
 	addr       string
 	log        *slog.Logger
 	write      func(io.Writer) error
-	tlsConfig  *tls.Config
+	tlsConfig  *tls.Config // nil: plain HTTP
 	user       [sha256.Size]byte
 	pass       [sha256.Size]byte
 	srv        *http.Server
@@ -81,9 +84,10 @@ type Server struct {
 	shutdownTimeout time.Duration
 }
 
-// New loads and checks the TLS certificate and the key, and returns a
-// Server. An error means that a file is missing or not correct, or that a
-// credential is empty. New opens no port.
+// New loads and checks the TLS certificate and the key, if they are set, and
+// returns a Server. An error means that a file is missing or not correct, that
+// only one of the two TLS files is set, that ClientCAs is set without TLS, or
+// that a credential is empty. New opens no port.
 //
 // write writes the metrics in the Prometheus text format. The server calls
 // it for each GET or HEAD request that passes all checks, possibly from many
@@ -102,19 +106,9 @@ func New(opt Options, write func(w io.Writer) error) (*Server, error) {
 	if opt.Password == "" {
 		return nil, errors.New("metrics server: basic auth password is empty")
 	}
-	cert, err := loadCertificate(opt.CertFile, opt.KeyFile, time.Now())
+	cfg, err := newTLSConfig(opt)
 	if err != nil {
 		return nil, err
-	}
-	cfg := &tls.Config{
-		MinVersion:   tls.VersionTLS13,
-		Certificates: []tls.Certificate{cert},
-		// Only HTTP/1.1. A client that offers only "h2" fails the handshake.
-		NextProtos: []string{"http/1.1"},
-	}
-	if opt.ClientCAs != nil {
-		cfg.ClientCAs = opt.ClientCAs
-		cfg.ClientAuth = tls.RequireAndVerifyClientCert
 	}
 	logger := opt.Logger
 	if logger == nil {
@@ -133,6 +127,8 @@ func New(opt Options, write func(w io.Writer) error) (*Server, error) {
 	}
 	s.bufs.New = func() any { return new(bytes.Buffer) }
 
+	// Only HTTP/1.1. Without TLS, this also turns off HTTP/2 over plain TCP
+	// (h2c).
 	var protocols http.Protocols
 	protocols.SetHTTP1(true)
 	s.srv = &http.Server{
@@ -149,6 +145,36 @@ func New(opt Options, write func(w io.Writer) error) (*Server, error) {
 	return s, nil
 }
 
+// newTLSConfig returns the TLS configuration of opt, or nil for plain HTTP.
+func newTLSConfig(opt Options) (*tls.Config, error) {
+	switch {
+	case opt.CertFile == "" && opt.KeyFile == "":
+		if opt.ClientCAs != nil {
+			return nil, errors.New("metrics server: a client CA needs a TLS certificate and key")
+		}
+		return nil, nil
+	case opt.CertFile == "":
+		return nil, errors.New("metrics server: the TLS key is set, but the TLS certificate is not")
+	case opt.KeyFile == "":
+		return nil, errors.New("metrics server: the TLS certificate is set, but the TLS key is not")
+	}
+	cert, err := loadCertificate(opt.CertFile, opt.KeyFile, time.Now())
+	if err != nil {
+		return nil, err
+	}
+	cfg := &tls.Config{
+		MinVersion:   tls.VersionTLS13,
+		Certificates: []tls.Certificate{cert},
+		// Only HTTP/1.1. A client that offers only "h2" fails the handshake.
+		NextProtos: []string{"http/1.1"},
+	}
+	if opt.ClientCAs != nil {
+		cfg.ClientCAs = opt.ClientCAs
+		cfg.ClientAuth = tls.RequireAndVerifyClientCert
+	}
+	return cfg, nil
+}
+
 // ListenAndServe listens on Options.Address and then calls Serve.
 func (s *Server) ListenAndServe(ctx context.Context) error {
 	if s.addr == "" {
@@ -162,18 +188,25 @@ func (s *Server) ListenAndServe(ctx context.Context) error {
 	return s.Serve(ctx, ln)
 }
 
-// Serve accepts TCP connections on ln and serves /metrics with TLS on them,
-// until ctx ends. At most 64 connections are open at the same time; more
-// connections wait until one closes. When ctx ends, Serve stops: it closes
-// ln, waits up to 5 s for the active requests, and closes the connections
-// that remain. Serve closes ln in all cases. It returns nil after ctx ends,
-// or an error if the server stopped for another reason. Call ListenAndServe
-// or Serve only one time.
+// Serve accepts TCP connections on ln and serves /metrics on them, with TLS if
+// it is configured, until ctx ends. At most 64 connections are open at the
+// same time; more connections wait until one closes. When ctx ends, Serve
+// stops: it closes ln, waits up to 5 s for the active requests, and closes
+// the connections that remain. Serve closes ln in all cases. It returns nil
+// after ctx ends, or an error if the server stopped for another reason. Call
+// ListenAndServe or Serve only one time.
 func (s *Server) Serve(ctx context.Context, ln net.Listener) error {
-	s.log.Info("metrics server started", "address", ln.Addr().String(),
-		"client_cert", s.tlsConfig.ClientAuth == tls.RequireAndVerifyClientCert)
+	useTLS := s.tlsConfig != nil
+	s.log.Info("metrics server started", "address", ln.Addr().String(), "tls", useTLS,
+		"client_cert", useTLS && s.tlsConfig.ClientAuth == tls.RequireAndVerifyClientCert)
+	var l net.Listener = newLimitListener(ln, maxConns)
+	if useTLS {
+		l = tls.NewListener(l, s.tlsConfig)
+	} else {
+		s.log.Warn("metrics server uses plain HTTP: the basic auth password and the metrics are not encrypted")
+	}
 	errc := make(chan error, 1)
-	go func() { errc <- s.srv.Serve(tls.NewListener(newLimitListener(ln, maxConns), s.tlsConfig)) }()
+	go func() { errc <- s.srv.Serve(l) }()
 
 	select {
 	case err := <-errc:

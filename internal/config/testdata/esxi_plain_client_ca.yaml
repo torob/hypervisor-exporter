@@ -1,0 +1,10 @@
+esxi:
+  listen:
+    client_ca_file: /run/secrets/exporter-client-ca
+    username: vmagent
+    password_file: /run/secrets/exporter-password
+  hosts:
+    - esxi01.example.com
+  username: svc-hv-exporter
+  password_file: /run/secrets/esxi-password
+  ca_file: /etc/hypervisor-exporter/esxi-ca.pem

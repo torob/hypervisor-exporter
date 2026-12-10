@@ -421,6 +421,9 @@ func TestNewErrors(t *testing.T) {
 		{"key file not pem", func(o *Options) { o.KeyFile = notPEM }, writeBody, "load tls certificate"},
 		{"key does not match", func(o *Options) { o.KeyFile = f.otherKeyFile }, writeBody, "load tls certificate"},
 		{"expired cert", func(o *Options) { o.CertFile, o.KeyFile = f.expiredCertFile, f.expiredKeyFile }, writeBody, "expired at"},
+		{"cert without key", func(o *Options) { o.KeyFile = "" }, writeBody, "the TLS certificate is set, but the TLS key is not"},
+		{"key without cert", func(o *Options) { o.CertFile = "" }, writeBody, "the TLS key is set, but the TLS certificate is not"},
+		{"client ca without tls", func(o *Options) { o.CertFile, o.KeyFile, o.ClientCAs = "", "", f.roots }, writeBody, "a client CA needs a TLS certificate and key"},
 		{"empty username", func(o *Options) { o.Username = "" }, writeBody, "username is empty"},
 		{"username with colon", func(o *Options) { o.Username = "a:b" }, writeBody, "username contains a colon"},
 		{"empty password", func(o *Options) { o.Password = "" }, writeBody, "password is empty"},
@@ -450,6 +453,107 @@ func TestNewErrors(t *testing.T) {
 			t.Fatalf("New: %v", err)
 		}
 	})
+}
+
+// plainOptions returns good options for a server without TLS.
+func (f *fixture) plainOptions(logger *slog.Logger) Options {
+	opt := f.options(logger)
+	opt.CertFile, opt.KeyFile = "", ""
+	return opt
+}
+
+func TestPlainHTTP(t *testing.T) {
+	f := newFixture(t)
+	logger, logs := newLogger()
+	addr := start(t, f.plainOptions(logger), writeBody)
+	url := "http://" + addr + "/metrics"
+	tr := &http.Transport{}
+	t.Cleanup(tr.CloseIdleConnections)
+	c := &http.Client{Transport: tr}
+
+	tests := []struct {
+		name   string
+		method string
+		auth   func(*http.Request)
+		status int
+		body   string
+	}{
+		{"get", http.MethodGet, goodAuth, 200, testBody},
+		{"head", http.MethodHead, goodAuth, 200, ""},
+		{"no auth", http.MethodGet, nil, 401, ""},
+		{"wrong password", http.MethodGet, basic(testUser, "wrong-password-4"), 401, ""},
+		{"post with good auth", http.MethodPost, goodAuth, 405, ""},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			r, err := do(t, c, tt.method, url, tt.auth)
+			if err != nil {
+				t.Fatalf("request: %v", err)
+			}
+			if r.status != tt.status {
+				t.Errorf("status = %d, want %d", r.status, tt.status)
+			}
+			if r.proto != "HTTP/1.1" {
+				t.Errorf("proto = %q, want HTTP/1.1", r.proto)
+			}
+			if tt.status == 200 && r.body != tt.body {
+				t.Errorf("body = %q, want %q", r.body, tt.body)
+			}
+		})
+	}
+
+	t.Run("tls client", func(t *testing.T) {
+		d := tls.Dialer{Config: &tls.Config{MinVersion: tls.VersionTLS13, RootCAs: f.roots}}
+		ctx, cancel := context.WithTimeout(t.Context(), 5*time.Second)
+		defer cancel()
+		conn, err := d.DialContext(ctx, "tcp", addr)
+		if err == nil {
+			_ = conn.Close()
+			t.Fatal("TLS handshake with a plain HTTP server: got no error")
+		}
+	})
+
+	t.Run("h2c", func(t *testing.T) {
+		var protocols http.Protocols
+		protocols.SetUnencryptedHTTP2(true)
+		tr := &http.Transport{Protocols: &protocols}
+		t.Cleanup(tr.CloseIdleConnections)
+		r, err := do(t, &http.Client{Transport: tr}, http.MethodGet, url, goodAuth)
+		if err == nil {
+			t.Fatalf("HTTP/2 without TLS: got status %d with %s, want an error", r.status, r.proto)
+		}
+	})
+
+	out := logs.String()
+	if !strings.Contains(out, `level=INFO msg="metrics server started" address=`+addr+` tls=false client_cert=false`) {
+		t.Errorf("log has no start line with tls=false:\n%s", out)
+	}
+	if !strings.Contains(out, `level=WARN msg="metrics server uses plain HTTP: `) {
+		t.Errorf("log has no plain HTTP warning:\n%s", out)
+	}
+	if strings.Contains(out, testPass) {
+		t.Errorf("log contains the password:\n%s", out)
+	}
+}
+
+func TestStartLogTLS(t *testing.T) {
+	f := newFixture(t)
+	logger, logs := newLogger()
+	opt := f.options(logger)
+	opt.ClientCAs = f.roots
+	addr := start(t, opt, writeBody)
+	// Serve logs the start line before it answers a request.
+	r, err := do(t, newClient(t, f.roots, f.client), http.MethodGet, "https://"+addr+"/metrics", goodAuth)
+	if err != nil || r.status != 200 {
+		t.Fatalf("request: status %d, error %v", r.status, err)
+	}
+	out := logs.String()
+	if !strings.Contains(out, `level=INFO msg="metrics server started" address=`+addr+` tls=true client_cert=true`) {
+		t.Errorf("log has no start line with tls=true:\n%s", out)
+	}
+	if strings.Contains(out, "plain HTTP") {
+		t.Errorf("log has a plain HTTP warning with TLS:\n%s", out)
+	}
 }
 
 func TestListenAndServeErrors(t *testing.T) {
