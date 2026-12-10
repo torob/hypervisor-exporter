@@ -22,6 +22,7 @@ import (
 	"strconv"
 	"strings"
 	"sync"
+	"sync/atomic"
 	"testing"
 	"time"
 
@@ -674,6 +675,49 @@ func TestVMStateChanges(t *testing.T) {
 	}
 }
 
+// TestHostBootTimeFromUptime checks that the host boot time comes from
+// sys.uptime.latest and not from runtime.bootTime. hostd keeps the clock time
+// at boot in runtime.bootTime, also when the clock was wrong at boot and
+// changed later. A small change of the calculated boot time does not change
+// the value; a clock step or a reboot does.
+func TestHostBootTimeFromUptime(t *testing.T) {
+	clock := newClock()
+	var offset atomic.Int64 // Seconds added to the uptime.
+	srv := esxitest.New(t, esxitest.Options{Now: clock.Now, Value: func(p esxitest.Point) int64 {
+		if p.Counter == "sys.uptime.latest" {
+			return esxitest.Uptime(p.Entity, p.Time) + offset.Load()
+		}
+		return 1
+	}})
+	// The value of a host whose clock showed 2001 at boot.
+	wrong := time.Date(2001, 1, 1, 0, 58, 3, 985661000, time.UTC)
+	srv.HostSystem().Runtime.BootTime = &wrong
+	c := newClient(t, srv, clock)
+	boot := esxitest.BootTime()
+	read := func(name string, want time.Time) {
+		t.Helper()
+		if got := find(mustRead(t, c), metric.HostBootTimeSeconds, srv.Host); got != float64(want.Unix()) {
+			t.Errorf("%s: boot time = %v, want %v (%s)", name, got, float64(want.Unix()), want)
+		}
+		clock.Add(60 * time.Second)
+	}
+	read("first read", boot)
+	offset.Store(5)
+	read("uptime 5 s more", boot)
+	offset.Store(-60)
+	read("uptime 60 s less", boot)
+	offset.Store(3600)
+	read("clock step of 1 h", boot.Add(-time.Hour))
+	// A reboot 2 minutes before the read: the uptime starts again.
+	reboot := clock.Now().Add(-2 * time.Minute).Truncate(time.Second)
+	offset.Store(int64(boot.Sub(reboot) / time.Second))
+	read("reboot", reboot)
+
+	if slices.Contains(hostProperties, "runtime.bootTime") {
+		t.Error("the host properties have runtime.bootTime")
+	}
+}
+
 func TestNoDataValues(t *testing.T) {
 	clock := newClock()
 	srv := esxitest.New(t, esxitest.Options{VMs: 1, Now: clock.Now, Value: func(esxitest.Point) int64 { return -1 }})
@@ -682,7 +726,8 @@ func TestNoDataValues(t *testing.T) {
 	clock.Add(60 * time.Second)
 	s2 := mustRead(t, c)
 	for _, x := range append(s, s2...) {
-		if x.Desc.Kind == metric.Gauge && (x.Desc == metric.HostPowerWatts || x.Desc == metric.VMMemoryUsedBytes) {
+		if x.Desc.Kind == metric.Gauge && (x.Desc == metric.HostPowerWatts || x.Desc == metric.VMMemoryUsedBytes ||
+			x.Desc == metric.HostBootTimeSeconds) {
 			t.Errorf("gauge with only -1 has a value: %s", x.Desc.Name)
 		}
 	}

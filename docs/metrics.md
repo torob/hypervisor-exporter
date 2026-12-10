@@ -155,7 +155,7 @@ The `hypervisor_collector_*` series always stay. Use
 | Metric | Type | Platform | Description |
 | --- | --- | --- | --- |
 | `hypervisor_host_info{host, platform, version, vendor, model, serial, cpu_model}` | Gauge | Both | Always 1. `version`: ESXi version and build, or `pve-manager` version. |
-| `hypervisor_host_boot_time_seconds{host}` | Gauge | Both | Boot time (Unix time) |
+| `hypervisor_host_boot_time_seconds{host}` | Gauge | Both | Boot time (Unix time). ESXi: the time of the newest `sys.uptime.latest` sample minus the uptime, not `runtime.bootTime` (which stays wrong when the clock was wrong at boot). The value changes only when the result changes by more than 60 s, for example after a reboot or a clock step. Proxmox: `btime` from `/proc/stat`. |
 | `hypervisor_host_maintenance_mode{host}` | Gauge | ESXi | 1 if the host is in maintenance mode |
 | `hypervisor_host_overall_health{host, state}` | Gauge | ESXi | `overallStatus` of the host, as a [health value](#health-values) |
 

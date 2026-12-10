@@ -367,7 +367,7 @@ func (c *Client) perfCounters(ctx context.Context) ([]types.PerfCounterInfo, err
 var (
 	hostProperties = []string{
 		"summary.hardware", "summary.config.product", "hardware.systemInfo",
-		"runtime.bootTime", "runtime.inMaintenanceMode", "overallStatus",
+		"runtime.inMaintenanceMode", "overallStatus",
 		"runtime.healthSystemRuntime", "config.network.pnic",
 		"config.storageDevice.scsiLun",
 	}

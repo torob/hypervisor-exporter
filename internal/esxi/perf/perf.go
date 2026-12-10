@@ -6,7 +6,8 @@
 //
 // ESXi gives one realtime sample every 20 s. Most samples are an average or a
 // sum for those 20 s. State adds each new sample to a counter, so that rate()
-// works on the result.
+// works on the result. State also keeps the start times that it calculates
+// from uptime samples (Start), so that they do not change at each read.
 package perf
 
 import (
@@ -19,6 +20,13 @@ const Interval = 20 * time.Second
 
 // interval is Interval in seconds, as a factor.
 const interval = 20
+
+// StartTolerance is the largest change of a Start result that State
+// ignores. The sample time and the uptime value of one sample can differ by
+// some seconds from the real time of the sample, thus each read can give a
+// slightly different start time. A reboot changes the start time by more
+// than the uptime before the reboot.
+const StartTolerance = 60 * time.Second
 
 // The limits of the maxSample cap. The cap is 30 samples (10 minutes), or
 // more for a long read interval, so that a normal read never loses samples.
@@ -77,9 +85,15 @@ const (
 	GaugeKB
 	// Gauge is a gauge with no conversion.
 	Gauge
+	// Start is a time in seconds since a start, for example an uptime. The
+	// result is a Unix time: the time of the newest sample that is not -1,
+	// minus its value. If the result differs from the earlier result of the
+	// same key by StartTolerance or less, State keeps the earlier result.
+	Start
 )
 
-// IsGauge reports whether c is a gauge conversion.
+// IsGauge reports whether c is a gauge conversion. Start is not a gauge
+// conversion: it keeps state.
 func (c Conv) IsGauge() bool { return c == GaugeKB || c == Gauge }
 
 // Series is one counter series of one entity.
@@ -160,7 +174,7 @@ func (s *State) Newest(entityID string) (unix int64, ok bool) {
 	return e.newest, true
 }
 
-// Len returns the number of counter series in the state.
+// Len returns the number of counter and Start series in the state.
 func (s *State) Len() int { return len(s.totals) }
 
 // Update adds the samples of one entity. times holds the sample times in
@@ -168,8 +182,9 @@ func (s *State) Len() int { return len(s.totals) }
 // times can be any order. mhz is the CPU frequency of the host (for MHz).
 //
 // Update returns out with one value for each series. The value is NaN if
-// the series has no value: a gauge without a sample that is not -1, or a
-// counter without samples. A counter has a value also when its total is 0.
+// the series has no value: a gauge or a Start series without a sample that
+// is not -1, or a counter without samples. A counter has a value also when
+// its total is 0.
 //
 // On the first response that has a counter series, Update adds only the
 // newest sample. Later, it adds each sample that is newer than the newest
@@ -206,6 +221,9 @@ func (s *State) update(entityID string, times []int64, series []Series, i int, m
 		return gauge(times[:n], sr)
 	}
 	k := Key{Entity: entityID, Counter: sr.Counter, Instance: sr.Instance}
+	if sr.Conv == Start {
+		return s.start(k, times[:n], sr)
+	}
 	t := s.totals[k]
 	if t == nil {
 		if n == 0 {
@@ -239,8 +257,8 @@ func (s *State) update(entityID string, times []int64, series []Series, i int, m
 	return t.value
 }
 
-// gauge returns the newest value that is not -1, or NaN.
-func gauge(times []int64, sr *Series) float64 {
+// newest returns the index of the newest sample that is not -1, or -1.
+func newest(times []int64, sr *Series) int {
 	j := -1
 	for x, t := range times {
 		if sr.Values[x] == -1 {
@@ -250,12 +268,44 @@ func gauge(times []int64, sr *Series) float64 {
 			j = x
 		}
 	}
+	return j
+}
+
+// gauge returns the newest value that is not -1, or NaN.
+func gauge(times []int64, sr *Series) float64 {
+	j := newest(times, sr)
 	if j < 0 {
 		return math.NaN()
 	}
 	v := float64(sr.Values[j])
 	if sr.Conv == GaugeKB {
 		v *= 1024
+	}
+	return v
+}
+
+// start returns the start time of a Start series: the time of the newest
+// sample that is not -1, minus its value. It returns the earlier start time
+// of the key if the new one differs from it by StartTolerance or less. A
+// series without a sample that is not -1 gives NaN, but keeps the state of
+// the key.
+func (s *State) start(k Key, times []int64, sr *Series) float64 {
+	t := s.totals[k]
+	if t != nil {
+		t.gen = s.gen
+	}
+	j := newest(times, sr)
+	if j < 0 {
+		return math.NaN()
+	}
+	v := float64(times[j] - sr.Values[j])
+	switch {
+	case t == nil:
+		s.totals[k] = &total{value: v, gen: s.gen}
+	case math.Abs(v-t.value) <= StartTolerance.Seconds():
+		v = t.value
+	default:
+		t.value = v
 	}
 	return v
 }

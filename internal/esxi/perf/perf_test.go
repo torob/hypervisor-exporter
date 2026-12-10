@@ -406,6 +406,65 @@ func TestEmptyAndShortSeries(t *testing.T) {
 	checkValues(t, got, []float64{2})
 }
 
+func TestStart(t *testing.T) {
+	var s State
+	read := func(times []int64, values ...int64) float64 {
+		t.Helper()
+		s.Begin()
+		got := s.Update("host-1", times, []Series{ser(Start, kOther, "", values...)}, 0, nil)
+		s.End()
+		return got[0]
+	}
+	boot := float64(tBase - 1000)
+	tol := int64(StartTolerance.Seconds())
+
+	// The newest sample that is not -1, also when the times are not in
+	// order: tick 1, uptime 1020.
+	if got := read(ts(1, 0, 2), 1020, 1000, -1); got != boot {
+		t.Fatalf("first read = %v, want %v", got, boot)
+	}
+	// The uptime is some seconds off: the start time stays.
+	if got := read(ts(3), 1060-3); got != boot {
+		t.Fatalf("3 s off = %v, want %v", got, boot)
+	}
+	// Only -1: no value, but the state stays.
+	if got := read(ts(4), -1); !math.IsNaN(got) {
+		t.Fatalf("only -1 = %v, want NaN", got)
+	}
+	if s.Len() != 1 {
+		t.Fatalf("Len = %d, want 1", s.Len())
+	}
+	// Exactly StartTolerance off: the start time stays.
+	if got := read(ts(5), 1100+tol); got != boot {
+		t.Fatalf("StartTolerance off = %v, want %v", got, boot)
+	}
+	// More than StartTolerance off (a clock step): the new start time.
+	if got := read(ts(6), 1120+tol+1); got != boot-float64(tol+1) {
+		t.Fatalf("clock step = %v, want %v", got, boot-float64(tol+1))
+	}
+	// A reboot: the uptime starts again.
+	if got := read(ts(7), 30); got != float64(tBase+7*20-30) {
+		t.Fatalf("reboot = %v, want %v", got, float64(tBase+7*20-30))
+	}
+
+	// The series is not in the response: its state is deleted, and the
+	// next value is the new start time without the earlier one.
+	s.Begin()
+	s.End()
+	if s.Len() != 0 {
+		t.Fatalf("Len = %d, want 0", s.Len())
+	}
+	if got := read(ts(8), 52); got != float64(tBase+8*20-52) {
+		t.Fatalf("after deletion = %v, want %v", got, float64(tBase+8*20-52))
+	}
+}
+
+func TestStartIsNotGauge(t *testing.T) {
+	if Start.IsGauge() {
+		t.Fatal("Start.IsGauge() = true")
+	}
+}
+
 func TestUpdateWithoutBegin(t *testing.T) {
 	var s State
 	got := s.Update("vm-1", ts(0), []Series{ser(Count, kOther, "", 4)}, 0, nil)

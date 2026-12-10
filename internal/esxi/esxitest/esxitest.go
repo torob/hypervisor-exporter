@@ -9,7 +9,8 @@
 //
 //   - QueryPerf returns deterministic samples at 20 s aligned times for each
 //     real instance (disks, vmnics, virtual disks, NIC device keys and the
-//     "" aggregate), with zero values, oldest sample first.
+//     "" aggregate), with zero values, oldest sample first. sys.uptime.latest
+//     agrees with the boot times.
 //   - The host has a serial number, sensors and hardware status, and fixed
 //     boot times.
 //   - A call without a session (other than RetrieveServiceContent and Login)
@@ -64,7 +65,8 @@ type Options struct {
 	// Value gives the value of each performance sample. Nil: a
 	// deterministic value that depends on the entity, the counter name, the
 	// instance and the sample time. It is never -1 and can be 0, and
-	// mem.shared is at least mem.sharedcommon.
+	// mem.shared is at least mem.sharedcommon. sys.uptime.latest is the
+	// time in seconds from the boot time to the sample time.
 	Value func(Point) int64
 }
 
@@ -78,15 +80,32 @@ type Point struct {
 
 // defaultValue is the default of Options.Value.
 func defaultValue(p Point) int64 {
-	v := hashValue(p)
-	if p.Counter == "mem.shared.average" {
+	switch p.Counter {
+	case "mem.shared.average":
 		// As on a real host: the shared memory is at least the common
 		// shared memory.
 		common := p
 		common.Counter = "mem.sharedcommon.average"
-		v += hashValue(common)
+		return hashValue(p) + hashValue(common)
+	case "sys.uptime.latest":
+		return Uptime(p.Entity, p.Time)
 	}
-	return v
+	return hashValue(p)
+}
+
+// BootTime returns the boot time of the simulated host. It is also the
+// first value of runtime.bootTime of the host. A running VM started 5
+// minutes later.
+func BootTime() time.Time { return bootTime }
+
+// Uptime returns the sys.uptime.latest value of the entity at the time t:
+// the seconds since the boot time of the host or of the VM.
+func Uptime(entity types.ManagedObjectReference, t time.Time) int64 {
+	boot := bootTime
+	if entity.Type == "VirtualMachine" {
+		boot = boot.Add(5 * time.Minute)
+	}
+	return int64(t.Sub(boot) / time.Second)
 }
 
 // hashValue is a deterministic value from 0 to 51.

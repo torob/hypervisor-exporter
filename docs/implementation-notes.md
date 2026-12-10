@@ -59,6 +59,14 @@ Measured on a 12 vCPU VM, each exporter pinned to 2 CPUs, against simulators:
    series. `metrics.md` has this change.
 5. Open. Check `mem.zipped.latest` and the counter instances on a real host
    before the release.
+6. Decided. The host boot time comes from `sys.uptime.latest`, not from
+   `runtime.bootTime`. `hostd` keeps the clock time at boot in
+   `runtime.bootTime` and does not change it when the clock changes later. A
+   real host whose clock showed 2001-01-01 at boot reported
+   `2001-01-01T00:58:03Z`, but `now - uptime` gave 2026-03-31. The Proxmox
+   reader uses `btime`, which the Linux kernel changes with the clock, so both
+   platforms now have the same meaning. The VM boot time still comes from
+   `runtime.bootTime`. See [counters](#counters).
 
 ## 3. General behavior
 
@@ -185,9 +193,10 @@ Each read:
    1000 pages (a part of the inventory would delete counter state).
    Properties:
    - HostSystem: `summary.hardware`, `summary.config.product`,
-     `hardware.systemInfo`, `runtime.bootTime`, `runtime.inMaintenanceMode`,
-     `overallStatus`, `runtime.healthSystemRuntime`, `config.network.pnic`,
-     `config.storageDevice.scsiLun`.
+     `hardware.systemInfo`, `runtime.inMaintenanceMode`, `overallStatus`,
+     `runtime.healthSystemRuntime`, `config.network.pnic`,
+     `config.storageDevice.scsiLun`. Not `runtime.bootTime`: the boot time
+     comes from `sys.uptime.latest`.
    - VirtualMachine: `name`, `config.instanceUuid`, `config.guestId`,
      `config.hardware.numCPU`, `config.hardware.memoryMB`,
      `config.hardware.device`, `runtime.powerState`, `runtime.bootTime`,
@@ -252,6 +261,15 @@ For 40 VMs, one `RetrievePropertiesEx` response is about 400 KB, and one
 - Accept samples in any order.
 - Gauges (memory, power, sharing, swap used) use the newest sample that is not
   `-1`.
+- Host boot time (`sys.uptime.latest`, seconds): `sample time - value` of the
+  newest sample that is not `-1`. Both values come from the ESXi clock. The
+  state key is the same as for a counter. If the new boot time differs from
+  the boot time in the state by 60 s or less, write the boot time in the state
+  again: the sample time and the uptime value can be some seconds off, and
+  `changes()` must not see a reboot. A larger difference (a reboot or a clock
+  step) replaces the boot time in the state. A key with only `-1` values
+  writes no sample, but keeps its state. Delete the state of a key that is not
+  in the response.
 - Conversions for each 20 s sample:
   - `cpu.usagemhz`: `value / summary.hardware.cpuMhz * 20` s.
   - `cpu.ready`, `cpu.costop`, `cpu.maxlimited` (ms sums): `value / 1000` s.
@@ -289,6 +307,7 @@ instance and timestamp × 20, as in [metrics](metrics.md#counters-from-esxi-samp
 | `mem.swapinRate.average` | Host | `""` | `hypervisor_host_memory_swap_in_bytes_total` | KBps: `value * 1024 * 20` bytes |
 | `mem.swapoutRate.average` | Host | `""` | `hypervisor_host_memory_swap_out_bytes_total` | KBps: `value * 1024 * 20` bytes |
 | `power.power.average` | Host | `""` | `hypervisor_host_power_watts` | Gauge, W |
+| `sys.uptime.latest` | Host | `""` | `hypervisor_host_boot_time_seconds` | `sample time - value` (Unix time); changes only by more than 60 s, see [counters](#counters) |
 | `disk.numberReadAveraged.average` | Host | Device | `hypervisor_host_disk_reads_completed_total` | `value * 20` |
 | `disk.numberWriteAveraged.average` | Host | Device | `hypervisor_host_disk_writes_completed_total` | `value * 20` |
 | `disk.read.average` | Host | Device | `hypervisor_host_disk_read_bytes_total` | KBps: `value * 1024 * 20` bytes |

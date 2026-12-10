@@ -145,9 +145,6 @@ func (b *builder) hostSamples(h *hostInfo) {
 	}
 	b.add(metric.HostInfo, 1, host, "esxi", version, strings.TrimSpace(h.hw.Vendor),
 		strings.TrimSpace(h.hw.Model), h.serial, strings.TrimSpace(h.hw.CpuModel))
-	if h.bootTime != nil {
-		b.add(metric.HostBootTimeSeconds, unixSeconds(*h.bootTime), host)
-	}
 	b.add(metric.HostMaintenanceMode, boolValue(h.maintenance), host)
 	v, state := health.ESXi(h.status)
 	b.add(metric.HostOverallHealth, float64(v), host, state)

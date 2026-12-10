@@ -65,6 +65,9 @@ var hostCounters = []counterDef{
 	{name: "mem.swapinRate.average", conv: perf.KBps, desc: metric.HostMemorySwapInBytesTotal},
 	{name: "mem.swapoutRate.average", conv: perf.KBps, desc: metric.HostMemorySwapOutBytesTotal},
 	{name: "power.power.average", conv: perf.Gauge, desc: metric.HostPowerWatts},
+	// The boot time from the uptime, not runtime.bootTime: hostd keeps the
+	// clock time at boot, also when the clock was wrong and changed later.
+	{name: "sys.uptime.latest", conv: perf.Start, desc: metric.HostBootTimeSeconds},
 
 	{name: diskReadOps, conv: perf.Rate, inst: instHostDisk, desc: metric.HostDiskReadsCompletedTotal},
 	{name: diskWriteOps, conv: perf.Rate, inst: instHostDisk, desc: metric.HostDiskWritesCompletedTotal},

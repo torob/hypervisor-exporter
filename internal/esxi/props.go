@@ -18,7 +18,6 @@ type hostInfo struct {
 	hw          types.HostHardwareSummary
 	product     types.AboutInfo
 	serial      string
-	bootTime    *time.Time
 	maintenance bool
 	status      string
 	health      *types.HealthSystemRuntime
@@ -150,10 +149,6 @@ func decodeHost(oc *types.ObjectContent) *hostInfo {
 			h.product = v
 		case types.HostSystemInfo:
 			h.serial = strings.TrimSpace(v.SerialNumber)
-		case time.Time:
-			if p.Name == "runtime.bootTime" {
-				h.bootTime = &v
-			}
 		case bool:
 			if p.Name == "runtime.inMaintenanceMode" {
 				h.maintenance = v

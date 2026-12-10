@@ -94,7 +94,7 @@ archive and the container image. To check them, download the files, then use
 the GitHub CLI (`gh`) on any machine:
 
 ```sh
-version=0.2.0
+version=0.3.0
 gh attestation verify "hypervisor-exporter-$version-linux-amd64" --repo torob/hypervisor-exporter
 gh attestation verify "hypervisor-exporter-$version-linux-amd64.tar.gz" --repo torob/hypervisor-exporter
 gh attestation verify "oci://ghcr.io/torob/hypervisor-exporter:$version" --repo torob/hypervisor-exporter
@@ -107,7 +107,7 @@ Do these steps as root on each Proxmox host:
 1. Download the binary and the checksums. Check the binary, then install it:
 
    ```sh
-   version=0.2.0
+   version=0.3.0
    base=https://github.com/torob/hypervisor-exporter/releases/download/v$version
    curl -fLO "$base/hypervisor-exporter-$version-linux-amd64"
    curl -fLO "$base/SHA256SUMS"
@@ -165,7 +165,7 @@ root:
 ```sh
 CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -trimpath \
   -ldflags "-s -w \
-    -X github.com/torob/hypervisor-exporter/internal/buildinfo.Version=0.2.0 \
+    -X github.com/torob/hypervisor-exporter/internal/buildinfo.Version=0.3.0 \
     -X github.com/torob/hypervisor-exporter/internal/buildinfo.Revision=$(git rev-parse HEAD) \
     -X github.com/torob/hypervisor-exporter/internal/buildinfo.Date=$(date -u +%Y-%m-%dT%H:%M:%SZ)" \
   -o hypervisor-exporter ./cmd/hypervisor-exporter
@@ -179,10 +179,10 @@ Build the container image from the repository root. You must have BuildKit
 
 ```sh
 docker build --platform linux/amd64 -f packaging/Dockerfile \
-  --build-arg VERSION=0.2.0 \
+  --build-arg VERSION=0.3.0 \
   --build-arg REVISION="$(git rev-parse HEAD)" \
   --build-arg DATE="$(date -u +%Y-%m-%dT%H:%M:%SZ)" \
-  -t hypervisor-exporter:0.2.0 .
+  -t hypervisor-exporter:0.3.0 .
 ```
 
 ## License
