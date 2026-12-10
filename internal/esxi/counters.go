@@ -89,6 +89,10 @@ var hostCounters = []counterDef{
 	{name: "net.droppedTx.summation", conv: perf.Count, inst: instHostNIC, desc: metric.HostNetworkTransmitDropsTotal},
 	{name: "net.errorsRx.summation", conv: perf.Count, inst: instHostNIC, desc: metric.HostNetworkReceiveErrorsTotal},
 	{name: "net.errorsTx.summation", conv: perf.Count, inst: instHostNIC, desc: metric.HostNetworkTransmitErrorsTotal},
+	{name: "net.broadcastRx.summation", conv: perf.Count, inst: instHostNIC, desc: metric.HostNetworkReceiveBroadcastPacketsTotal},
+	{name: "net.broadcastTx.summation", conv: perf.Count, inst: instHostNIC, desc: metric.HostNetworkTransmitBroadcastPacketsTotal},
+	{name: "net.multicastRx.summation", conv: perf.Count, inst: instHostNIC, desc: metric.HostNetworkReceiveMulticastPacketsTotal},
+	{name: "net.multicastTx.summation", conv: perf.Count, inst: instHostNIC, desc: metric.HostNetworkTransmitMulticastPacketsTotal},
 }
 
 // vmCounters is the counter table of a VM (implementation notes §4).
@@ -117,6 +121,10 @@ var vmCounters = []counterDef{
 	{name: "net.packetsTx.summation", conv: perf.Count, inst: instVMNIC, desc: metric.VMNetworkTransmitPacketsTotal},
 	{name: "net.droppedRx.summation", conv: perf.Count, inst: instVMNIC, desc: metric.VMNetworkReceiveDropsTotal},
 	{name: "net.droppedTx.summation", conv: perf.Count, inst: instVMNIC, desc: metric.VMNetworkTransmitDropsTotal},
+	{name: "net.broadcastRx.summation", conv: perf.Count, inst: instVMNIC, desc: metric.VMNetworkReceiveBroadcastPacketsTotal},
+	{name: "net.broadcastTx.summation", conv: perf.Count, inst: instVMNIC, desc: metric.VMNetworkTransmitBroadcastPacketsTotal},
+	{name: "net.multicastRx.summation", conv: perf.Count, inst: instVMNIC, desc: metric.VMNetworkReceiveMulticastPacketsTotal},
+	{name: "net.multicastTx.summation", conv: perf.Count, inst: instVMNIC, desc: metric.VMNetworkTransmitMulticastPacketsTotal},
 }
 
 // resolved is one counter of the table that the host has.

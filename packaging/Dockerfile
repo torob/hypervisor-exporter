@@ -3,10 +3,10 @@
 # Build from the repository root with BuildKit:
 #
 #   docker build --platform linux/amd64 -f packaging/Dockerfile \
-#     --build-arg VERSION=0.3.0 \
+#     --build-arg VERSION=0.4.0 \
 #     --build-arg REVISION="$(git rev-parse HEAD)" \
 #     --build-arg DATE="$(date -u +%Y-%m-%dT%H:%M:%SZ)" \
-#     -t hypervisor-exporter:0.3.0 .
+#     -t hypervisor-exporter:0.4.0 .
 
 # The build stage runs on the platform of the build host and cross-compiles
 # a static linux/amd64 binary.

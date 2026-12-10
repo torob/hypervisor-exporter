@@ -274,7 +274,8 @@ For 40 VMs, one `RetrievePropertiesEx` response is about 400 KB, and one
   - `cpu.usagemhz`: `value / summary.hardware.cpuMhz * 20` s.
   - `cpu.ready`, `cpu.costop`, `cpu.maxlimited` (ms sums): `value / 1000` s.
   - Count sums (`net.packets*`, `net.dropped*`, `net.errors*`,
-    `disk.commandsAborted`, `disk.busResets`): `value`.
+    `net.broadcast*`, `net.multicast*`, `disk.commandsAborted`,
+    `disk.busResets`): `value`.
   - KBps (`disk.read/write`, `virtualDisk.read/write`, `net.bytesRx/Tx`,
     `mem.swapinRate/swapoutRate`): `value * 1024 * 20` bytes.
   - Operations per second (`*.numberReadAveraged`, `*.numberWriteAveraged`):
@@ -327,6 +328,10 @@ instance and timestamp × 20, as in [metrics](metrics.md#counters-from-esxi-samp
 | `net.droppedTx.summation` | Host | `vmnic*` | `hypervisor_host_network_transmit_drops_total` | `value` |
 | `net.errorsRx.summation` | Host | `vmnic*` | `hypervisor_host_network_receive_errors_total` | `value` |
 | `net.errorsTx.summation` | Host | `vmnic*` | `hypervisor_host_network_transmit_errors_total` | `value` |
+| `net.broadcastRx.summation` | Host | `vmnic*` | `hypervisor_host_network_receive_broadcast_packets_total` | `value` |
+| `net.broadcastTx.summation` | Host | `vmnic*` | `hypervisor_host_network_transmit_broadcast_packets_total` | `value` |
+| `net.multicastRx.summation` | Host | `vmnic*` | `hypervisor_host_network_receive_multicast_packets_total` | `value` |
+| `net.multicastTx.summation` | Host | `vmnic*` | `hypervisor_host_network_transmit_multicast_packets_total` | `value` |
 | `cpu.usagemhz.average` | VM | `""` | `hypervisor_vm_cpu_used_seconds_total` | `value / cpuMhz * 20` s (`cpuMhz` of the host) |
 | `cpu.ready.summation` | VM | `""` | `hypervisor_vm_cpu_ready_seconds_total` | ms sum: `value / 1000` s |
 | `cpu.costop.summation` | VM | `""` | `hypervisor_vm_cpu_costop_seconds_total` | ms sum: `value / 1000` s |
@@ -349,6 +354,10 @@ instance and timestamp × 20, as in [metrics](metrics.md#counters-from-esxi-samp
 | `net.packetsTx.summation` | VM | NIC device key | `hypervisor_vm_network_transmit_packets_total` | `value` |
 | `net.droppedRx.summation` | VM | NIC device key | `hypervisor_vm_network_receive_drops_total` | `value` |
 | `net.droppedTx.summation` | VM | NIC device key | `hypervisor_vm_network_transmit_drops_total` | `value` |
+| `net.broadcastRx.summation` | VM | NIC device key | `hypervisor_vm_network_receive_broadcast_packets_total` | `value` |
+| `net.broadcastTx.summation` | VM | NIC device key | `hypervisor_vm_network_transmit_broadcast_packets_total` | `value` |
+| `net.multicastRx.summation` | VM | NIC device key | `hypervisor_vm_network_receive_multicast_packets_total` | `value` |
+| `net.multicastTx.summation` | VM | NIC device key | `hypervisor_vm_network_transmit_multicast_packets_total` | `value` |
 
 The "Instance" column uses the rules in [instances](#instances): `""` is the
 aggregate instance; "Device" is a host disk instance; `vmnic*` is a host NIC

@@ -79,22 +79,30 @@ var (
 	HostMemorySwapUsedBytes = &Desc{Name: "hypervisor_host_memory_swap_used_bytes", Kind: Gauge, Labels: []string{"host"}, Help: "ESXi: mem.swapused"}
 	// HostMemoryTotalBytes is hypervisor_host_memory_total_bytes.
 	HostMemoryTotalBytes = &Desc{Name: "hypervisor_host_memory_total_bytes", Kind: Gauge, Labels: []string{"host"}, Help: "Physical memory"}
+	// HostNetworkReceiveBroadcastPacketsTotal is hypervisor_host_network_receive_broadcast_packets_total.
+	HostNetworkReceiveBroadcastPacketsTotal = &Desc{Name: "hypervisor_host_network_receive_broadcast_packets_total", Kind: Counter, Labels: []string{"host", "interface", "kind"}, Help: "Broadcast packets received"}
 	// HostNetworkReceiveBytesTotal is hypervisor_host_network_receive_bytes_total.
 	HostNetworkReceiveBytesTotal = &Desc{Name: "hypervisor_host_network_receive_bytes_total", Kind: Counter, Labels: []string{"host", "interface", "kind"}, Help: "Bytes received"}
 	// HostNetworkReceiveDropsTotal is hypervisor_host_network_receive_drops_total.
 	HostNetworkReceiveDropsTotal = &Desc{Name: "hypervisor_host_network_receive_drops_total", Kind: Counter, Labels: []string{"host", "interface", "kind"}, Help: "Received packets dropped"}
 	// HostNetworkReceiveErrorsTotal is hypervisor_host_network_receive_errors_total.
 	HostNetworkReceiveErrorsTotal = &Desc{Name: "hypervisor_host_network_receive_errors_total", Kind: Counter, Labels: []string{"host", "interface", "kind"}, Help: "Receive errors"}
+	// HostNetworkReceiveMulticastPacketsTotal is hypervisor_host_network_receive_multicast_packets_total.
+	HostNetworkReceiveMulticastPacketsTotal = &Desc{Name: "hypervisor_host_network_receive_multicast_packets_total", Kind: Counter, Labels: []string{"host", "interface", "kind"}, Help: "Multicast packets received"}
 	// HostNetworkReceivePacketsTotal is hypervisor_host_network_receive_packets_total.
 	HostNetworkReceivePacketsTotal = &Desc{Name: "hypervisor_host_network_receive_packets_total", Kind: Counter, Labels: []string{"host", "interface", "kind"}, Help: "Packets received"}
 	// HostNetworkSpeedBytes is hypervisor_host_network_speed_bytes.
 	HostNetworkSpeedBytes = &Desc{Name: "hypervisor_host_network_speed_bytes", Kind: Gauge, Labels: []string{"host", "interface", "kind"}, Help: "Link speed in bytes per second"}
+	// HostNetworkTransmitBroadcastPacketsTotal is hypervisor_host_network_transmit_broadcast_packets_total.
+	HostNetworkTransmitBroadcastPacketsTotal = &Desc{Name: "hypervisor_host_network_transmit_broadcast_packets_total", Kind: Counter, Labels: []string{"host", "interface", "kind"}, Help: "Broadcast packets sent"}
 	// HostNetworkTransmitBytesTotal is hypervisor_host_network_transmit_bytes_total.
 	HostNetworkTransmitBytesTotal = &Desc{Name: "hypervisor_host_network_transmit_bytes_total", Kind: Counter, Labels: []string{"host", "interface", "kind"}, Help: "Bytes sent"}
 	// HostNetworkTransmitDropsTotal is hypervisor_host_network_transmit_drops_total.
 	HostNetworkTransmitDropsTotal = &Desc{Name: "hypervisor_host_network_transmit_drops_total", Kind: Counter, Labels: []string{"host", "interface", "kind"}, Help: "Packets to send that were dropped"}
 	// HostNetworkTransmitErrorsTotal is hypervisor_host_network_transmit_errors_total.
 	HostNetworkTransmitErrorsTotal = &Desc{Name: "hypervisor_host_network_transmit_errors_total", Kind: Counter, Labels: []string{"host", "interface", "kind"}, Help: "Send errors"}
+	// HostNetworkTransmitMulticastPacketsTotal is hypervisor_host_network_transmit_multicast_packets_total.
+	HostNetworkTransmitMulticastPacketsTotal = &Desc{Name: "hypervisor_host_network_transmit_multicast_packets_total", Kind: Counter, Labels: []string{"host", "interface", "kind"}, Help: "Multicast packets sent"}
 	// HostNetworkTransmitPacketsTotal is hypervisor_host_network_transmit_packets_total.
 	HostNetworkTransmitPacketsTotal = &Desc{Name: "hypervisor_host_network_transmit_packets_total", Kind: Counter, Labels: []string{"host", "interface", "kind"}, Help: "Packets sent"}
 	// HostNetworkUp is hypervisor_host_network_up.
@@ -175,16 +183,24 @@ var (
 	VMMemorySwappedBytes = &Desc{Name: "hypervisor_vm_memory_swapped_bytes", Kind: Gauge, Labels: []string{"host", "vm", "vm_id"}, Help: "ESXi: mem.swapped"}
 	// VMMemoryUsedBytes is hypervisor_vm_memory_used_bytes.
 	VMMemoryUsedBytes = &Desc{Name: "hypervisor_vm_memory_used_bytes", Kind: Gauge, Labels: []string{"host", "vm", "vm_id"}, Help: "Host memory that the VM uses"}
+	// VMNetworkReceiveBroadcastPacketsTotal is hypervisor_vm_network_receive_broadcast_packets_total.
+	VMNetworkReceiveBroadcastPacketsTotal = &Desc{Name: "hypervisor_vm_network_receive_broadcast_packets_total", Kind: Counter, Labels: []string{"host", "vm", "vm_id", "interface"}, Help: "Broadcast packets that the VM received"}
 	// VMNetworkReceiveBytesTotal is hypervisor_vm_network_receive_bytes_total.
 	VMNetworkReceiveBytesTotal = &Desc{Name: "hypervisor_vm_network_receive_bytes_total", Kind: Counter, Labels: []string{"host", "vm", "vm_id", "interface"}, Help: "Bytes that the VM received"}
 	// VMNetworkReceiveDropsTotal is hypervisor_vm_network_receive_drops_total.
 	VMNetworkReceiveDropsTotal = &Desc{Name: "hypervisor_vm_network_receive_drops_total", Kind: Counter, Labels: []string{"host", "vm", "vm_id", "interface"}, Help: "Packets to the VM that were dropped"}
+	// VMNetworkReceiveMulticastPacketsTotal is hypervisor_vm_network_receive_multicast_packets_total.
+	VMNetworkReceiveMulticastPacketsTotal = &Desc{Name: "hypervisor_vm_network_receive_multicast_packets_total", Kind: Counter, Labels: []string{"host", "vm", "vm_id", "interface"}, Help: "Multicast packets that the VM received"}
 	// VMNetworkReceivePacketsTotal is hypervisor_vm_network_receive_packets_total.
 	VMNetworkReceivePacketsTotal = &Desc{Name: "hypervisor_vm_network_receive_packets_total", Kind: Counter, Labels: []string{"host", "vm", "vm_id", "interface"}, Help: "Packets that the VM received"}
+	// VMNetworkTransmitBroadcastPacketsTotal is hypervisor_vm_network_transmit_broadcast_packets_total.
+	VMNetworkTransmitBroadcastPacketsTotal = &Desc{Name: "hypervisor_vm_network_transmit_broadcast_packets_total", Kind: Counter, Labels: []string{"host", "vm", "vm_id", "interface"}, Help: "Broadcast packets that the VM sent"}
 	// VMNetworkTransmitBytesTotal is hypervisor_vm_network_transmit_bytes_total.
 	VMNetworkTransmitBytesTotal = &Desc{Name: "hypervisor_vm_network_transmit_bytes_total", Kind: Counter, Labels: []string{"host", "vm", "vm_id", "interface"}, Help: "Bytes that the VM sent"}
 	// VMNetworkTransmitDropsTotal is hypervisor_vm_network_transmit_drops_total.
 	VMNetworkTransmitDropsTotal = &Desc{Name: "hypervisor_vm_network_transmit_drops_total", Kind: Counter, Labels: []string{"host", "vm", "vm_id", "interface"}, Help: "Packets from the VM that were dropped"}
+	// VMNetworkTransmitMulticastPacketsTotal is hypervisor_vm_network_transmit_multicast_packets_total.
+	VMNetworkTransmitMulticastPacketsTotal = &Desc{Name: "hypervisor_vm_network_transmit_multicast_packets_total", Kind: Counter, Labels: []string{"host", "vm", "vm_id", "interface"}, Help: "Multicast packets that the VM sent"}
 	// VMNetworkTransmitPacketsTotal is hypervisor_vm_network_transmit_packets_total.
 	VMNetworkTransmitPacketsTotal = &Desc{Name: "hypervisor_vm_network_transmit_packets_total", Kind: Counter, Labels: []string{"host", "vm", "vm_id", "interface"}, Help: "Packets that the VM sent"}
 	// VMPressureStallSecondsTotal is hypervisor_vm_pressure_stall_seconds_total.
@@ -237,14 +253,18 @@ var All = []*Desc{
 	HostMemorySwapTotalBytes,
 	HostMemorySwapUsedBytes,
 	HostMemoryTotalBytes,
+	HostNetworkReceiveBroadcastPacketsTotal,
 	HostNetworkReceiveBytesTotal,
 	HostNetworkReceiveDropsTotal,
 	HostNetworkReceiveErrorsTotal,
+	HostNetworkReceiveMulticastPacketsTotal,
 	HostNetworkReceivePacketsTotal,
 	HostNetworkSpeedBytes,
+	HostNetworkTransmitBroadcastPacketsTotal,
 	HostNetworkTransmitBytesTotal,
 	HostNetworkTransmitDropsTotal,
 	HostNetworkTransmitErrorsTotal,
+	HostNetworkTransmitMulticastPacketsTotal,
 	HostNetworkTransmitPacketsTotal,
 	HostNetworkUp,
 	HostOverallHealth,
@@ -285,11 +305,15 @@ var All = []*Desc{
 	VMMemoryOverheadBytes,
 	VMMemorySwappedBytes,
 	VMMemoryUsedBytes,
+	VMNetworkReceiveBroadcastPacketsTotal,
 	VMNetworkReceiveBytesTotal,
 	VMNetworkReceiveDropsTotal,
+	VMNetworkReceiveMulticastPacketsTotal,
 	VMNetworkReceivePacketsTotal,
+	VMNetworkTransmitBroadcastPacketsTotal,
 	VMNetworkTransmitBytesTotal,
 	VMNetworkTransmitDropsTotal,
+	VMNetworkTransmitMulticastPacketsTotal,
 	VMNetworkTransmitPacketsTotal,
 	VMPressureStallSecondsTotal,
 	VMRunning,

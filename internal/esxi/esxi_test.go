@@ -250,6 +250,8 @@ func TestCounterValues(t *testing.T) {
 		"disk.deviceLatency.average":       3,
 		"net.bytesRx.average":              10,
 		"net.packetsRx.summation":          7,
+		"net.broadcastRx.summation":        3,
+		"net.multicastTx.summation":        2,
 		"cpu.ready.summation":              500,
 		"cpu.costop.summation":             -1,
 		"virtualDisk.read.average":         1,
@@ -287,11 +289,13 @@ func TestCounterValues(t *testing.T) {
 		{"disk kernel time 0", metric.HostDiskStageTimeSecondsTotal, []string{h, disk, "kernel"}, 0},
 		{"nic bytes", metric.HostNetworkReceiveBytesTotal, []string{h, "vmnic0", "physical"}, 4 * 10 * 1024 * 20},
 		{"nic packets", metric.HostNetworkReceivePacketsTotal, []string{h, "vmnic1", "physical"}, 4 * 7},
+		{"nic broadcast packets", metric.HostNetworkReceiveBroadcastPacketsTotal, []string{h, "vmnic0", "physical"}, 4 * 3},
 		{"vm cpu", metric.VMCPUUsedSecondsTotal, []string{h, name, id}, 4 * 10},
 		{"vm ready", metric.VMCPUReadySecondsTotal, []string{h, name, id}, 4 * 0.5},
 		{"vm costop -1 is 0", metric.VMCPUCostopSecondsTotal, []string{h, name, id}, 0},
 		{"vm disk read", metric.VMDiskReadBytesTotal, []string{h, name, id, "scsi0:0"}, 4 * 1024 * 20},
 		{"vm net packets", metric.VMNetworkReceivePacketsTotal, []string{h, name, id, "net0"}, 4 * 7},
+		{"vm net multicast packets", metric.VMNetworkTransmitMulticastPacketsTotal, []string{h, name, id, "net0"}, 4 * 2},
 		{"vm memory used", metric.VMMemoryUsedBytes, []string{h, name, id}, 1 << 30},
 	}
 	for _, tc := range tests {

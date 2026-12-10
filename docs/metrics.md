@@ -230,6 +230,10 @@ container interfaces (`veth*`) and the firewall interfaces (`fwbr*`, `fwpr*`,
 | `hypervisor_host_network_transmit_bytes_total{host, interface, kind}` | Counter | Both | Bytes sent |
 | `hypervisor_host_network_receive_packets_total{host, interface, kind}` | Counter | Both | Packets received |
 | `hypervisor_host_network_transmit_packets_total{host, interface, kind}` | Counter | Both | Packets sent |
+| `hypervisor_host_network_receive_broadcast_packets_total{host, interface, kind}` | Counter | ESXi | Broadcast packets received. A part of `hypervisor_host_network_receive_packets_total`. |
+| `hypervisor_host_network_transmit_broadcast_packets_total{host, interface, kind}` | Counter | ESXi | Broadcast packets sent. A part of `hypervisor_host_network_transmit_packets_total`. |
+| `hypervisor_host_network_receive_multicast_packets_total{host, interface, kind}` | Counter | ESXi | Multicast packets received. A part of `hypervisor_host_network_receive_packets_total`. |
+| `hypervisor_host_network_transmit_multicast_packets_total{host, interface, kind}` | Counter | ESXi | Multicast packets sent. A part of `hypervisor_host_network_transmit_packets_total`. |
 | `hypervisor_host_network_receive_drops_total{host, interface, kind}` | Counter | Both | Received packets dropped |
 | `hypervisor_host_network_transmit_drops_total{host, interface, kind}` | Counter | Both | Packets to send that were dropped |
 | `hypervisor_host_network_receive_errors_total{host, interface, kind}` | Counter | Both | Receive errors |
@@ -378,6 +382,10 @@ changes the direction: what the tap interface sends, the VM receives.
 | `hypervisor_vm_network_transmit_bytes_total{host, vm, vm_id, interface}` | Counter | Both | Bytes that the VM sent |
 | `hypervisor_vm_network_receive_packets_total{host, vm, vm_id, interface}` | Counter | Both | Packets that the VM received |
 | `hypervisor_vm_network_transmit_packets_total{host, vm, vm_id, interface}` | Counter | Both | Packets that the VM sent |
+| `hypervisor_vm_network_receive_broadcast_packets_total{host, vm, vm_id, interface}` | Counter | ESXi | Broadcast packets that the VM received. A part of `hypervisor_vm_network_receive_packets_total`. |
+| `hypervisor_vm_network_transmit_broadcast_packets_total{host, vm, vm_id, interface}` | Counter | ESXi | Broadcast packets that the VM sent. A part of `hypervisor_vm_network_transmit_packets_total`. |
+| `hypervisor_vm_network_receive_multicast_packets_total{host, vm, vm_id, interface}` | Counter | ESXi | Multicast packets that the VM received. A part of `hypervisor_vm_network_receive_packets_total`. |
+| `hypervisor_vm_network_transmit_multicast_packets_total{host, vm, vm_id, interface}` | Counter | ESXi | Multicast packets that the VM sent. A part of `hypervisor_vm_network_transmit_packets_total`. |
 | `hypervisor_vm_network_receive_drops_total{host, vm, vm_id, interface}` | Counter | Both | Packets to the VM that were dropped |
 | `hypervisor_vm_network_transmit_drops_total{host, vm, vm_id, interface}` | Counter | Both | Packets from the VM that were dropped |
 
