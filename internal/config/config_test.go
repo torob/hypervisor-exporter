@@ -66,8 +66,8 @@ func TestParseErrors(t *testing.T) {
 		// YAML syntax.
 		{"syntax.yaml", ScopeESXi, []string{"line 4: invalid YAML: mapping values are not allowed in this context"}},
 		{"syntax_tab.yaml", ScopeESXi, []string{"line 2: invalid YAML: found character that cannot start any token"}},
-		// The yaml parser gives the line where the mapping starts.
-		{"syntax_indent.yaml", ScopeESXi, []string{"line 1: invalid YAML: did not find expected key"}},
+		// The yaml parser gives the line of the key with the wrong indent.
+		{"syntax_indent.yaml", ScopeESXi, []string{"line 4: invalid YAML: did not find expected key"}},
 
 		// Unknown keys at several depths, duplicate keys, merge keys.
 		{"unknown_keys.yaml", ScopeESXi, []string{

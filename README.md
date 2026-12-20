@@ -159,7 +159,7 @@ configuration.
 
 ## Build
 
-You must have Go 1.27 or later. Build the static binary from the repository
+You must have Go 1.27.5 or later. Build the static binary from the repository
 root:
 
 ```sh

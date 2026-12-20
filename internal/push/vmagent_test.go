@@ -22,8 +22,8 @@ import (
 
 // Upstream images from Docker Hub.
 const (
-	vmagentImage = "docker.io/victoriametrics/vmagent:v1.155.0"
-	vmImage      = "docker.io/victoriametrics/victoria-metrics:v1.155.0"
+	vmagentImage = "docker.io/victoriametrics/vmagent:v1.158.0"
+	vmImage      = "docker.io/victoriametrics/victoria-metrics:v1.158.0"
 )
 
 // TestVMAgent sends two gzip members in one request through a TLS proxy (in
@@ -241,7 +241,7 @@ func waitExport(ctx context.Context, t *testing.T, vmURL string, want map[string
 	q := url.Values{"match[]": {fmt.Sprintf(`{__name__=~"%s"}`, strings.Join(names, "|"))}}
 	got := map[string]series{}
 	poll(ctx, t, "exported samples", func() bool {
-		_, _, _ = do(ctx, http.MethodGet, vmURL+"/internal/force_flush")
+		_, _, _ = do(ctx, http.MethodPost, vmURL+"/internal/force_flush")
 		code, body, err := do(ctx, http.MethodGet, vmURL+"/api/v1/export?"+q.Encode())
 		if err != nil || code != http.StatusOK {
 			return false
