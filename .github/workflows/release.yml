@@ -36,6 +36,9 @@ jobs:
       - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
           go-version: 1.27.x
+          # Install the newest Go 1.27 release. The runner cache can have
+          # an older release than the go directive in go.mod.
+          check-latest: true
           # Do not use a cache in the release build.
           cache: false
 

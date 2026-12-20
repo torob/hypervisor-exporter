@@ -21,6 +21,9 @@ jobs:
       - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
           go-version: 1.27.x
+          # Install the newest Go 1.27 release. The runner cache can have
+          # an older release than the go directive in go.mod.
+          check-latest: true
       - uses: golangci/golangci-lint-action@7ea8a6a1a5d2fe712d3dd4b2c555144a110eb5b6 # v10.0.0
         with:
           # v2.15.0 or later: older versions cannot read the export data of
@@ -37,6 +40,7 @@ jobs:
       - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
           go-version: 1.27.x
+          check-latest: true
       - name: Check the format
         run: |
           files="$(gofmt -l .)"
@@ -65,6 +69,7 @@ jobs:
       - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
           go-version: 1.27.x
+          check-latest: true
       - name: Run govulncheck
         run: go run golang.org/x/vuln/cmd/govulncheck@v1.11.0 ./...
 
@@ -80,6 +85,7 @@ jobs:
       - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
           go-version: 1.27.x
+          check-latest: true
       - name: Install the LVM tools
         run: |
           sudo apt-get update
@@ -106,6 +112,7 @@ jobs:
       - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
           go-version: 1.27.x
+          check-latest: true
       - name: Allow unprivileged user namespaces
         # Ubuntu 24.04 blocks them with AppArmor. Other kernels can lack this
         # setting.
