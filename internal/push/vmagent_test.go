@@ -22,8 +22,8 @@ import (
 
 // Upstream images from Docker Hub.
 const (
-	vmagentImage = "docker.io/victoriametrics/vmagent:v1.158.0"
-	vmImage      = "docker.io/victoriametrics/victoria-metrics:v1.158.0"
+	vmagentImage = "docker.io/victoriametrics/vmagent:v1.159.0"
+	vmImage      = "docker.io/victoriametrics/victoria-metrics:v1.159.0"
 )
 
 // TestVMAgent sends two gzip members in one request through a TLS proxy (in
